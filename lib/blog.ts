@@ -1498,6 +1498,44 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
       'Ending the call does not end the access: the program usually stays installed, and some callers set it up to reconnect without asking. A proper clean-up removes that access, looks for anything planted alongside it and tells you what was actually exposed. If the computer still starts, it can often be done remotely the same day, typically £120–£150 on a Mac or Windows laptop and £120–£180 on a desktop. If you would rather nobody connected remotely again, an engineer can come to you instead, with no callout charge.',
     preventionIntro:
       'People who have been caught once are often contacted again, sometimes by someone claiming they can recover the money lost the first time. Knowing the pattern is the best defence.',
+  },  {
+    slug: 'deleted-files-by-mistake-how-to-get-them-back',
+    title: 'Deleted Files By Mistake? What Gives You The Best Chance Of Getting Them Back',
+    metaTitle: 'Deleted Files By Mistake? How To Get Them Back',
+    publishedAt: '2026-11-15T08:54:00.000Z',
+    excerpt: 'Most deleted files are still in a bin, a cloud history or a backup for weeks. Check those first, and stop using the computer if they are not there.',
+    category: 'Data Recovery',
+    serviceSlug: 'data-recovery-london',
+    image: '/images/nathan-anderson-KHSPGJ3zP0M-unsplash.jpg',
+    readingTime: 5,
+    firstResponse: 'Your best chance is almost always a copy that already exists, not recovery software: the Bin or Recycle Bin, the Recently Deleted folder in iCloud Drive or Photos, the OneDrive recycle bin, or a Time Machine or File History backup. Apple and Microsoft both keep deleted cloud files for 30 days, so check those before anything else. If the files are in none of them, stop using the computer, because on a modern SSD a deleted file can be wiped for good far sooner than people expect.',
+    whySpeedMatters: 'On an old spinning hard drive, a deleted file usually sits untouched until new data happens to land on top of it, which can take weeks. Most computers sold in recent years use an SSD instead, and they work differently: Windows and macOS tell the drive which space is no longer needed, a feature called TRIM, and the drive clears that space in the background. That can happen within minutes, and once it has, no software and no lab can bring the file back. Every minute spent installing recovery tools or downloading things onto the same drive works against you.',
+    quickChecks: [
+      'Open the Bin on a Mac or the Recycle Bin on Windows and search it by name. Files deleted with Shift+Delete on Windows skip the Recycle Bin, so if that is how they went, move straight on.',
+      'If the files were in iCloud Drive, sign in at icloud.com/recovery, which can restore files deleted in the last 30 days, or check Recently Deleted in the Files app on an iPhone or iPad. For photos, check the Recently Deleted album in Photos.',
+      'If they were in OneDrive, Google Drive or Dropbox, sign in on the website and check the bin there. A file deleted on the computer is often still in the cloud bin.',
+      'If you have Time Machine or File History running, open it and go back to a date before the deletion. Do not run recovery software on the same drive while you work out what to do next.',
+    ],
+    engineerChecks: [
+      'Establish where the files lived and what kind of storage it was, because an SD card, USB stick or external hard drive behaves very differently from the SSD inside a modern laptop.',
+      'Work from an image of the drive rather than the drive itself wherever possible, so the search for files can never overwrite the files it is looking for.',
+      'Go through the less obvious copies people miss: email attachments, a phone that synced the folder, an old laptop, local snapshots, and shared folders in work accounts.',
+      'Tell you plainly whether recovery is realistic before charging for it. Recovering data typically comes to £120–£450 on a Windows laptop or PC and £150–£500 on a Mac, priced by the drive’s condition after a free assessment.',
+    ],
+    preventionTips: [
+      'Turn on Time Machine or File History with an external drive, and check now and then that the last backup date is recent.',
+      'Keep important folders in a cloud service with version history, so a deleted or overwritten file is a few clicks away for the next month.',
+      'Empty bins deliberately rather than automatically, and never use a “cleaner” app that empties them for you.',
+    ],
+    sectionHeadings: [
+      'Where deleted files usually still are',
+      'When the file is not in any bin or backup',
+      'Making the next deletion easy to undo',
+    ],
+    diagnosisIntro:
+      'If the file has gone from every bin and backup, what decides the outcome is the storage it was on. Memory cards, USB sticks and external hard drives usually still hold deleted files for a while. The SSD inside a recent laptop often does not, and an honest answer about that saves you paying for a recovery that cannot work.',
+    preventionIntro:
+      'Everyone deletes the wrong thing eventually. The difference is whether getting it back takes two minutes or a specialist.',
   },
 ];
 
