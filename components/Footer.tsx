@@ -101,6 +101,9 @@ export default function Footer() {
               <Link href="/remote-support" className="hover:text-white transition-colors">Remote Support</Link>
             </li>
             <li>
+              <Link href="/mail-in-repair" className="hover:text-white transition-colors">Mail-In Repair (UK)</Link>
+            </li>
+            <li>
               <Link href="/mac-repair-home-visit-london" className="hover:text-white transition-colors">Home Visit Repair</Link>
             </li>
             <li>

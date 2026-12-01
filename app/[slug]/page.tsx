@@ -17,6 +17,7 @@ import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import TrustBadges from '@/components/TrustBadges';
 import LocationMap from '@/components/LocationMap';
 import ServicePriceGuide from '@/components/ServicePriceGuide';
+import MailInCallout, { MAIL_IN_SPECIALIST_SLUGS } from '@/components/MailInCallout';
 import ServiceCommonIssues from '@/components/ServiceCommonIssues';
 import RelatedAdvice from '@/components/RelatedAdvice';
 import RelatedRepairs from '@/components/RelatedRepairs';
@@ -353,6 +354,10 @@ function ServicePage({ slug }: { slug: string }) {
 
       {/* Typical costs — server-rendered so the figures are actually indexable */}
       <ServicePriceGuide service={service} />
+
+      {/* Mail-in option for visitors outside the call-out area — workshop-job pages only */}
+      {service.category === 'Consoles & Gaming' && <MailInCallout variant="console" />}
+      {MAIL_IN_SPECIALIST_SLUGS.includes(service.slug) && <MailInCallout variant="specialist" />}
 
       {/* Symptom-level detail. Service pages only, deliberately: the same block on
           every combo page for a service would be identical copy across dozens of
