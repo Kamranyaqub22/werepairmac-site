@@ -95,6 +95,7 @@ ${serviceLines}
 - **Common problems & fixes**: ${SITE}/common-computer-problems-london
 - **Home visit / callout**: ${SITE}/mac-repair-home-visit-london
 - **Remote support**: ${SITE}/remote-support
+- **Mail-in repair (UK-wide, console HDMI)**: ${SITE}/mail-in-repair
 - **Get an estimate**: ${SITE}/quote
 - **Areas covered**: ${SITE}/areas-we-cover
 - **FAQs**: ${SITE}/faqs

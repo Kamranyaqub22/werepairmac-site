@@ -1,0 +1,199 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import FAQAccordion from '@/components/FAQAccordion';
+import FAQSchema from '@/components/FAQSchema';
+import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import {
+  MAIL_IN_HDMI_PRICE,
+  MAIL_IN_WHATSAPP,
+  mailInConsoles,
+  mailInOtherRepairs,
+  mailInSteps,
+  mailInPacking,
+} from '@/lib/mailIn';
+import { CheckIcon, PhoneIcon, ShieldCheckIcon, TruckIcon, WrenchIcon, ArrowRightIcon } from '@/components/Icons';
+
+const URL = 'https://www.werepairmac.co.uk/mail-in-repair';
+
+export const metadata: Metadata = {
+  // The root layout appends " | We Repair Mac" via `title.template`, so the
+  // brand is not repeated here. Base kept ≤44 chars so the full title fits 60.
+  title: `Mail-In PS5 & Xbox HDMI Repair UK | £${MAIL_IN_HDMI_PRICE}`,
+  description: `Outside London? Post your PS5 or Xbox to us for an HDMI port repair. £${MAIL_IN_HDMI_PRICE} fixed price, tested on a real display, returned by insured Special Delivery with a 90-day warranty.`,
+  alternates: { canonical: URL },
+  openGraph: {
+    title: `Mail-In PS5 & Xbox HDMI Repair UK | £${MAIL_IN_HDMI_PRICE} | We Repair Mac`,
+    description: `Post your console to us for a £${MAIL_IN_HDMI_PRICE} HDMI port repair, returned insured with a 90-day warranty.`,
+    url: URL,
+  },
+};
+
+const faqs = [
+  {
+    q: `What does the £${MAIL_IN_HDMI_PRICE} cover?`,
+    a: `A new HDMI port fitted and tested on a real display, plus our 90-day warranty on the repair. You pay for posting the console to us, and return postage by insured Special Delivery is added to your invoice at cost.`,
+  },
+  {
+    q: 'Why is mail-in cheaper than a home visit?',
+    a: 'Because there is no travel. An HDMI port is a workshop job either way, so posting the console saves us a collection and a return trip, and we pass that saving on.',
+  },
+  {
+    q: 'What if the damage is worse than the port?',
+    a: 'Sometimes a forced cable also damages the chip behind the port or the board tracks. If we find that, we stop and call you with a quote before doing anything else. If you decide not to go ahead, there is no repair charge and we post it back.',
+  },
+  {
+    q: 'What if you cannot fix it?',
+    a: 'No fix, no fee: you pay nothing for the repair. The only cost is return postage to send the console back to you.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'Most HDMI port repairs are done within a couple of working days of the console reaching us. We message you when it arrives and again when it is on its way back.',
+  },
+  {
+    q: 'Is my console insured while it is with you?',
+    a: 'We photograph every parcel when it arrives and before it leaves, and send it back by tracked and insured Royal Mail Special Delivery. On the way to us, use a tracked and insured service and keep your proof of postage.',
+  },
+  {
+    q: 'I live in London. Can I still post it?',
+    a: 'Yes. If you cannot be home for a collection, posting works anywhere in the UK. For everything else in London, we still come to you.',
+  },
+];
+
+export default function MailInRepairPage() {
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          { name: 'Home', url: 'https://www.werepairmac.co.uk' },
+          { name: 'Mail-In Repair', url: URL },
+        ]}
+      />
+
+      {/* Hero */}
+      <section className="bg-brand-dark text-white py-16">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+            Mail-In Repair · UK-Wide
+          </span>
+          <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
+            Outside our area? Post your console to us.
+          </h1>
+          <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+            PS5 and Xbox HDMI port repairs from anywhere in the UK. Fixed price, tested on a real display, and sent back insured with a 90-day warranty.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href="tel:07378349222" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call 0737 834 9222
+            </a>
+            <a href={MAIL_IN_WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-ghost-white py-3.5 px-6 text-base">
+              Start on WhatsApp <ArrowRightIcon className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Price */}
+      <section className="py-14 bg-white">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 text-center">
+            <div className="text-sm text-gray-500 uppercase tracking-wider font-semibold mb-1">Mail-in HDMI port repair</div>
+            <div className="text-5xl font-extrabold text-brand mb-2">£{MAIL_IN_HDMI_PRICE}</div>
+            <p className="text-sm text-gray-500 max-w-md mx-auto mb-6">
+              Fixed price for a standard HDMI port replacement. Damage beyond the port is quoted before any work. No fix, no fee.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-600">
+              <span className="inline-flex items-center gap-1.5"><WrenchIcon className="w-4 h-4 text-brand" /> Tested on a real display</span>
+              <span className="inline-flex items-center gap-1.5"><TruckIcon className="w-4 h-4 text-brand" /> Returned by insured Special Delivery</span>
+              <span className="inline-flex items-center gap-1.5"><ShieldCheckIcon className="w-4 h-4 text-brand" /> 90-day warranty</span>
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <h2 className="section-heading text-center">Consoles we repair by post</h2>
+            <div className="grid sm:grid-cols-3 gap-3 mt-6">
+              {mailInConsoles.map((item) => (
+                <div key={item} className="flex items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+                  <CheckIcon className="w-4 h-4 text-brand flex-shrink-0" />
+                  <span className="text-sm font-medium text-gray-800">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-16 bg-gray-50 border-t border-gray-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <h2 className="section-heading text-center">How mail-in works</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+            {mailInSteps.map((step, i) => (
+              <div key={step.title} className="card">
+                <div className="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm mb-3">
+                  {i + 1}
+                </div>
+                <h3 className="font-bold text-gray-900 mb-1.5">{step.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Packing */}
+      <section className="py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-4">
+          <h2 className="section-heading">How to pack your console</h2>
+          <p className="text-gray-500 mt-2">Most transit damage comes from loose packing. Five minutes here protects your console.</p>
+          <ul className="mt-6 space-y-3">
+            {mailInPacking.map((tip) => (
+              <li key={tip} className="flex items-start gap-3 text-gray-700">
+                <CheckIcon className="w-4 h-4 text-brand flex-shrink-0 mt-1" />
+                <span className="text-sm leading-relaxed">{tip}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Other mail-in repairs */}
+      <section className="py-16 bg-gray-50 border-t border-gray-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10">
+            <h2 className="section-heading">Other workshop repairs by post</h2>
+            <p className="text-gray-500 mt-2 max-w-xl mx-auto">
+              Specialist repairs we can also take by post. These are inspected and quoted before any work starts.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {mailInOtherRepairs.map((r) => (
+              <div key={r.title} className="card">
+                <h3 className="font-bold text-gray-900 mb-1.5">{r.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{r.desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-sm text-gray-500 mt-8">
+            In London, Surrey or nearby? We come to you instead. <Link href="/quote" className="text-brand font-semibold hover:underline">Get a quote for a home visit</Link>.
+          </p>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-4">
+          <h2 className="section-heading text-center">Mail-in repair FAQs</h2>
+          <div className="mt-8">
+            <FAQAccordion items={faqs} />
+          </div>
+          <div className="mt-10 text-center">
+            <a href="tel:07378349222" className="btn-primary py-3.5 px-8 text-base inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call 0737 834 9222 to start
+            </a>
+          </div>
+        </div>
+      </section>
+      <FAQSchema items={faqs} />
+    </>
+  );
+}

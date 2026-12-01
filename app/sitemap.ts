@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // pool and the site answers almost none of it outside /blog.
     { url: `${base}/common-computer-problems-london`, lastModified: contentDate('2026-08-09'), priority: 0.9 },
     { url: `${base}/remote-support`, lastModified: contentDate(), priority: 0.8 },
+    { url: `${base}/mail-in-repair`, lastModified: contentDate('2026-12-01'), priority: 0.7 },
     { url: `${base}/care-plans`, lastModified: contentDate(), priority: 0.7 },
     { url: `${base}/privacy`, lastModified: contentDate('2026-07-19'), priority: 0.3 },
     { url: `${base}/cookies`, lastModified: contentDate('2026-07-19'), priority: 0.3 },

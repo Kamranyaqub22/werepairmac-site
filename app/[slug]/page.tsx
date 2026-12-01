@@ -17,6 +17,7 @@ import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import TrustBadges from '@/components/TrustBadges';
 import LocationMap from '@/components/LocationMap';
 import ServicePriceGuide from '@/components/ServicePriceGuide';
+import MailInCallout from '@/components/MailInCallout';
 import ServiceCommonIssues from '@/components/ServiceCommonIssues';
 import RelatedAdvice from '@/components/RelatedAdvice';
 import RelatedRepairs from '@/components/RelatedRepairs';
@@ -353,6 +354,9 @@ function ServicePage({ slug }: { slug: string }) {
 
       {/* Typical costs — server-rendered so the figures are actually indexable */}
       <ServicePriceGuide service={service} />
+
+      {/* Mail-in option for visitors outside the call-out area — console pages only */}
+      {service.category === 'Consoles & Gaming' && <MailInCallout />}
 
       {/* Symptom-level detail. Service pages only, deliberately: the same block on
           every combo page for a service would be identical copy across dozens of
