@@ -81,8 +81,18 @@ export default function Header({ showRepairs = false }: HeaderProps) {
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setServicesOpen(false);
+              }}
             >
-              <button className="flex items-center gap-1 hover:text-brand transition-colors">
+              <button
+                type="button"
+                className="flex items-center gap-1 hover:text-brand transition-colors"
+                aria-haspopup="true"
+                aria-expanded={servicesOpen}
+                onClick={() => setServicesOpen(true)}
+                onKeyDown={(e) => { if (e.key === 'Escape') setServicesOpen(false); }}
+              >
                 Services
                 <ChevronDownIcon className="w-3.5 h-3.5 text-gray-400" />
               </button>

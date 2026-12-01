@@ -13,7 +13,7 @@ import { getLatestBlogPosts, formatBlogDate } from '@/lib/blog';
 import { PhoneIcon, ShieldCheckIcon, ClockIcon, TruckIcon, WrenchIcon, ArrowRightIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Mac, Laptop & Console Repair London | We Come To You',
+  title: 'Mac & Laptop Repair London | We Come To You | We Repair Mac',
   description:
     'London\'s mobile Mac, laptop & console repair service. Same-day home or office visits, no shop needed. No fix, no fee. Call 07378 349222.',
   alternates: { canonical: 'https://www.werepairmac.co.uk' },
