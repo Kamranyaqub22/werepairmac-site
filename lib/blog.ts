@@ -1536,6 +1536,43 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
       'If the file has gone from every bin and backup, what decides the outcome is the storage it was on. Memory cards, USB sticks and external hard drives usually still hold deleted files for a while. The SSD inside a recent laptop often does not, and an honest answer about that saves you paying for a recovery that cannot work.',
     preventionIntro:
       'Everyone deletes the wrong thing eventually. The difference is whether getting it back takes two minutes or a specialist.',
+  },  {
+    slug: 'xbox-series-x-s-wont-turn-on-power-supply-or-board',
+    title: 'Xbox Series X Or S Won’t Turn On: Power Supply Or Board?',
+    publishedAt: '2026-12-01T08:54:00.000Z',
+    excerpt: 'An Xbox with no lights and no sound is usually the lead, the socket or the internal power supply. How to tell, and when it is the board instead.',
+    category: 'Xbox Repair',
+    serviceSlug: 'xbox-repair-london',
+    image: XBOX_CONSOLE_IMAGE,
+    readingTime: 5,
+    firstResponse: 'When an Xbox Series X or S shows no light and makes no sound at all, the cause is most often the mains lead, the socket or the power supply built into the console, not the mainboard. Unplug it from the wall for at least 10 seconds to let the internal power supply reset, then plug it straight into a wall socket with a lead you know works. If it still does nothing, the power supply is the first suspect and is usually a straightforward replacement; a failed board is less common and is the one that needs workshop repair.',
+    whySpeedMatters: 'A console that is completely dead is not getting worse while it sits unplugged, so there is no rush in the way there is with liquid damage. What does make things worse is repeatedly switching it at the wall when there is a burning smell, a crackle or a click from inside, or trying it on a different lead from an unknown device. If you notice any of those, leave it unplugged until it has been looked at.',
+    quickChecks: [
+      'Unplug the lead from the back of the console and from the wall, wait at least 10 seconds, then plug both ends back in firmly. After a power cut this alone often brings it back.',
+      'Plug it directly into a wall socket rather than an extension lead or surge protector, and prove the socket works with a lamp or phone charger.',
+      'Try another figure-of-eight mains lead if you have one; the same kind of lead is used by many TVs and other consoles.',
+      'Press the power button on the console itself rather than the controller, and note exactly what happens: nothing at all, a light that flashes and goes out, or a sound with no light.',
+    ],
+    engineerChecks: [
+      'Test the internal power supply’s output on the bench, which settles whether the supply or the console behind it is at fault.',
+      'Check the front power button and its connection to the board, a small fault that can stop an otherwise healthy console from switching on.',
+      'Look for signs of a power surge or liquid on the mainboard, including scorch marks or corrosion near the power input, before anything new is connected to it.',
+      'Where the supply has failed, fit a replacement and run the console under a full game load to confirm it is stable; a power supply can often be replaced on-site, while board faults go to the workshop and take a few days.',
+    ],
+    preventionTips: [
+      'Plug the console straight into a wall socket or a good-quality surge-protected strip, not a long daisy chain of extension leads.',
+      'Give it space to breathe. A console boxed into a cabinet runs its power supply hotter for every hour it is on.',
+      'After a power cut or thunderstorm, unplug it for 10 seconds before deciding it is broken.',
+    ],
+    sectionHeadings: [
+      'Is it the lead, the socket or the console?',
+      'Telling a failed power supply from a board fault',
+      'Protecting the power supply from here',
+    ],
+    diagnosisIntro:
+      'From the outside, a dead power supply and a dead board look exactly the same: nothing happens. Telling them apart takes a meter and about half an hour. A console that won’t power on typically comes to £120–£250 to diagnose and repair, and the price is agreed before any part is fitted.',
+    preventionIntro:
+      'The internal power supply takes the brunt of whatever comes through the wall socket. A few habits make it last longer.',
   },
 ];
 
