@@ -28,15 +28,15 @@ export const mailInOtherRepairs = [
 export const mailInSteps = [
   {
     title: 'Message us first',
-    desc: 'Call or WhatsApp with your console model and the fault. We confirm it is an HDMI repair we can do by post, and send you our address with a job reference.',
+    desc: 'Fill in the form, call or WhatsApp with your device and the fault. We confirm it is a repair we can do by post, and send you our address with a job reference.',
   },
   {
     title: 'Post it to us',
-    desc: 'Pack the console well and send it with a tracked, insured service. Write your job reference on a note inside the box. Only the console is needed: keep the controller, stand and cables.',
+    desc: 'Pack it well and send it with a tracked, insured service. Write your job reference on a note inside the box. Send the device only: keep controllers, chargers, stands and cables.',
   },
   {
     title: 'We repair and test it',
-    desc: 'We photograph the parcel when it arrives, fit a new HDMI port and test it on a real display. If we find damage beyond the port, we call you before doing anything.',
+    desc: 'We photograph the parcel when it arrives. HDMI ports are replaced and tested on a real display. For anything else, or damage beyond the port, we call you with a quote before doing any work.',
   },
   {
     title: 'Back to you, insured',
@@ -46,8 +46,8 @@ export const mailInSteps = [
 
 export const mailInPacking = [
   'Use a sturdy box with at least 5cm of padding on every side. The original console box inside an outer box is ideal.',
-  'Wrap the console in bubble wrap, or failing that clean towels. It must not move when you shake the box.',
-  'Send the console only. Remove any disc from the drive.',
-  'Use a tracked and insured service. We recommend Royal Mail Special Delivery Guaranteed by 1pm, which includes compensation cover that comfortably covers a console.',
+  'Wrap the device in bubble wrap, or failing that clean towels. It must not move when you shake the box.',
+  'Send the device only: no controllers, stands or cables. Remove any disc from a console drive.',
+  'Use a tracked and insured service. We recommend Royal Mail Special Delivery Guaranteed by 1pm, which includes compensation cover that comfortably covers a console. For a MacBook, choose extra cover to match its value.',
   'Keep your proof of postage and tracking number until the console is back with you.',
 ];

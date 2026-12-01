@@ -3,6 +3,7 @@ import Link from 'next/link';
 import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
+import ContactForm from '@/components/ContactForm';
 import {
   MAIL_IN_HDMI_PRICE,
   MAIL_IN_WHATSAPP,
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   // The root layout appends " | We Repair Mac" via `title.template`, so the
   // brand is not repeated here. Base kept ≤44 chars so the full title fits 60.
   title: `Mail-In PS5 & Xbox HDMI Repair UK | £${MAIL_IN_HDMI_PRICE}`,
-  description: `Outside London? Post your PS5 or Xbox to us for an HDMI port repair. £${MAIL_IN_HDMI_PRICE} fixed price, tested on a real display, returned by insured Special Delivery with a 90-day warranty.`,
+  description: `Outside London? Post your PS5 or Xbox to us for a £${MAIL_IN_HDMI_PRICE} HDMI port repair. MacBook board, liquid damage and data recovery by post too. Returned insured, 90-day warranty.`,
   alternates: { canonical: URL },
   openGraph: {
     title: `Mail-In PS5 & Xbox HDMI Repair UK | £${MAIL_IN_HDMI_PRICE} | We Repair Mac`,
@@ -54,6 +55,10 @@ const faqs = [
     a: 'We photograph every parcel when it arrives and before it leaves, and send it back by tracked and insured Royal Mail Special Delivery. On the way to us, use a tracked and insured service and keep your proof of postage.',
   },
   {
+    q: 'Can I post a MacBook?',
+    a: 'Yes, for logic board faults, liquid damage and data recovery. We inspect it when it arrives and quote before any work. Please back up anything you can first, and tell us the device value so we can return it with the right level of insurance.',
+  },
+  {
     q: 'I live in London. Can I still post it?',
     a: 'Yes. If you cannot be home for a collection, posting works anywhere in the UK. For everything else in London, we still come to you.',
   },
@@ -76,14 +81,17 @@ export default function MailInRepairPage() {
             Mail-In Repair · UK-Wide
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
-            Outside our area? Post your console to us.
+            Outside our area? Post it to us.
           </h1>
           <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
-            PS5 and Xbox HDMI port repairs from anywhere in the UK. Fixed price, tested on a real display, and sent back insured with a 90-day warranty.
+            PS5 and Xbox HDMI port repairs from anywhere in the UK for a fixed £{MAIL_IN_HDMI_PRICE}. MacBook logic board, liquid damage and data recovery repairs too, quoted after inspection. Everything comes back insured with a 90-day warranty.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="tel:07378349222" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 0737 834 9222
+            <a href="#mail-in-form" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
+              Start a mail-in repair <ArrowRightIcon className="w-4 h-4" />
+            </a>
+            <a href="tel:07378349222" className="btn-ghost-white py-3.5 px-6 text-base inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> 0737 834 9222
             </a>
             <a href={MAIL_IN_WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-ghost-white py-3.5 px-6 text-base">
               Start on WhatsApp <ArrowRightIcon className="w-4 h-4" />
@@ -143,8 +151,8 @@ export default function MailInRepairPage() {
       {/* Packing */}
       <section className="py-16 bg-white">
         <div className="max-w-3xl mx-auto px-4">
-          <h2 className="section-heading">How to pack your console</h2>
-          <p className="text-gray-500 mt-2">Most transit damage comes from loose packing. Five minutes here protects your console.</p>
+          <h2 className="section-heading">How to pack your device</h2>
+          <p className="text-gray-500 mt-2">Most transit damage comes from loose packing. Five minutes here protects your device.</p>
           <ul className="mt-6 space-y-3">
             {mailInPacking.map((tip) => (
               <li key={tip} className="flex items-start gap-3 text-gray-700">
@@ -160,9 +168,9 @@ export default function MailInRepairPage() {
       <section className="py-16 bg-gray-50 border-t border-gray-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10">
-            <h2 className="section-heading">Other workshop repairs by post</h2>
+            <h2 className="section-heading">Mac and other workshop repairs by post</h2>
             <p className="text-gray-500 mt-2 max-w-xl mx-auto">
-              Specialist repairs we can also take by post. These are inspected and quoted before any work starts.
+              Specialist repairs we also take by post. We inspect the device when it arrives and quote before any work starts. If you decide not to go ahead, we post it back.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -173,14 +181,38 @@ export default function MailInRepairPage() {
               </div>
             ))}
           </div>
-          <p className="text-center text-sm text-gray-500 mt-8">
+          <p className="text-center text-xs text-gray-400 mt-6">
+            Batteries, screens and keyboards are not taken by post. Screens in particular are easily damaged in transit.
+          </p>
+          <p className="text-center text-sm text-gray-500 mt-4">
             In London, Surrey or nearby? We come to you instead. <Link href="/quote" className="text-brand font-semibold hover:underline">Get a quote for a home visit</Link>.
           </p>
         </div>
       </section>
 
+      {/* Enquiry form */}
+      <section id="mail-in-form" className="py-16 bg-white scroll-mt-24">
+        <div className="max-w-2xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="section-heading">Start a mail-in repair</h2>
+            <p className="text-gray-500 mt-2">
+              Tell us the device and the fault. We will confirm it is a repair we can do by post and send you our address with a job reference.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
+            <ContactForm
+              source="Mail-in"
+              devicePlaceholder="e.g. PS5 Slim - no picture on TV after cable was pulled"
+              areaPlaceholder="e.g. Manchester, M1"
+              messagePlaceholder="Anything else about the fault, or what has been tried already..."
+              submitLabel="Send mail-in request →"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-gray-50 border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="section-heading text-center">Mail-in repair FAQs</h2>
           <div className="mt-8">
@@ -188,7 +220,7 @@ export default function MailInRepairPage() {
           </div>
           <div className="mt-10 text-center">
             <a href="tel:07378349222" className="btn-primary py-3.5 px-8 text-base inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 0737 834 9222 to start
+              <PhoneIcon className="w-4 h-4" /> Call 0737 834 9222
             </a>
           </div>
         </div>

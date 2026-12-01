@@ -6,7 +6,22 @@ import { HONEYPOT_FIELD } from '@/lib/enquiry';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
-export default function ContactForm() {
+interface ContactFormProps {
+  /** Tag prefixed to the device field so the inbox subject shows where the enquiry came from (e.g. "Mail-in"). */
+  source?: string;
+  devicePlaceholder?: string;
+  areaPlaceholder?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+}
+
+export default function ContactForm({
+  source,
+  devicePlaceholder = 'e.g. MacBook Pro 2021 - cracked screen',
+  areaPlaceholder = 'e.g. Kingston, KT1',
+  messagePlaceholder = 'Any other information about the fault...',
+  submitLabel = 'Send Request →',
+}: ContactFormProps = {}) {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   // When the form appeared — a submission seconds later is a script, not a person.
@@ -25,7 +40,7 @@ export default function ContactForm() {
       name: (form.elements.namedItem('name') as HTMLInputElement).value,
       phone: (form.elements.namedItem('phone') as HTMLInputElement).value,
       email: (form.elements.namedItem('email') as HTMLInputElement).value,
-      device: (form.elements.namedItem('device') as HTMLInputElement).value,
+      device: (source ? `[${source}] ` : '') + (form.elements.namedItem('device') as HTMLInputElement).value,
       area: (form.elements.namedItem('area') as HTMLInputElement).value,
       message: (form.elements.namedItem('body') as HTMLTextAreaElement).value,
       contactMethod: (form.elements.namedItem('contactMethod') as HTMLSelectElement).value,
@@ -125,7 +140,7 @@ export default function ContactForm() {
           type="text"
           name="device"
           required
-          placeholder="e.g. MacBook Pro 2021 - cracked screen"
+          placeholder={devicePlaceholder}
           className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
         />
       </div>
@@ -138,7 +153,7 @@ export default function ContactForm() {
           name="area"
           required
           autoComplete="postal-code"
-          placeholder="e.g. Kingston, KT1"
+          placeholder={areaPlaceholder}
           className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
         />
       </div>
@@ -150,7 +165,7 @@ export default function ContactForm() {
         <textarea
           name="body"
           rows={4}
-          placeholder="Any other information about the fault..."
+          placeholder={messagePlaceholder}
           className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand resize-none"
         />
       </div>
@@ -166,7 +181,7 @@ export default function ContactForm() {
         disabled={status === 'sending'}
         className="btn-primary w-full justify-center py-3 disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {status === 'sending' ? 'Sending…' : 'Send Request →'}
+        {status === 'sending' ? 'Sending…' : submitLabel}
       </button>
       <PrivacyNote />
       <p className="text-xs text-gray-400 text-center">
