@@ -31,7 +31,8 @@ function readSnapshot(): GoogleReviewsData | null {
     const raw = fs.readFileSync(path.join(process.cwd(), 'lib', 'reviews-snapshot.json'), 'utf8');
     const snapshot = JSON.parse(raw);
     if (!snapshot.rating || !snapshot.total) return null;
-    return { reviews: snapshot.reviews ?? [], rating: snapshot.rating, total: snapshot.total };
+    const reviews = ((snapshot.reviews ?? []) as GoogleReview[]).filter((r) => r.text?.trim());
+    return { reviews, rating: snapshot.rating, total: snapshot.total };
   } catch {
     return null;
   }
@@ -52,7 +53,11 @@ export async function fetchGoogleReviews(): Promise<GoogleReviewsData | null> {
         const json = await res.json();
         if (json.status === 'OK') {
           const result: PlacesResult = json.result;
-          const fiveStars = (result.reviews ?? []).filter((review) => review.rating === 5);
+          // Five-star reviews that actually have written text. Google allows
+          // star-only reviews, which rendered as an empty quote card ("“”").
+          const fiveStars = (result.reviews ?? []).filter(
+            (review) => review.rating === 5 && review.text?.trim()
+          );
 
           return {
             reviews: fiveStars,

@@ -2,6 +2,14 @@ import { StarIcon } from '@/components/Icons';
 import { fetchGoogleReviews } from '@/lib/googleReviews';
 import { GOOGLE_BUSINESS_LISTING_URL, GOOGLE_REVIEW_URL } from '@/lib/googleBusiness';
 
+// Shorten long reviews on a word boundary rather than mid-word.
+function truncateAtWord(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:!?-]+$/, '') + '…';
+}
+
 function StarRow({ count, size = 'w-4 h-4' }: { count: number; size?: string }) {
   return (
     <div className="flex text-amber-400">
@@ -132,8 +140,18 @@ export default async function GoogleReviews() {
               )}
 
               <p className="text-sm text-gray-600 leading-relaxed mt-2 flex-1">
-                &ldquo;{r.text.length > 200 ? r.text.slice(0, 200).trimEnd() + '…' : r.text}&rdquo;
+                &ldquo;{truncateAtWord(r.text, 260)}&rdquo;
               </p>
+              {r.text.length > 260 && (
+                <a
+                  href={GOOGLE_BUSINESS_LISTING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 text-xs text-brand font-semibold hover:underline"
+                >
+                  Read full review on Google
+                </a>
+              )}
             </div>
           ))}
         </div>
