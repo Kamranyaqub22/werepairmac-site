@@ -1,4 +1,4 @@
-// Mail-in repair service: one source for the price, steps and rules, used by
+// Mail-in repair service: one source for the steps and rules, used by
 // the /mail-in-repair page and the callout on console service pages.
 //
 // Mail-in exists for customers outside our call-out area, chiefly console HDMI
@@ -6,8 +6,9 @@
 // It is deliberately NOT promoted as an alternative to the London home visit:
 // the on-site service stays the headline everywhere else on the site.
 
-/** Fixed price for a standard console HDMI port replacement sent in by post. */
-export const MAIL_IN_HDMI_PRICE = 110;
+// No price is published for mail-in: the owner confirms the cost with each
+// customer before anything is posted. Do not add a figure back to the page,
+// its metadata or the console-page callout.
 
 export const MAIL_IN_WHATSAPP =
   'https://wa.me/447378349222?text=Hi%2C%20I%27d%20like%20to%20post%20my%20console%20in%20for%20an%20HDMI%20repair';

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { MAIL_IN_HDMI_PRICE } from '@/lib/mailIn';
 import { TruckIcon, ArrowRightIcon } from '@/components/Icons';
 
 // Mail-in option for visitors outside the call-out area. Shown only on the
@@ -19,7 +18,7 @@ export default function MailInCallout({ variant }: { variant: 'console' | 'speci
     variant === 'console'
       ? {
           heading: 'Outside our area? Post your console to us.',
-          body: `PS5 and Xbox HDMI port repairs by post from anywhere in the UK, £${MAIL_IN_HDMI_PRICE} fixed price. Returned by insured Special Delivery with a 90-day warranty.`,
+          body: 'PS5 and Xbox HDMI port repairs by post from anywhere in the UK, with the cost confirmed before you post anything. Returned by insured Special Delivery with a 90-day warranty.',
         }
       : {
           heading: 'Outside our area? Post it to us.',

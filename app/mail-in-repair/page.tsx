@@ -5,7 +5,6 @@ import FAQSchema from '@/components/FAQSchema';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import ContactForm from '@/components/ContactForm';
 import {
-  MAIL_IN_HDMI_PRICE,
   MAIL_IN_WHATSAPP,
   mailInConsoles,
   mailInOtherRepairs,
@@ -19,24 +18,28 @@ const URL = 'https://www.werepairmac.co.uk/mail-in-repair';
 export const metadata: Metadata = {
   // The root layout appends " | We Repair Mac" via `title.template`, so the
   // brand is not repeated here. Base kept ≤44 chars so the full title fits 60.
-  title: `Mail-In PS5 & Xbox HDMI Repair UK | £${MAIL_IN_HDMI_PRICE}`,
-  description: `Outside London? Post your PS5 or Xbox to us for a £${MAIL_IN_HDMI_PRICE} HDMI port repair. MacBook board, liquid damage and data recovery by post too. Returned insured, 90-day warranty.`,
+  title: 'Mail-In PS5 & Xbox HDMI Port Repair UK',
+  description: 'Outside London? Post your PS5 or Xbox to us for an HDMI port repair. MacBook board, liquid damage and data recovery by post too, with a 90-day warranty.',
   alternates: { canonical: URL },
   openGraph: {
-    title: `Mail-In PS5 & Xbox HDMI Repair UK | £${MAIL_IN_HDMI_PRICE} | We Repair Mac`,
-    description: `Post your console to us for a £${MAIL_IN_HDMI_PRICE} HDMI port repair, returned insured with a 90-day warranty.`,
+    title: 'Mail-In PS5 & Xbox HDMI Port Repair UK | We Repair Mac',
+    description: 'Post your console to us for an HDMI port repair, returned insured with a 90-day warranty.',
     url: URL,
   },
 };
 
 const faqs = [
   {
-    q: `What does the £${MAIL_IN_HDMI_PRICE} cover?`,
-    a: `A new HDMI port fitted and tested on a real display, plus our 90-day warranty on the repair. You pay for posting the console to us, and return postage by insured Special Delivery is added to your invoice at cost.`,
+    q: 'How much does a mail-in repair cost?',
+    a: 'Message us with your console and the fault first, and we confirm the cost before you post anything, so there are no surprises. You pay for posting the console to us, and return postage by insured Special Delivery is added to your invoice at cost.',
   },
   {
-    q: 'Why is mail-in cheaper than a home visit?',
-    a: 'Because there is no travel. An HDMI port is a workshop job either way, so posting the console saves us a collection and a return trip, and we pass that saving on.',
+    q: 'What does an HDMI port repair include?',
+    a: 'A new HDMI port fitted and tested on a real display, plus our 90-day warranty on the repair.',
+  },
+  {
+    q: 'Why post it rather than book a visit?',
+    a: 'An HDMI port is a workshop job either way, so posting the console saves waiting for a collection and a return trip. For anyone outside our call-out area, it is the quickest way to get it fixed.',
   },
   {
     q: 'What if the damage is worse than the port?',
@@ -84,7 +87,7 @@ export default function MailInRepairPage() {
             Outside our area? Post it to us.
           </h1>
           <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
-            PS5 and Xbox HDMI port repairs from anywhere in the UK for a fixed £{MAIL_IN_HDMI_PRICE}. MacBook logic board, liquid damage and data recovery repairs too, quoted after inspection. Everything comes back insured with a 90-day warranty.
+            PS5 and Xbox HDMI port repairs from anywhere in the UK, with the cost confirmed before you post anything. MacBook logic board, liquid damage and data recovery repairs too, quoted after inspection. Everything comes back insured with a 90-day warranty.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a href="#mail-in-form" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
@@ -100,14 +103,14 @@ export default function MailInRepairPage() {
         </div>
       </section>
 
-      {/* Price */}
+      {/* What the HDMI repair includes (no price published: confirmed per job) */}
       <section className="py-14 bg-white">
         <div className="max-w-4xl mx-auto px-4">
           <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 text-center">
             <div className="text-sm text-gray-500 uppercase tracking-wider font-semibold mb-1">Mail-in HDMI port repair</div>
-            <div className="text-5xl font-extrabold text-brand mb-2">£{MAIL_IN_HDMI_PRICE}</div>
+            <div className="text-2xl md:text-3xl font-extrabold text-brand mb-2">Cost confirmed before you post</div>
             <p className="text-sm text-gray-500 max-w-md mx-auto mb-6">
-              Fixed price for a standard HDMI port replacement. Damage beyond the port is quoted before any work. No fix, no fee.
+              Message us with your console and the fault and we confirm the cost up front. Damage beyond the port is quoted before any work. No fix, no fee.
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-600">
               <span className="inline-flex items-center gap-1.5"><WrenchIcon className="w-4 h-4 text-brand" /> Tested on a real display</span>
