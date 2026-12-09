@@ -11,7 +11,9 @@
  *    square is ~40% bigger, which is what survives scratches and tiny prints.
  *    /S and /C are 307 redirects in next.config.mjs to /scan?src=sticker|card.
  *  - Error correction H: up to ~30% of the code can be lost and still scan.
- *  - No logo inside the code, so all of that 30% is kept for damage.
+ *  - Logo only in the big codes (main ticket code, card), kept to ~6% of the
+ *    modules. The spare, seal and mini codes stay plain so they keep the
+ *    whole 30% for damage.
  *  - The main sticker carries two codes (see the twin ticket below).
  *  - Solid, joined-up modules and a 3-module quiet zone; dark navy on white
  *    only (the orange is never part of the code).
@@ -44,12 +46,18 @@ const QUIET = 3; // modules of white around the code
  * neighbours (solid ink, nothing thin to wear away) and rounded finder eyes.
  * Returns markup drawn at (x, y) with total side `size` mm, quiet zone included.
  */
-export function qrGroup(text, x, y, size, { background = true } = {}) {
+export function qrGroup(text, x, y, size, { background = true, logo = false } = {}) {
   const qr = QRCode.create(text, { errorCorrectionLevel: 'H' });
   const n = qr.modules.size;
   const dark = (r, c) => r >= 0 && c >= 0 && r < n && c < n && qr.modules.get(r, c);
+  // Optional centre logo: clears a 7x7-module square (~24% of the width, ~6%
+  // of the modules). Only data lives there, which level H rebuilds; the corner
+  // squares, timing lines and alignment square are never covered.
+  const L = logo && process.env.QR_LOGO !== '0' ? 7 : 0;
+  const lo = (n - L) / 2;
+  const inLogo = (r, c) => L && r >= lo && r < lo + L && c >= lo && c < lo + L;
   const inFinder = (r, c) =>
-    (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+    (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7) || inLogo(r, c);
   // One single path, so touching modules show no hairline seams. Each module
   // is a full square whose outer corners are rounded only where it has no
   // neighbour, so runs of modules flow into smooth solid shapes
@@ -80,9 +88,25 @@ export function qrGroup(text, x, y, size, { background = true } = {}) {
     svg: `<g transform="translate(${x} ${y}) scale(${s})">
       ${background ? `<rect width="${total}" height="${total}" fill="#fff"/>` : ''}
       <g transform="translate(${QUIET} ${QUIET})" fill="${INK}"><path d="${parts.join('')}"/>${eye(0, 0)}${eye(0, n - 7)}${eye(n - 7, 0)}</g>
+      ${L ? `<g transform="translate(${QUIET + lo + 0.35} ${QUIET + lo + 0.35}) scale(${(L - 0.7) / 100})">${LOGO_MARK}</g>` : ''}
     </g>`,
   };
 }
+
+/**
+ * Icon-only logo mark (the screen, tablet and phone from logo.png), redrawn
+ * bold enough to stay crisp at ~6 mm. 100 x 100 units.
+ */
+export const LOGO_MARK = `
+  <rect width="100" height="100" rx="24" fill="${NAVY}"/>
+  <g fill="none" stroke="#fff" stroke-width="6.5" stroke-linejoin="round">
+    <rect x="33" y="22" width="48" height="34" rx="3"/>
+    <path d="M44 64.5h40" stroke-linecap="round"/>
+    <rect x="17" y="37" width="25" height="41" rx="3.5" fill="${NAVY}"/>
+    <rect x="62" y="50" width="20" height="30" rx="3" fill="${NAVY}"/>
+  </g>
+  <rect x="68.5" y="56.5" width="7" height="13" rx="1.2" fill="${ORANGE}"/>
+  <circle cx="29.5" cy="71" r="2.6" fill="#fff"/>`;
 
 /** Small decorative cluster of rounded "pixels" echoing the QR style. */
 const pixels = (x, y, s, opacity, fill = '#fff') => {
@@ -108,7 +132,7 @@ export const designs = [
     name: 'twin-ticket-70x46mm',
     w: 70, h: 46, link: LINKS.sticker,
     build() {
-      const main = qrGroup(this.link, 4, 4.2, 32);
+      const main = qrGroup(this.link, 4, 4.2, 32, { logo: true });
       const spare = qrGroup(this.link, 40.4, 15.6, 16.2, { background: false });
       return {
         qrBoxes: [[4, 4.2, 32, 32], [40.4, 15.6, 16.2, 16.2]],
@@ -188,7 +212,7 @@ export const designs = [
     name: 'card-back-85x55mm',
     w: 85, h: 55, link: LINKS.card,
     build() {
-      const q = qrGroup(this.link, 6.5, 10.5, 34);
+      const q = qrGroup(this.link, 6.5, 10.5, 34, { logo: true });
       return {
         qrBoxes: [[6.5, 10.5, 34, 34]],
         svg: `
