@@ -8,6 +8,7 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import MobileCTABar from '@/components/MobileCTABar';
 import CookieConsent from '@/components/CookieConsent';
 import CallTracking from '@/components/CallTracking';
+import HideOnPaths from '@/components/HideOnPaths';
 import { hasCaseStudies } from '@/lib/caseStudies';
 
 // `variable` exposes the font as --font-inter, which resolves to
@@ -91,13 +92,17 @@ export default function RootLayout({
         <meta name="ICBM" content="51.404, -0.257" />
       </head>
       <body>
-        <Header showRepairs={hasCaseStudies()} />
+        <HideOnPaths>
+          <Header showRepairs={hasCaseStudies()} />
+        </HideOnPaths>
         <main>{children}</main>
-        <Footer />
-        {/* Spacer so the fixed mobile bar never hides the footer's last row */}
-        <div className="h-16 sm:hidden print:hidden" aria-hidden="true" />
-        <WhatsAppButton />
-        <MobileCTABar />
+        <HideOnPaths>
+          <Footer />
+          {/* Spacer so the fixed mobile bar never hides the footer's last row */}
+          <div className="h-16 sm:hidden print:hidden" aria-hidden="true" />
+          <WhatsAppButton />
+          <MobileCTABar />
+        </HideOnPaths>
 
         {/* Google Analytics 4 — loaded only after cookie consent */}
         <CookieConsent />
