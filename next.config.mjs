@@ -38,6 +38,13 @@ const nextConfig = {
   // rather than guessed at in a header block.
   async headers() {
     return [
+      // QR-code pages are private: reachable by scanning, never by search.
+      // A header (not robots.txt Disallow) so Google can still read the
+      // noindex. Covers the page, the vCard download and the short links.
+      ...['/scan', '/scan/:path*', '/S', '/s', '/C', '/c'].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      })),
       {
         source: '/:path*',
         headers: [

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: { absolute: 'We Repair Mac Call Out | Call, WhatsApp or Save Our Number' },
   description: 'Call, WhatsApp or save our number in one tap. Mac, laptop, PC and console repair across London. We come to you.',
   alternates: { canonical: URL },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
   openGraph: {
     title: 'We Repair Mac Call Out',
     description: 'Call, WhatsApp or save our number in one tap. We come to you across London.',
