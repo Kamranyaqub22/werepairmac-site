@@ -94,19 +94,21 @@ export function qrGroup(text, x, y, size, { background = true, logo = false } = 
 }
 
 /**
- * Icon-only logo mark (the screen, tablet and phone from logo.png), redrawn
- * bold enough to stay crisp at ~6 mm. 100 x 100 units.
+ * Icon-only logo mark: screen, tablet and phone. Layout from an OpenArt
+ * (GPT Image 2.5) concept, redrawn here as clean vector shapes so it stays
+ * crisp at ~6 mm. 100 x 100 units.
  */
 export const LOGO_MARK = `
-  <rect width="100" height="100" rx="24" fill="${NAVY}"/>
-  <g fill="none" stroke="#fff" stroke-width="6.5" stroke-linejoin="round">
-    <rect x="33" y="22" width="48" height="34" rx="3"/>
-    <path d="M44 64.5h40" stroke-linecap="round"/>
-    <rect x="17" y="37" width="25" height="41" rx="3.5" fill="${NAVY}"/>
-    <rect x="62" y="50" width="20" height="30" rx="3" fill="${NAVY}"/>
+  <rect width="100" height="100" rx="19" fill="${NAVY}"/>
+  <g fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="21" y="15" width="68" height="43" rx="3.5"/>
+    <path d="M57 58v15M51.5 74.5h11"/>
+    <rect x="9" y="34" width="38" height="49" rx="5" fill="${NAVY}"/>
+    <rect x="66.5" y="41.5" width="25" height="42" rx="4.5" fill="${NAVY}"/>
   </g>
-  <rect x="68.5" y="56.5" width="7" height="13" rx="1.2" fill="${ORANGE}"/>
-  <circle cx="29.5" cy="71" r="2.6" fill="#fff"/>`;
+  <rect x="71.5" y="46.5" width="15" height="25.5" rx="1.6" fill="${ORANGE}"/>
+  <rect x="75" y="76" width="8" height="3.2" rx="1.6" fill="#fff"/>
+  <circle cx="28" cy="76.5" r="2.4" fill="#fff"/>`;
 
 /** Small decorative cluster of rounded "pixels" echoing the QR style. */
 const pixels = (x, y, s, opacity, fill = '#fff') => {
