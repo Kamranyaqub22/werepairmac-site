@@ -1,15 +1,23 @@
 # QR stickers and card
 
-Every code opens https://www.werepairmac.co.uk/scan (call, WhatsApp, save contact).
-Stickers use `?src=sticker`, the card uses `?src=card`, so GA4 shows which one people scanned.
+Every code opens the /scan page (call, WhatsApp, save contact).
+
+- Stickers encode `HTTPS://WWW.WEREPAIRMAC.CO.UK/S`, the card `.../C`. Both are
+  307 redirects (next.config.mjs) to `/scan?src=sticker` / `/scan?src=card`, so
+  GA4 shows which was scanned. Keep those redirects forever: printed codes depend on them.
+- Upper-case short link = QR alphanumeric mode = 29x29 code with big squares.
+  Error correction H (~30% of the code can be lost).
 
 | File | Size | Use |
 |---|---|---|
-| sticker-40x50mm | 40 × 50 mm, 3 mm rounded corners | Main sticker: underside of laptops, back of PCs and consoles |
-| round-sticker-50mm | 50 mm circle | Lids, console tops |
-| mini-sticker-25x30mm | 25 × 30 mm | Small spots, chargers |
+| twin-ticket-70x46mm | 70 x 46 mm | Main sticker. Two codes: if one wears, scan the other. Logo in the big code. Write-on repair date. |
+| seal-48mm | 48 mm circle | Lids, console tops |
+| mini-25x30mm | 25 x 30 mm | Chargers and small spots only (single code, no spare) |
 | card-back-85x55mm | UK business card | Back of business cards |
-| sticker-sheet-A4.pdf | A4, 20 stickers | Home printing on A4 sticker paper (cut on the dashed lines) |
+| sheet-A4-*.pdf | A4 | Home printing on A4 vinyl sticker paper |
 
-Send the **PDF** to a printer (exact size, sharp vector QR). The PNGs are 600 dpi for online print shops that want images.
-Regenerate with `node scripts/qr-stickers.mjs` (see the comment at the top). The script also decodes every code to check it scans.
+Send the PDF to the printer (exact size, vector). PNGs are 600 dpi; SVGs are editable.
+
+Regenerate: `node scripts/qr-stickers.mjs`. Wear test: `node scripts/qr-damage-test.mjs`
+(simulated scuffs, scratches, worn edges, peeling, dirt, fading, blur; two decoders).
+Deps for both: `npm i --no-save qrcode jsqr @zxing/library`.
