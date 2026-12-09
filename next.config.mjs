@@ -57,6 +57,12 @@ const nextConfig = {
   async redirects() {
     return [
       ...retiredComboRedirects,
+      // Short links printed in the QR stickers / cards. Upper-case on purpose:
+      // "HTTPS://WWW.WEREPAIRMAC.CO.UK/S" fits QR alphanumeric mode, giving a
+      // smaller code with bigger squares that survives scratches. Temporary
+      // (307) so the target can change later without reprinting anything.
+      ...['S', 's'].map((source) => ({ source: `/${source}`, destination: '/scan?src=sticker', permanent: false })),
+      ...['C', 'c'].map((source) => ({ source: `/${source}`, destination: '/scan?src=card', permanent: false })),
       // www canonical redirect — non-www → www
       {
         source: '/:path*',
