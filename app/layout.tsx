@@ -92,10 +92,16 @@ export default function RootLayout({
         <meta name="ICBM" content="51.404, -0.257" />
       </head>
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-modal focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-brand focus:shadow-lg"
+        >
+          Skip to content
+        </a>
         <HideOnPaths>
           <Header showRepairs={hasCaseStudies()} />
         </HideOnPaths>
-        <main>{children}</main>
+        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <HideOnPaths>
           <Footer />
           {/* Spacer so the fixed mobile bar never hides the footer's last row */}

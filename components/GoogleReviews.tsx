@@ -12,9 +12,9 @@ function truncateAtWord(text: string, max: number) {
 
 function StarRow({ count, size = 'w-4 h-4' }: { count: number; size?: string }) {
   return (
-    <div className="flex text-amber-400">
+    <div className="flex text-star" role="img" aria-label={`Rated ${count} out of 5`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <StarIcon key={i} className={`${size} ${i < count ? 'text-amber-400' : 'text-gray-200'}`} />
+        <StarIcon key={i} className={`${size} ${i < count ? 'text-star' : 'text-gray-200'}`} />
       ))}
     </div>
   );
@@ -109,7 +109,7 @@ export default async function GoogleReviews() {
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={r.profile_photo_url}
-                    alt={r.author_name}
+                    alt=""
                     width={36}
                     height={36}
                     className="w-9 h-9 rounded-full object-cover flex-shrink-0"

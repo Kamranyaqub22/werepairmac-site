@@ -30,13 +30,20 @@ const slides = [
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
+  // Auto-advance can be paused (WCAG 2.2.2) and never starts for people who
+  // ask their device for reduced motion.
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+  }, []);
 
   useEffect(() => {
+    if (paused) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [paused]);
 
   return (
     <section className="relative bg-brand overflow-hidden">
@@ -50,7 +57,7 @@ export default function HeroSlider() {
           >
             <Image
               src={slide.src}
-              alt={slide.alt}
+              alt=""
               fill
               sizes="100vw"
               className="object-cover opacity-20"
@@ -120,7 +127,8 @@ export default function HeroSlider() {
                 <Image
                   key={slide.src}
                   src={slide.src}
-                  alt={slide.alt}
+                  alt={i === current ? slide.alt : ''}
+                  aria-hidden={i === current ? undefined : true}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-opacity duration-1000"
@@ -128,18 +136,36 @@ export default function HeroSlider() {
                   priority={i === 0}
                 />
               ))}
-              {/* Dot indicators */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+              {/* Slide controls: 24px hit areas around small dots, plus pause */}
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 z-10">
                 {slides.map((_, i) => (
                   <button
                     key={i}
+                    type="button"
                     onClick={() => setCurrent(i)}
-                    aria-label={`Go to slide ${i + 1}`}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                      i === current ? 'bg-white w-5' : 'bg-white/50'
-                    }`}
-                  />
+                    aria-label={`Show photo ${i + 1} of ${slides.length}`}
+                    aria-current={i === current ? 'true' : undefined}
+                    className="flex h-6 min-w-6 items-center justify-center rounded-full"
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-all duration-300 ${
+                        i === current ? 'bg-white w-5' : 'bg-white/60 w-2'
+                      }`}
+                    />
+                  </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+                  className="ml-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/30 text-white"
+                >
+                  {paused ? (
+                    <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 fill-current" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 fill-current" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" /></svg>
+                  )}
+                </button>
               </div>
             </div>
           </div>

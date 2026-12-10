@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { HONEYPOT_FIELD, CONTACT_METHODS } from '@/lib/enquiry';
+import { Select } from '@/components/ui';
 
 /**
  * A field real visitors never see or reach. Form-filling bots tend to complete
@@ -18,19 +19,17 @@ export function HoneypotField() {
   );
 }
 
-export function ContactMethodField({ className }: { className: string }) {
+/** "Best way to reach you" select, shared by the contact and quote forms. */
+export function ContactMethodField() {
   return (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">Best way to reach you</label>
-      <select name="contactMethod" defaultValue="" className={className}>
-        <option value="">No preference</option>
-        {CONTACT_METHODS.map((m) => (
-          <option key={m} value={m}>
-            {m}
-          </option>
-        ))}
-      </select>
-    </div>
+    <Select label="Best way to reach you" name="contactMethod" defaultValue="">
+      <option value="">No preference</option>
+      {CONTACT_METHODS.map((m) => (
+        <option key={m} value={m}>
+          {m}
+        </option>
+      ))}
+    </Select>
   );
 }
 

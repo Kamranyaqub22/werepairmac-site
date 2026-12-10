@@ -42,7 +42,7 @@ export default function WhatsAppButton() {
         href="https://wa.me/447378349222?text=Hi%2C%20I%20need%20help%20with%20a%20Mac%20or%20laptop%20repair"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
+        aria-label="WhatsApp Engineer: chat with us on WhatsApp"
         className="flex items-center gap-2.5 bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-semibold text-sm shadow-xl rounded-full px-5 py-3.5 transition-all duration-200 hover:scale-105 hover:shadow-2xl"
       >
         <svg

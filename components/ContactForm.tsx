@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { HoneypotField, ContactMethodField, PrivacyNote } from '@/components/EnquiryFields';
 import { HONEYPOT_FIELD } from '@/lib/enquiry';
+import { Input, Textarea } from '@/components/ui';
+import { CheckIcon } from '@/components/Icons';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
@@ -29,6 +31,11 @@ export default function ContactForm({
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
+  // Move focus to the confirmation so screen-reader users hear the result.
+  const successRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (status === 'success') successRef.current?.focus();
+  }, [status]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,16 +78,21 @@ export default function ContactForm({
 
   if (status === 'success') {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-xl p-8 text-center">
-        <div className="text-4xl mb-3">✅</div>
-        <h3 className="text-lg font-bold text-green-800 mb-2">Request Sent!</h3>
-        <p className="text-green-700 text-sm">
+      <div className="bg-success-light border border-success-border rounded-xl p-8 text-center">
+        <span aria-hidden="true" className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-success text-white">
+          <CheckIcon className="w-6 h-6" />
+        </span>
+        <h3 ref={successRef} tabIndex={-1} className="text-lg font-bold text-success mb-2 outline-none">
+          Request sent
+        </h3>
+        <p className="text-gray-700 text-sm">
           We&apos;ll get back to you within 30 minutes. If it&apos;s urgent, call{' '}
-          <a href="tel:07378349222" className="font-semibold underline">07378 349222</a>.
+          <a href="tel:07378349222" className="font-semibold text-brand underline">07378 349222</a>.
         </p>
         <button
+          type="button"
           onClick={() => setStatus('idle')}
-          className="mt-4 text-sm text-green-600 underline hover:text-green-800"
+          className="mt-4 text-sm font-medium text-success underline hover:no-underline"
         >
           Send another request
         </button>
@@ -92,86 +104,17 @@ export default function ContactForm({
     <form onSubmit={handleSubmit} className="space-y-4 relative">
       <HoneypotField />
       <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Full Name *
-          </label>
-          <input
-            type="text"
-            name="name"
-            required
-            autoComplete="name"
-            placeholder="John Smith"
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Phone Number *
-          </label>
-          <input
-            type="tel"
-            name="phone"
-            required
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="07700 900000"
-            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
-          />
-        </div>
+        <Input label="Full name" type="text" name="name" required autoComplete="name" placeholder="John Smith" />
+        <Input label="Phone number" type="tel" name="phone" required autoComplete="tel" inputMode="tel" placeholder="07700 900000" />
       </div>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Email Address
-        </label>
-        <input
-          type="email"
-          name="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Device &amp; Fault *
-        </label>
-        <input
-          type="text"
-          name="device"
-          required
-          placeholder={devicePlaceholder}
-          className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
-        />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Your Area / Postcode *
-        </label>
-        <input
-          type="text"
-          name="area"
-          required
-          autoComplete="postal-code"
-          placeholder={areaPlaceholder}
-          className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
-        />
-      </div>
-      <ContactMethodField className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Additional Details
-        </label>
-        <textarea
-          name="body"
-          rows={4}
-          placeholder={messagePlaceholder}
-          className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand resize-none"
-        />
-      </div>
+      <Input label="Email address" type="email" name="email" autoComplete="email" placeholder="you@example.com" />
+      <Input label="Device and fault" type="text" name="device" required placeholder={devicePlaceholder} />
+      <Input label="Your area or postcode" type="text" name="area" required autoComplete="postal-code" placeholder={areaPlaceholder} />
+      <ContactMethodField />
+      <Textarea label="Additional details" name="body" rows={4} placeholder={messagePlaceholder} />
 
       {status === 'error' && (
-        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="bg-danger-light border border-danger-border rounded-lg px-4 py-3 text-sm text-danger">
           {error}
         </div>
       )}

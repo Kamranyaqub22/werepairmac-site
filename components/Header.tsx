@@ -112,7 +112,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                               href={`/${s.slug}`}
                               className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors group"
                             >
-                              <span className="text-sm flex-shrink-0">{s.icon}</span>
+                              <span className="text-sm flex-shrink-0" aria-hidden="true">{s.icon}</span>
                               <span className="font-medium text-gray-700 text-[12.5px] leading-snug group-hover:text-brand transition-colors">
                                 {s.shortTitle}
                               </span>
@@ -125,7 +125,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                       href="/remote-support"
                       className="flex items-center gap-3 px-6 py-3 hover:bg-gray-50 transition-colors group border-t border-gray-100"
                     >
-                      <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 text-sm">🖥️</div>
+                      <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" aria-hidden="true">🖥️</div>
                       <div>
                         <div className="font-medium text-gray-800 text-[13px] group-hover:text-brand transition-colors">Remote Support</div>
                         <div className="text-[11px] text-gray-500">Fixed today from £49 — no visit needed</div>
@@ -135,7 +135,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                       href="/common-computer-problems-london"
                       className="flex items-center gap-3 px-6 py-3 hover:bg-gray-50 transition-colors group border-t border-gray-100"
                     >
-                      <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 text-sm">🔎</div>
+                      <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" aria-hidden="true">🔎</div>
                       <div>
                         <div className="font-medium text-gray-800 text-[13px] group-hover:text-brand transition-colors">Common Problems</div>
                         <div className="text-[11px] text-gray-500">What your fault is, and what to try first</div>
@@ -167,9 +167,12 @@ export default function Header({ showRepairs = false }: HeaderProps) {
 
           {/* Mobile toggle */}
           <button
-            className="xl:hidden p-2 text-gray-600 hover:text-gray-900"
+            type="button"
+            className="xl:hidden -mr-1 p-3 text-gray-600 hover:text-gray-900"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             {menuOpen ? <XIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
           </button>
@@ -178,7 +181,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="xl:hidden border-t border-gray-100 bg-white">
+        <div id="mobile-menu" className="xl:hidden border-t border-gray-100 bg-white">
           <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1 text-[14px] font-medium text-gray-700">
             <Link href="/" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand transition-colors">Home</Link>
 
@@ -193,7 +196,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                       onClick={() => setMenuOpen(false)}
                       className="flex items-center gap-2 py-2 pl-2 hover:text-brand transition-colors"
                     >
-                      <span className="text-base">{s.icon}</span>
+                      <span className="text-base" aria-hidden="true">{s.icon}</span>
                       {s.shortTitle}
                     </Link>
                   ))}
