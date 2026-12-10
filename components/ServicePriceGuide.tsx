@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getServicePricing } from '@/lib/servicePricing';
-import { LABOUR_RATE, formatRange } from '@/lib/quotes';
+import { LABOUR_RATE } from '@/lib/quotes';
+import PriceList from '@/components/ui/PriceList';
 import { serviceLower, type Service } from '@/lib/services';
 
 /**
@@ -26,32 +27,17 @@ export default function ServicePriceGuide({ service }: { service: Service }) {
         <h2 className="section-heading">What {serviceLower(service)} usually costs</h2>
         <p className="text-gray-600 mt-2 mb-6 leading-relaxed">{pricing.intro}</p>
 
-        <div className="rounded-xl border border-gray-200 overflow-hidden">
-          {pricing.faults.map((fault, i) => (
-            <div
-              key={`${fault.deviceLabel}-${fault.id}`}
-              className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 sm:px-5 py-4 ${
-                i % 2 ? 'bg-gray-50/60' : 'bg-white'
-              }`}
-            >
-              <div className="min-w-0">
-                <span className="font-semibold text-gray-900">{fault.label}</span>
-                {showDevice && (
-                  <span className="text-gray-500 text-sm"> · {fault.deviceLabel}</span>
-                )}
-                {fault.note && (
-                  <p className="text-sm text-gray-500 mt-0.5 leading-snug">{fault.note}</p>
-                )}
-                {fault.remoteFixable && (
-                  <p className="text-sm text-gray-500 mt-0.5 leading-snug">
-                    Often fixable remotely the same day, with no visit needed.
-                  </p>
-                )}
-              </div>
-              <div className="font-bold text-brand whitespace-nowrap">{formatRange(fault)}</div>
-            </div>
-          ))}
-        </div>
+        <PriceList
+          items={pricing.faults.map((fault) => ({
+            key: `${fault.deviceLabel}-${fault.id}`,
+            label: fault.label,
+            sublabel: showDevice ? fault.deviceLabel : undefined,
+            note: fault.note,
+            remoteFixable: fault.remoteFixable,
+            min: fault.min,
+            max: fault.max,
+          }))}
+        />
 
         <p className="text-base text-gray-600 mt-4 leading-relaxed">
           All-in figures covering labour at £{LABOUR_RATE}/hour (one-hour minimum) plus the parts

@@ -10,6 +10,7 @@ import {
   type FaultEstimate,
 } from '@/lib/quotes';
 import { CheckIcon, ArrowRightIcon, PhoneIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 const TIME_WINDOWS = ['Morning (8am–12pm)', 'Afternoon (12pm–5pm)', 'Evening (5pm–9pm)', 'As soon as possible'];
@@ -87,7 +88,7 @@ export default function QuoteBooking() {
         setStatus('error');
       }
     } catch {
-      setError('Network error. Please call us on 07378 349222.');
+      setError(`Network error. Please call us on ${PHONE_DISPLAY}.`);
       setStatus('error');
     }
   }
@@ -212,7 +213,7 @@ export default function QuoteBooking() {
             <h3 ref={successRef} tabIndex={-1} className="text-lg font-bold text-success mb-2 outline-none">Request received</h3>
             <p className="text-gray-700 text-sm">
               We&apos;ll call or message you shortly to confirm a visit time. If it&apos;s urgent, call{' '}
-              <a href="tel:07378349222" className="font-semibold text-brand underline">07378 349222</a>.
+              <a href={PHONE_TEL} className="font-semibold text-brand underline">{PHONE_DISPLAY}</a>.
             </p>
             <button type="button" onClick={() => setStatus('idle')} className="mt-4 text-sm font-medium text-success underline hover:no-underline">
               Send another request
@@ -259,7 +260,7 @@ export default function QuoteBooking() {
             <PrivacyNote />
             <p className="text-xs text-gray-500 text-center">
               Prefer to talk? Call{' '}
-              <a href="tel:07378349222" className="text-brand font-semibold">07378 349222</a>{' '}
+              <a href={PHONE_TEL} className="text-brand font-semibold">{PHONE_DISPLAY}</a>{' '}
               — we&apos;ll confirm a time that suits you.
             </p>
           </form>

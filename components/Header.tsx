@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { services, SERVICE_CATEGORIES } from '@/lib/services';
 import { PhoneIcon, ChevronDownIcon, MenuIcon, XIcon } from '@/components/Icons';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 const servicesByCategory = SERVICE_CATEGORIES.map((category) => ({
   category,
@@ -36,12 +37,12 @@ export default function Header({ showRepairs = false }: HeaderProps) {
           <span className="text-white/80">Based in New Malden · Serving all of Greater London</span>
           <div className="flex items-center gap-4">
             {/* nowrap: on a narrow phone this was breaking as "07378 / 349222". */}
-            <a href="tel:07378349222" className="flex items-center gap-1.5 font-semibold text-white hover:text-white/80 transition-colors text-sm whitespace-nowrap">
+            <a href={PHONE_TEL} className="flex items-center gap-1.5 font-semibold text-white hover:text-white/80 transition-colors text-sm whitespace-nowrap">
               <PhoneIcon className="w-3.5 h-3.5 flex-shrink-0" />
-              07378 349222
+              {PHONE_DISPLAY}
             </a>
-            <a href="mailto:info@werepairmac.co.uk" className="hidden sm:block text-white/70 hover:text-white transition-colors">
-              info@werepairmac.co.uk
+            <a href={EMAIL_HREF} className="hidden sm:block text-white/70 hover:text-white transition-colors">
+              {EMAIL}
             </a>
           </div>
         </div>
@@ -161,7 +162,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
 
           <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
             <Link href="/quote" aria-current={pathname === '/quote' ? 'page' : undefined} className="btn-outline px-4 py-2.5">Get a Quote</Link>
-            <a href="tel:07378349222" className="btn-accent px-5 py-2.5">
+            <a href={PHONE_TEL} className="btn-accent px-5 py-2.5">
               <PhoneIcon className="w-4 h-4" />
               Call Now
             </a>
@@ -227,9 +228,9 @@ export default function Header({ showRepairs = false }: HeaderProps) {
               <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Contact</Link>
             </div>
 
-            <a href="tel:07378349222" className="btn-accent mt-3 justify-center py-3">
+            <a href={PHONE_TEL} className="btn-accent mt-3 justify-center py-3">
               <PhoneIcon className="w-4 h-4" />
-              07378 349222
+              {PHONE_DISPLAY}
             </a>
           </div>
         </div>

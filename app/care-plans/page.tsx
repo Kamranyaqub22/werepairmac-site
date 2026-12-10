@@ -8,6 +8,7 @@ import ClosingCTA from '@/components/ui/ClosingCTA';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { ShieldCheckIcon, BoltIcon, ClockIcon, CurrencyPoundIcon, PhoneIcon, ComputerDesktopIcon, ArrowRightIcon } from '@/components/Icons';
 import Callout from '@/components/ui/Callout';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   // Brand is appended by the root layout's `title.template` — do not repeat it.
@@ -60,8 +61,8 @@ export default function CarePlansPage() {
           <p className="text-brand-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
             Monitoring, antivirus, backups, remote support and discounted repairs — all in one simple annual plan for your Mac, laptop or PC.
           </p>
-          <a href="tel:07378349222" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
-            <PhoneIcon className="w-4 h-4" /> Questions? Call 07378 349222
+          <a href={PHONE_TEL} className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
+            <PhoneIcon className="w-4 h-4" /> Questions? Call {PHONE_DISPLAY}
           </a>
         </div>
       </section>
@@ -147,7 +148,7 @@ export default function CarePlansPage() {
         icon={<ShieldCheckIcon className="w-10 h-10" />}
         title="Choose a plan or ask us first"
         body="Call or WhatsApp and we will tell you which plan suits your devices, or whether you need one at all. Plans start from £99/year."
-        whatsapp="https://wa.me/447378349222?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20a%20care%20plan"
+        whatsapp={`${WHATSAPP_URL}?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20a%20care%20plan`}
       />
     </>
   );

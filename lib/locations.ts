@@ -1,3 +1,5 @@
+import { EMAIL, PHONE_DISPLAY } from '@/lib/contact';
+
 export interface Location {
   slug: string;
   name: string;
@@ -268,17 +270,17 @@ const LOCATION_FAQ_VARIANTS: ((loc: Location) => LocationFAQ[])[] = [
     { q: 'Is there a callout charge?', a: `There is no callout charge for visits to ${loc.name}. You only pay for the repair itself, and only if we fix it.` },
     { q: `What areas near ${loc.name} do you also cover?`, a: `We cover all of ${loc.borough || loc.name} and surrounding areas. We travel across all of Greater London, so if you are nearby, we can almost certainly come to you.` },
     { q: 'What devices do you repair?', a: 'We repair MacBook Pro, MacBook Air, iMac, Mac Mini, all Windows laptops (HP, Dell, Lenovo, Asus, Acer), gaming PCs and more.' },
-    { q: 'How do I book a repair?', a: `Call us on 07378 349222 or email info@werepairmac.co.uk. We will arrange a convenient time to visit your home or workplace in ${loc.name}.` },
+    { q: 'How do I book a repair?', a: `Call us on ${PHONE_DISPLAY} or email ${EMAIL}. We will arrange a convenient time to visit your home or workplace in ${loc.name}.` },
   ],
   (loc) => [
     { q: `How quickly can an engineer reach ${loc.name}?`, a: `Most bookings in ${loc.name} are seen the same day if you call before 2pm. Evening and weekend visits are available too, so a repair fits around your schedule rather than the other way round.` },
     { q: `Will I be charged just for you to visit ${loc.name}?`, a: `No - there is no callout fee anywhere in ${loc.borough || loc.name}. You only pay for parts and labour, and nothing at all if we can't fix the problem.` },
     { q: 'What kind of computer problems do you handle?', a: 'Everything from cracked MacBook screens and failing batteries to Windows laptops that won\'t boot, slow PCs, virus infections and data recovery from failed drives.' },
     { q: `Do you cover the wider ${loc.borough || 'London'} area as well?`, a: `Yes - ${loc.name} sits within our regular coverage area, and we regularly visit the surrounding neighbourhoods on the same trip.` },
-    { q: 'How do I arrange a visit?', a: `Phone 07378 349222 or email info@werepairmac.co.uk with a short description of the fault, and we'll confirm a time to come to you in ${loc.name}.` },
+    { q: 'How do I arrange a visit?', a: `Phone ${PHONE_DISPLAY} or email ${EMAIL} with a short description of the fault, and we'll confirm a time to come to you in ${loc.name}.` },
   ],
   (loc) => [
-    { q: `What's the fastest way to get a repair booked in ${loc.name}?`, a: `Call 07378 349222 - most ${loc.name} callouts booked before 2pm are seen the same day, with no need to bring anything to a shop.` },
+    { q: `What's the fastest way to get a repair booked in ${loc.name}?`, a: `Call ${PHONE_DISPLAY} - most ${loc.name} callouts booked before 2pm are seen the same day, with no need to bring anything to a shop.` },
     { q: 'Do you charge extra for parts and labour separately, or is it all inclusive?', a: 'We quote labour (£120/hr) and any parts separately, upfront and before we start, so there are no surprises on the final bill.' },
     { q: `Is ${loc.name} within your standard service area?`, a: `Yes, ${loc.name} and the rest of ${loc.borough || 'the surrounding area'} are covered as standard, with no callout charge added to your bill.` },
     { q: 'What if the repair doesn\'t work?', a: 'Every repair carries a 90-day parts and labour warranty. If the same fault comes back, we return and fix it at no extra cost.' },

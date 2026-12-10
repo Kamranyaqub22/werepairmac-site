@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { Topic } from '@/lib/socialTopics';
+import { PHONE_DISPLAY } from '@/lib/contact';
 
 export class CaptionError extends Error {}
 
@@ -28,7 +29,7 @@ const CAPTION_SCHEMA = {
   additionalProperties: false,
 } as const;
 
-const SYSTEM_PROMPT = `You write Facebook posts for We Repair Mac, a mobile Mac, laptop, PC and games console repair service covering Greater London and north Surrey. An engineer drives to the customer's home or office. Around 70% of jobs are finished on the spot; the rest go back to the workshop. No fix, no fee. The number is 07378 349222.
+const SYSTEM_PROMPT = `You write Facebook posts for We Repair Mac, a mobile Mac, laptop, PC and games console repair service covering Greater London and north Surrey. An engineer drives to the customer's home or office. Around 70% of jobs are finished on the spot; the rest go back to the workshop. No fix, no fee. The number is ${PHONE_DISPLAY}.
 
 You are writing as the engineer who does the work — one person, not a marketing department.
 

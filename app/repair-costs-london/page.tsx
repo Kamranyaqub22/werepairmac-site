@@ -3,10 +3,12 @@ import Link from 'next/link';
 import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
 import ClosingCTA from '@/components/ui/ClosingCTA';
+import PriceList from '@/components/ui/PriceList';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import TrustBadges from '@/components/TrustBadges';
-import { deviceCategories, formatRange, LABOUR_RATE } from '@/lib/quotes';
+import { deviceCategories, LABOUR_RATE } from '@/lib/quotes';
 import { PhoneIcon, ArrowRightIcon, ShieldCheckIcon, CheckIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 // The repair cost guide.
 //
@@ -145,29 +147,16 @@ export default function RepairCostsPage() {
             </h2>
             <p className="text-gray-500 mt-2 mb-6">{device.blurb}</p>
 
-            <div className="rounded-xl border border-gray-200 overflow-hidden bg-white">
-              {device.faults.map((fault, i) => (
-                <div
-                  key={fault.id}
-                  className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 sm:px-5 py-4 ${
-                    i % 2 ? 'bg-gray-50/60' : 'bg-white'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <span className="font-semibold text-gray-900">{fault.label}</span>
-                    {fault.note && (
-                      <p className="text-sm text-gray-500 mt-0.5 leading-snug">{fault.note}</p>
-                    )}
-                    {fault.remoteFixable && (
-                      <p className="text-sm text-gray-500 mt-0.5 leading-snug">
-                        Often fixable remotely the same day — no visit needed.
-                      </p>
-                    )}
-                  </div>
-                  <div className="font-bold text-brand whitespace-nowrap">{formatRange(fault)}</div>
-                </div>
-              ))}
-            </div>
+            <PriceList
+              items={device.faults.map((fault) => ({
+                key: fault.id,
+                label: fault.label,
+                note: fault.note,
+                remoteFixable: fault.remoteFixable,
+                min: fault.min,
+                max: fault.max,
+              }))}
+            />
           </div>
         </section>
       ))}
@@ -231,8 +220,8 @@ export default function RepairCostsPage() {
             we will say so.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="tel:07378349222" className="btn-primary inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+            <a href={PHONE_TEL} className="btn-primary inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
             <Link href="/quote" className="btn-outline inline-flex items-center gap-2">
               Use the estimator <ArrowRightIcon className="w-4 h-4" />

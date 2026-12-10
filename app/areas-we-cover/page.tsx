@@ -5,6 +5,7 @@ import { serviceLocationsForTown } from '@/lib/serviceLocations';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import TrustBadges from '@/components/TrustBadges';
 import { MapPinIcon, PhoneIcon, ArrowRightIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Areas We Cover | London & Surrey',
@@ -36,8 +37,8 @@ export default function AreasWeCoverPage() {
           <p className="text-brand-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
             Same-day home and office visits across every London borough, plus the Surrey and M25 border. Find your area below.
           </p>
-          <a href="tel:07378349222" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
-            <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+          <a href={PHONE_TEL} className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
+            <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
           </a>
         </div>
       </section>
@@ -99,8 +100,8 @@ export default function AreasWeCoverPage() {
             We travel across all of Greater London and the surrounding Surrey and M25 border areas — if you&apos;re nearby, we can almost certainly come to you.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="tel:07378349222" className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+            <a href={PHONE_TEL} className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
             <Link href="/quote" className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
               Get a Quote &amp; Book <ArrowRightIcon className="w-4 h-4" />

@@ -91,7 +91,10 @@ issues and rollout batches: `docs/design-system-issues.md`.
 - Shared classes: `app/globals.css` (`.btn-*`, `.section-heading`, `.lead`,
   `.eyebrow`, `.card`, `.tag`, `.field-*`).
 - Building blocks: `components/ui` (Button, Container, Section, SectionHeader,
-  Card, Badge, IconBadge, Input/Select/Textarea). Use these for new work.
+  Card, Badge, IconBadge, Input/Select/Textarea, Callout, ClosingCTA, PriceList).
+  Use these for new work; the full catalogue is §7 of `docs/design-system.md`.
+- Contact details: `lib/contact.ts` only (phone, WhatsApp, email). Labour rate:
+  `LABOUR_RATE` in `lib/quotes.ts`. Never type them into a page.
 - Font: Inter, self-hosted via `next/font` in `app/layout.tsx` (not Google Fonts CSS).
 - Icons: `components/Icons.tsx` only. No emoji as icons.
 - Key rules: white text on orange uses `accent-600`; no `gray-400` text on light

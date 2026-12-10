@@ -29,6 +29,7 @@ import {
   ShieldCheckIcon, ClockIcon, TruckIcon, WrenchIcon,
   CurrencyPoundIcon, BoltIcon, ArrowRightIcon,
 } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -74,7 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         location.metaHook
           ? `Mac, PC and laptop repair in ${location.name}${pc} — ${location.metaHook}. Same-day home visits, no fix no fee.`
           : '',
-        `Professional Mac, PC, laptop and gaming repair in ${location.name}${pc}. Same-day home visits, no fix no fee. Call 07378 349222.`,
+        `Professional Mac, PC, laptop and gaming repair in ${location.name}${pc}. Same-day home visits, no fix no fee. Call ${PHONE_DISPLAY}.`,
       ].filter(Boolean)),
       alternates: { canonical: `https://www.werepairmac.co.uk/mac-repair-${location.slug}` },
     };
@@ -217,8 +218,8 @@ function ServicePage({ slug }: { slug: string }) {
             <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">{service.title}</h1>
             <p className="text-brand-100 text-lg mb-6 leading-relaxed">{service.longDescription}</p>
             <div className="flex flex-wrap gap-3">
-              <a href="tel:07378349222" className="btn-accent py-4 px-8 text-base inline-flex items-center gap-2">
-                <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+              <a href={PHONE_TEL} className="btn-accent py-4 px-8 text-base inline-flex items-center gap-2">
+                <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
               </a>
               <Link href="/quote" className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
                 Get a Quote &amp; Book <ArrowRightIcon className="w-4 h-4" />
@@ -459,8 +460,8 @@ function ServicePage({ slug }: { slug: string }) {
           <h2 className="text-3xl font-bold mb-3">Book Your {service.shortTitle} Today</h2>
           <p className="text-brand-100 mb-6">Same-day visits across Greater London. No fix, no fee. No callout charge.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="tel:07378349222" className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+            <a href={PHONE_TEL} className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
             <Link href="/quote" className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
               Get a Quote &amp; Book <ArrowRightIcon className="w-4 h-4" />
@@ -521,8 +522,8 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
               Professional Mac, PC, laptop and gaming repair in {location.name} ({location.postcode}). Our engineers come directly to your home or office - same-day service with no callout charge.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="tel:07378349222" className="btn-accent py-4 px-8 text-base inline-flex items-center gap-2">
-                <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+              <a href={PHONE_TEL} className="btn-accent py-4 px-8 text-base inline-flex items-center gap-2">
+                <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
               </a>
               <Link href="/quote" className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
                 Get a Quote &amp; Book <ArrowRightIcon className="w-4 h-4" />
@@ -720,8 +721,8 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
           <h2 className="text-3xl font-bold mb-3">Book a Repair in {location.name}</h2>
           <p className="text-brand-100 mb-6">Same-day visits, no callout charge, no fix no fee.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="tel:07378349222" className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+            <a href={PHONE_TEL} className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
             <Link href="/quote" className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
               Get a Quote &amp; Book <ArrowRightIcon className="w-4 h-4" />
@@ -818,8 +819,8 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
               {intro.map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href="tel:07378349222" className="btn-accent py-4 px-8 text-base inline-flex items-center gap-2">
-                <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+              <a href={PHONE_TEL} className="btn-accent py-4 px-8 text-base inline-flex items-center gap-2">
+                <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
               </a>
               <Link href="/quote" className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
                 Get a Quote &amp; Book <ArrowRightIcon className="w-4 h-4" />
@@ -1029,8 +1030,8 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
           <h2 className="text-3xl font-bold mb-3">Book {family.label} in {location.name}</h2>
           <p className="text-brand-100 mb-6">Same-day visits, no callout charge, no fix no fee.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="tel:07378349222" className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+            <a href={PHONE_TEL} className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
             <Link href="/quote" className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
               Get a Quote &amp; Book <ArrowRightIcon className="w-4 h-4" />

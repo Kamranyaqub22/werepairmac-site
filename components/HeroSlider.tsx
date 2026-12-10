@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PhoneIcon, CheckIcon, ArrowRightIcon, WhatsAppIcon } from '@/components/Icons';
 import { LABOUR_RATE } from '@/lib/quotes';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '@/lib/contact';
 
 const slides = [
   {
@@ -88,12 +89,12 @@ export default function HeroSlider() {
             </p>
 
             <div className="flex flex-wrap gap-3 mb-10">
-              <a href="tel:07378349222" className="btn-accent px-7 py-3.5 text-base">
+              <a href={PHONE_TEL} className="btn-accent px-7 py-3.5 text-base">
                 <PhoneIcon className="w-4 h-4" />
-                Call 07378 349222
+                Call {PHONE_DISPLAY}
               </a>
               <a
-                href="https://wa.me/447378349222?text=Hi%2C%20I%20need%20help%20with%20a%20Mac%20or%20laptop%20repair"
+                href={`${WHATSAPP_URL}?text=Hi%2C%20I%20need%20help%20with%20a%20Mac%20or%20laptop%20repair`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-semibold rounded-lg px-6 py-3.5 text-base transition-colors duration-200"

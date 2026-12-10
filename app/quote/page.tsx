@@ -3,11 +3,12 @@ import QuoteBooking from '@/components/QuoteBooking';
 import TrustBadges from '@/components/TrustBadges';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { PhoneIcon, ShieldCheckIcon, CurrencyPoundIcon, TruckIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Get a Quote & Book a Repair',
   description:
-    'Instant price estimate for your Mac, laptop, PC or console repair, then book a home visit across Greater London. No fix, no fee. Call 07378 349222.',
+    `Instant price estimate for your Mac, laptop, PC or console repair, then book a home visit across Greater London. No fix, no fee. Call ${PHONE_DISPLAY}.`,
   alternates: { canonical: 'https://www.werepairmac.co.uk/quote' },
   openGraph: {
     title: 'Get a Quote & Book a Repair',
@@ -51,8 +52,8 @@ export default function QuotePage() {
               </span>
             ))}
           </div>
-          <a href="tel:07378349222" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2 mt-8">
-            <PhoneIcon className="w-4 h-4" /> Or call 07378 349222
+          <a href={PHONE_TEL} className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2 mt-8">
+            <PhoneIcon className="w-4 h-4" /> Or call {PHONE_DISPLAY}
           </a>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { HoneypotField, ContactMethodField, PrivacyNote } from '@/components/Enq
 import { HONEYPOT_FIELD } from '@/lib/enquiry';
 import { Input, Textarea } from '@/components/ui';
 import { CheckIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
@@ -71,7 +72,7 @@ export default function ContactForm({
         setStatus('error');
       }
     } catch {
-      setError('Network error. Please call us on 07378 349222.');
+      setError(`Network error. Please call us on ${PHONE_DISPLAY}.`);
       setStatus('error');
     }
   }
@@ -87,7 +88,7 @@ export default function ContactForm({
         </h3>
         <p className="text-gray-700 text-sm">
           We&apos;ll get back to you within 30 minutes. If it&apos;s urgent, call{' '}
-          <a href="tel:07378349222" className="font-semibold text-brand underline">07378 349222</a>.
+          <a href={PHONE_TEL} className="font-semibold text-brand underline">{PHONE_DISPLAY}</a>.
         </p>
         <button
           type="button"
@@ -129,8 +130,8 @@ export default function ContactForm({
       <PrivacyNote />
       <p className="text-xs text-gray-500 text-center">
         Or call directly:{' '}
-        <a href="tel:07378349222" className="text-brand font-semibold">
-          07378 349222
+        <a href={PHONE_TEL} className="text-brand font-semibold">
+          {PHONE_DISPLAY}
         </a>
       </p>
     </form>

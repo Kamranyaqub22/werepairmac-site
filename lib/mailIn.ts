@@ -1,3 +1,5 @@
+import { WHATSAPP_URL } from '@/lib/contact';
+
 // Mail-in repair service: one source for the steps and rules, used by
 // the /mail-in-repair page and the callout on console service pages.
 //
@@ -11,7 +13,7 @@
 // its metadata or the console-page callout.
 
 export const MAIL_IN_WHATSAPP =
-  'https://wa.me/447378349222?text=Hi%2C%20I%27d%20like%20to%20post%20my%20console%20in%20for%20an%20HDMI%20repair';
+  `${WHATSAPP_URL}?text=Hi%2C%20I%27d%20like%20to%20post%20my%20console%20in%20for%20an%20HDMI%20repair`;
 
 export const mailInConsoles = [
   'PlayStation 5 (disc and digital, original and Slim)',

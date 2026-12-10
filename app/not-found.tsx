@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export default function NotFound() {
   return (
@@ -11,7 +12,7 @@ export default function NotFound() {
         </p>
         <div className="flex flex-wrap gap-3 justify-center">
           <Link href="/" className="btn-primary">← Back to Home</Link>
-          <a href="tel:07378349222" className="btn-accent">📞 Call 07378 349222</a>
+          <a href={PHONE_TEL} className="btn-accent">📞 Call {PHONE_DISPLAY}</a>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { PhoneIcon, WhatsAppIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 /**
  * Closing call-to-action band for the end of a page.
@@ -31,9 +32,9 @@ export default function ClosingCTA({
         <h2 className="text-2xl font-bold mb-3">{title}</h2>
         <p className="text-brand-100 leading-relaxed">{body}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href="tel:07378349222" className="btn-white">
+          <a href={PHONE_TEL} className="btn-white">
             <PhoneIcon className="w-4 h-4 text-brand" />
-            Call 07378 349222
+            Call {PHONE_DISPLAY}
           </a>
           {whatsapp && (
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-white">

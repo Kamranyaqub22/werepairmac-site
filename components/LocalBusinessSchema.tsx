@@ -7,6 +7,7 @@ interface LocalBusinessSchemaProps {
 import { fetchGoogleReviews } from '@/lib/googleReviews';
 import { GOOGLE_BUSINESS_LISTING_URL } from '@/lib/googleBusiness';
 import { SOCIAL_PROFILE_URLS } from '@/lib/social';
+import { EMAIL, PHONE_E164 } from '@/lib/contact';
 
 export default async function LocalBusinessSchema({ service, location }: LocalBusinessSchemaProps) {
   const reviews = await fetchGoogleReviews();
@@ -26,8 +27,8 @@ export default async function LocalBusinessSchema({ service, location }: LocalBu
     slogan: 'We come to you. No fix, no fee.',
     foundingDate: '2015',
     url: 'https://www.werepairmac.co.uk',
-    telephone: '+447378349222',
-    email: 'info@werepairmac.co.uk',
+    telephone: PHONE_E164,
+    email: EMAIL,
     knowsAbout: [
       'MacBook repair',
       'MacBook Pro and MacBook Air repair',

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { carePlans, businessPlan } from '@/lib/carePlans';
 import { CheckIcon, ArrowRightIcon, PhoneIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export default function CarePlans() {
   return (
@@ -76,8 +77,8 @@ export default function CarePlans() {
 
       <p className="text-center text-xs text-gray-500 mt-6">
         Paid annually by Direct Debit or bank transfer · no auto-renewal without your confirmation ·{' '}
-        <a href="tel:07378349222" className="text-brand font-medium inline-flex items-center gap-1">
-          <PhoneIcon className="w-3.5 h-3.5" /> 07378 349222
+        <a href={PHONE_TEL} className="text-brand font-medium inline-flex items-center gap-1">
+          <PhoneIcon className="w-3.5 h-3.5" /> {PHONE_DISPLAY}
         </a>
       </p>
     </div>

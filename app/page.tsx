@@ -12,11 +12,12 @@ import { locations } from '@/lib/locations';
 import { getLatestBlogPosts, formatBlogDate } from '@/lib/blog';
 import { PhoneIcon, ShieldCheckIcon, ClockIcon, TruckIcon, WrenchIcon, ArrowRightIcon } from '@/components/Icons';
 import { LABOUR_RATE } from '@/lib/quotes';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Mac & Laptop Repair London | We Come To You | We Repair Mac',
   description:
-    'London\'s mobile Mac, laptop & console repair service. Same-day home or office visits, no shop needed. No fix, no fee. Call 07378 349222.',
+    `London's mobile Mac, laptop & console repair service. Same-day home or office visits, no shop needed. No fix, no fee. Call ${PHONE_DISPLAY}.`,
   alternates: { canonical: 'https://www.werepairmac.co.uk' },
 };
 
@@ -145,9 +146,9 @@ export default function HomePage() {
               </div>
 
               <div className="mt-8">
-                <a href="tel:07378349222" className="btn-primary py-3 px-7">
+                <a href={PHONE_TEL} className="btn-primary py-3 px-7">
                   <PhoneIcon className="w-4 h-4" />
-                  Call 07378 349222
+                  Call {PHONE_DISPLAY}
                 </a>
               </div>
             </div>
@@ -278,7 +279,7 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-              <a href="tel:07378349222" className="btn-accent mt-6">
+              <a href={PHONE_TEL} className="btn-accent mt-6">
                 <PhoneIcon className="w-4 h-4" />
                 Call for a console repair
               </a>
@@ -299,7 +300,7 @@ export default function HomePage() {
               <p className="text-gray-500 leading-relaxed mb-6">
                 Based in New Malden (KT3), we travel across every London borough - from Kingston and Wimbledon through to Croydon, Chelsea, Brixton, and beyond. No callout charge to any area.
               </p>
-              <a href="tel:07378349222" className="btn-primary py-3 px-7">
+              <a href={PHONE_TEL} className="btn-primary py-3 px-7">
                 <PhoneIcon className="w-4 h-4" />
                 Check your area
               </a>
@@ -331,7 +332,7 @@ export default function HomePage() {
             More questions?{' '}
             <Link href="/faqs" className="text-brand font-medium hover:underline">See all FAQs</Link>{' '}
             or{' '}
-            <a href="tel:07378349222" className="text-brand font-medium hover:underline">call us directly</a>.
+            <a href={PHONE_TEL} className="text-brand font-medium hover:underline">call us directly</a>.
           </p>
         </div>
       </section>
@@ -405,9 +406,9 @@ export default function HomePage() {
             Call now and we can usually visit today. No shop, no drop-off, no waiting.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <a href="tel:07378349222" className="btn-accent text-base px-8 py-4">
+            <a href={PHONE_TEL} className="btn-accent text-base px-8 py-4">
               <PhoneIcon className="w-5 h-5" />
-              07378 349222
+              {PHONE_DISPLAY}
             </a>
             <Link href="/quote" className="btn-ghost-white py-4 px-7 text-base inline-flex items-center gap-2">
               Get a Quote &amp; Book <ArrowRightIcon className="w-4 h-4" />

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import FAQAccordion from '@/components/FAQAccordion';
 import { LABOUR_RATE } from '@/lib/quotes';
+import { EMAIL_HREF, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'FAQs | Mac & Laptop Repair London',
@@ -166,8 +167,8 @@ export default function FAQPage() {
           <h2 className="text-2xl font-bold mb-3">Still have a question?</h2>
           <p className="text-brand-100 mb-6">Call or email - we usually respond within 30 minutes.</p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <a href="tel:07378349222" className="btn-accent py-3 px-8">📞 07378 349222</a>
-            <a href="mailto:info@werepairmac.co.uk" className="btn-outline border-white text-white hover:bg-white hover:text-brand py-3 px-6">
+            <a href={PHONE_TEL} className="btn-accent py-3 px-8">📞 {PHONE_DISPLAY}</a>
+            <a href={EMAIL_HREF} className="btn-outline border-white text-white hover:bg-white hover:text-brand py-3 px-6">
               ✉️ Email Us
             </a>
           </div>

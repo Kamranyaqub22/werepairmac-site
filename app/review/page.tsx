@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StarIcon, PhoneIcon } from '@/components/Icons';
 import { GOOGLE_REVIEW_URL } from '@/lib/googleBusiness';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Leave a Review | We Repair Mac London',
@@ -74,8 +75,8 @@ export default function ReviewPage() {
 
             <p className="text-xs text-gray-500 mb-5">
               Not happy with something? Please call us first on{' '}
-              <a href="tel:07378349222" className="text-brand font-medium hover:underline">
-                07378 349222
+              <a href={PHONE_TEL} className="text-brand font-medium hover:underline">
+                {PHONE_DISPLAY}
               </a>{' '}
               — we will put it right.
             </p>

@@ -11,6 +11,7 @@ import {
 } from '@/lib/caseStudies';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { ArrowRightIcon, PhoneIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Real Repairs',
@@ -111,9 +112,9 @@ export default function RepairsIndexPage() {
             if we cannot fix it.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="tel:07378349222" className="btn-accent">
+            <a href={PHONE_TEL} className="btn-accent">
               <PhoneIcon className="w-4 h-4" />
-              Call 07378 349222
+              Call {PHONE_DISPLAY}
             </a>
             <Link href="/quote" className="btn-outline">
               Get a quote

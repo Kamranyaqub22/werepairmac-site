@@ -5,6 +5,7 @@ import { locations } from '@/lib/locations';
 import { hasCaseStudies } from '@/lib/caseStudies';
 import { PhoneIcon, MailIcon, MapPinIcon, FacebookIcon } from '@/components/Icons';
 import { FACEBOOK_URL } from '@/lib/social';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export default function Footer() {
   const featuredLocations = locations.slice(0, 18);
@@ -34,11 +35,11 @@ export default function Footer() {
             </div>
             <div className="flex items-center gap-2">
               <PhoneIcon className="w-4 h-4 text-gray-500 flex-shrink-0" />
-              <a href="tel:07378349222" className="hover:text-white transition-colors">07378 349222</a>
+              <a href={PHONE_TEL} className="hover:text-white transition-colors">{PHONE_DISPLAY}</a>
             </div>
             <div className="flex items-center gap-2">
               <MailIcon className="w-4 h-4 text-gray-500 flex-shrink-0" />
-              <a href="mailto:info@werepairmac.co.uk" className="hover:text-white transition-colors">info@werepairmac.co.uk</a>
+              <a href={EMAIL_HREF} className="hover:text-white transition-colors">{EMAIL}</a>
             </div>
           </div>
 

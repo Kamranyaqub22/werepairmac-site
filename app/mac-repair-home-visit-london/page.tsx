@@ -9,6 +9,7 @@ import { locations } from '@/lib/locations';
 import {
   CheckIcon, PhoneIcon, TruckIcon, ShieldCheckIcon, ClockIcon, ArrowRightIcon, MapPinIcon,
 } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '@/lib/contact';
 
 // The decision-layer page for the callout term class — "mac repair home visit
 // london", "mobile mac repair", "apple mac call out", "on-site computer repair".
@@ -19,7 +20,7 @@ import {
 // template is organised around a fault list ("common X faults we fix"), and the
 // subject here is the delivery model rather than a fault.
 
-const WHATSAPP = 'https://wa.me/447378349222?text=Hi%2C%20I%27d%20like%20to%20book%20a%20home%20visit';
+const WHATSAPP = `${WHATSAPP_URL}?text=Hi%2C%20I%27d%20like%20to%20book%20a%20home%20visit`;
 
 export const metadata: Metadata = {
   // Root layout appends " | We Repair Mac" (16), so keep this base ≤ 44.
@@ -115,8 +116,8 @@ export default function HomeVisitPage() {
             on the spot while you watch. No shop to visit, nothing to post, no callout charge.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-8">
-            <a href="tel:07378349222" className="btn-primary inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+            <a href={PHONE_TEL} className="btn-primary inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-ghost-white inline-flex items-center gap-2">
               Book on WhatsApp <ArrowRightIcon className="w-4 h-4" />
@@ -305,8 +306,8 @@ export default function HomeVisitPage() {
             visit, a workshop repair, or nothing more than a remote session this afternoon.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="tel:07378349222" className="btn-white inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> 07378 349222
+            <a href={PHONE_TEL} className="btn-white inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> {PHONE_DISPLAY}
             </a>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-ghost-white inline-flex items-center gap-2">
               WhatsApp us

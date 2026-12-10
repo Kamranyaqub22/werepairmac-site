@@ -1,3 +1,5 @@
+import { PHONE_DISPLAY } from '@/lib/contact';
+
 /**
  * Shared checks for the two enquiry forms (/contact and the /quote booking).
  *
@@ -114,7 +116,7 @@ export function parseEnquiry(
     return {
       ok: false,
       status: 429,
-      error: 'Too many requests from this connection. Please call us on 07378 349222.',
+      error: `Too many requests from this connection. Please call us on ${PHONE_DISPLAY}.`,
     };
   }
 

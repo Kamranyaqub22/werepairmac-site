@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { parseEnquiry, clientIp } from '@/lib/enquiry';
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
 
     await transporter.sendMail({
       from: `"We Repair Mac Website" <${process.env.SMTP_USER}>`,
-      to: process.env.CONTACT_EMAIL || 'info@werepairmac.co.uk',
+      to: process.env.CONTACT_EMAIL || EMAIL,
       replyTo: raw.email || undefined,
       subject: `New Repair Request - ${raw.device} (${raw.area})`,
       html: `
@@ -70,7 +71,7 @@ export async function POST(req: NextRequest) {
         await transporter.sendMail({
           from: `"We Repair Mac" <${process.env.SMTP_USER}>`,
           to: raw.email,
-          replyTo: process.env.CONTACT_EMAIL || 'info@werepairmac.co.uk',
+          replyTo: process.env.CONTACT_EMAIL || EMAIL,
           subject: `We've received your repair request — We Repair Mac`,
           html: `
             <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
@@ -108,7 +109,7 @@ export async function POST(req: NextRequest) {
                 </table>
                 <div style="margin-top: 20px; padding: 14px 16px; background: #dbeafe; border-radius: 8px; border-left: 4px solid #3b82f6;">
                   <p style="margin: 0; font-size: 14px; color: #1e3a8a; font-weight: 600;">⏱ We aim to respond within 30 minutes.</p>
-                  <p style="margin: 6px 0 0; font-size: 13px; color: #1e40af;">If it&apos;s urgent, call us directly on <a href="tel:07378349222" style="color: #1e40af; font-weight: bold;">07378 349222</a>.</p>
+                  <p style="margin: 6px 0 0; font-size: 13px; color: #1e40af;">If it&apos;s urgent, call us directly on <a href="${PHONE_TEL}" style="color: #1e40af; font-weight: bold;">${PHONE_DISPLAY}</a>.</p>
                 </div>
                 <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
                 <p style="margin: 0; font-size: 12px; color: #9ca3af; text-align: center;">

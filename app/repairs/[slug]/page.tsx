@@ -15,6 +15,7 @@ import {
 import { serviceLower } from '@/lib/services';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { PhoneIcon, CheckIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 /** Portrait photos get a narrower column so they don't dominate the page. */
 function isPortrait(photo: { width?: number; height?: number }): boolean {
@@ -287,9 +288,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <a href="tel:07378349222" className="btn-accent">
+                  <a href={PHONE_TEL} className="btn-accent">
                     <PhoneIcon className="w-4 h-4" />
-                    Call 07378 349222
+                    Call {PHONE_DISPLAY}
                   </a>
                   <Link href={`/${service.slug}`} className="btn-outline">
                     View service page

@@ -5,6 +5,7 @@ import {
   PhoneIcon, MailIcon, CurrencyPoundIcon, ClockIcon,
   WrenchIcon, ShieldCheckIcon, CheckIcon,
 } from '@/components/Icons';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'About Us | London Mac & Laptop Repair',
@@ -155,11 +156,11 @@ export default function AboutPage() {
           <h2 className="text-3xl font-bold mb-3">Get in Touch</h2>
           <p className="text-brand-100 mb-6">Same-day repairs across Greater London. No fix, no fee.</p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <a href="tel:07378349222" className="btn-accent py-4 px-8 inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> 07378 349222
+            <a href={PHONE_TEL} className="btn-accent py-4 px-8 inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> {PHONE_DISPLAY}
             </a>
-            <a href="mailto:info@werepairmac.co.uk" className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
-              <MailIcon className="w-4 h-4" /> info@werepairmac.co.uk
+            <a href={EMAIL_HREF} className="btn-ghost-white py-4 px-6 inline-flex items-center gap-2">
+              <MailIcon className="w-4 h-4" /> {EMAIL}
             </a>
           </div>
         </div>

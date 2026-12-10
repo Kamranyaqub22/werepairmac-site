@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { formatBlogDate, getAllBlogPosts, getBlogPost, getRelatedBlogPosts } from '@/lib/blog';
 import { getService, serviceLower } from '@/lib/services';
 import { ArrowRightIcon, PhoneIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -140,9 +141,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <a href="tel:07378349222" className="btn-accent">
+                  <a href={PHONE_TEL} className="btn-accent">
                     <PhoneIcon className="w-4 h-4" />
-                    Call 07378 349222
+                    Call {PHONE_DISPLAY}
                   </a>
                   <Link href={`/${service.slug}`} className="btn-outline">
                     View service page

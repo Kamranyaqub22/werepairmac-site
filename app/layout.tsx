@@ -10,6 +10,7 @@ import CookieConsent from '@/components/CookieConsent';
 import CallTracking from '@/components/CallTracking';
 import HideOnPaths from '@/components/HideOnPaths';
 import { hasCaseStudies } from '@/lib/caseStudies';
+import { PHONE_DISPLAY } from '@/lib/contact';
 
 // `variable` exposes the font as --font-inter, which resolves to
 // "'Inter', 'Inter Fallback'". The fallback face carries size-adjusted metrics
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | We Repair Mac',
   },
   description:
-    'London\'s mobile Mac, laptop & console repair service. Same-day home or office visits, no shop needed. No fix, no fee. Call 07378 349222.',
+    `London's mobile Mac, laptop & console repair service. Same-day home or office visits, no shop needed. No fix, no fee. Call ${PHONE_DISPLAY}.`,
   // NOTE: no `keywords`. Google has ignored meta keywords since 2009 and Bing
   // treats a stuffed list as a spam signal. It was previously emitted identically
   // on all 251 pages, which is pure downside.
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     siteName: 'We Repair Mac Call Out',
     title: 'Mac & Laptop Repair London | We Come To You | We Repair Mac',
     description:
-      'Same-day Mac, laptop, PC and console repairs across Greater London. No fix, no fee. Call 07378 349222.',
+      `Same-day Mac, laptop, PC and console repairs across Greater London. No fix, no fee. Call ${PHONE_DISPLAY}.`,
     images: [
       {
         url: '/og-image.jpg',

@@ -8,8 +8,9 @@ import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { remoteFixables, remoteSteps, REMOTE_SESSION_PRICE } from '@/lib/carePlans';
 import { CheckIcon, PhoneIcon, BoltIcon, ShieldCheckIcon, ArrowRightIcon, ComputerDesktopIcon } from '@/components/Icons';
 import Callout from '@/components/ui/Callout';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '@/lib/contact';
 
-const WHATSAPP = 'https://wa.me/447378349222?text=Hi%2C%20I%27d%20like%20a%20remote%20support%20session';
+const WHATSAPP = `${WHATSAPP_URL}?text=Hi%2C%20I%27d%20like%20a%20remote%20support%20session`;
 
 export const metadata: Metadata = {
   // The root layout appends " | We Repair Mac" via `title.template`, so the brand
@@ -56,7 +57,7 @@ export default function RemoteSupportPage() {
             Software playing up? No need to wait for a visit. We connect over a secure screen-share and fix it live while you watch — most sessions done in under an hour.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="tel:07378349222" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
+            <a href={PHONE_TEL} className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
               <PhoneIcon className="w-4 h-4" /> Call to start now
             </a>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-ghost-white py-3.5 px-6 text-base">
@@ -119,8 +120,8 @@ export default function RemoteSupportPage() {
               <span className="inline-flex items-center gap-1.5"><ShieldCheckIcon className="w-4 h-4 text-brand" /> Secure & watched by you</span>
               <span className="inline-flex items-center gap-1.5"><ComputerDesktopIcon className="w-4 h-4 text-brand" /> Nothing left installed</span>
             </div>
-            <a href="tel:07378349222" className="btn-primary py-3.5 px-8 text-base inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+            <a href={PHONE_TEL} className="btn-primary py-3.5 px-8 text-base inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
           </div>
 

@@ -97,6 +97,6 @@ export function getDevice(id: string): DeviceCategory | undefined {
   return deviceCategories.find((d) => d.id === id);
 }
 
-export function formatRange(fault: FaultEstimate): string {
+export function formatRange(fault: Pick<FaultEstimate, 'min' | 'max'>): string {
   return `£${fault.min} – £${fault.max}`;
 }

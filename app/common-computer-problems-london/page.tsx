@@ -9,6 +9,7 @@ import CommonIssueCard from '@/components/CommonIssueCard';
 import { ISSUE_AREAS, allIssues } from '@/lib/commonIssues';
 import { LABOUR_RATE } from '@/lib/quotes';
 import { PhoneIcon, ArrowRightIcon, ShieldCheckIcon, CheckIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 // The fault-finder hub.
 //
@@ -244,8 +245,8 @@ export default function CommonProblemsPage() {
             problems can often be sorted remotely today without anyone travelling at all.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="tel:07378349222" className="btn-primary inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 07378 349222
+            <a href={PHONE_TEL} className="btn-primary inline-flex items-center gap-2">
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
             <Link href="/remote-support" className="btn-outline inline-flex items-center gap-2">
               Fix it remotely today <ArrowRightIcon className="w-4 h-4" />

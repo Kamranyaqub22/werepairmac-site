@@ -3,11 +3,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PhoneIcon, MailIcon, MapPinIcon, CheckIcon, ShieldCheckIcon } from '@/components/Icons';
 import ContactForm from '@/components/ContactForm';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Contact Us | Book a Repair in London',
   description:
-    'Contact We Repair Mac - call 07378 349222 or email info@werepairmac.co.uk to book a same-day Mac or laptop repair across Greater London. No fix, no fee.',
+    `Contact We Repair Mac - call ${PHONE_DISPLAY} or email ${EMAIL} to book a same-day Mac or laptop repair across Greater London. No fix, no fee.`,
   alternates: { canonical: 'https://www.werepairmac.co.uk/contact' },
 };
 
@@ -47,8 +48,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="font-bold text-gray-900">Phone</div>
-                  <a href="tel:07378349222" className="text-brand font-semibold text-lg hover:underline">
-                    07378 349222
+                  <a href={PHONE_TEL} className="text-brand font-semibold text-lg hover:underline">
+                    {PHONE_DISPLAY}
                   </a>
                   <p className="text-sm text-gray-500 mt-1">Available 24/7 — day, night, weekday or weekend</p>
                 </div>
@@ -59,8 +60,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="font-bold text-gray-900">Email</div>
-                  <a href="mailto:info@werepairmac.co.uk" className="text-brand font-semibold hover:underline">
-                    info@werepairmac.co.uk
+                  <a href={EMAIL_HREF} className="text-brand font-semibold hover:underline">
+                    {EMAIL}
                   </a>
                   <p className="text-sm text-gray-500 mt-1">Usually respond in under 30 minutes</p>
                 </div>

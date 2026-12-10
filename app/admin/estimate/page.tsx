@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { readJson } from '@/lib/browserImage';
+import { EMAIL, PHONE_DISPLAY } from '@/lib/contact';
 
 /**
  * Repair estimate builder.
@@ -266,8 +267,8 @@ export default function AdminEstimatePage() {
             <div className="text-right text-sm text-gray-600 leading-relaxed whitespace-nowrap">
               <p>18 Vincent House, Burlington Road</p>
               <p>New Malden, KT3 4NX</p>
-              <p>07378 349222</p>
-              <p>info@werepairmac.co.uk</p>
+              <p>{PHONE_DISPLAY}</p>
+              <p>{EMAIL}</p>
               <p>www.werepairmac.co.uk</p>
             </div>
           </div>
@@ -425,7 +426,7 @@ export default function AdminEstimatePage() {
 
           <div className="mt-10 pt-4 border-t border-gray-200 text-center text-[11px] text-gray-500">
             We Repair Mac &middot; 18 Vincent House, Burlington Road, New Malden, KT3 4NX &middot;
-            07378 349222 &middot; info@werepairmac.co.uk &middot; www.werepairmac.co.uk
+            {PHONE_DISPLAY} &middot; {EMAIL} &middot; www.werepairmac.co.uk
           </div>
         </div>
       </div>

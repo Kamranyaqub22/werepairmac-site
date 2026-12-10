@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -35,9 +36,9 @@ export default function PrivacyPage() {
           <p>
             We Repair Mac, 18 Vincent House, Burlington Road, New Malden, KT3 4NX.
             You can reach us on{' '}
-            <a href="tel:07378349222" className="text-brand font-semibold">07378 349222</a>{' '}
+            <a href={PHONE_TEL} className="text-brand font-semibold">{PHONE_DISPLAY}</a>{' '}
             or{' '}
-            <a href="mailto:info@werepairmac.co.uk" className="text-brand font-semibold">info@werepairmac.co.uk</a>.
+            <a href={EMAIL_HREF} className="text-brand font-semibold">{EMAIL}</a>.
           </p>
 
           <h2 className="text-xl font-bold text-gray-900">What we collect</h2>
@@ -79,7 +80,7 @@ export default function PrivacyPage() {
             Under UK GDPR you can ask us to access, correct or delete your
             personal data, or object to how we use it. To exercise any of these
             rights, email{' '}
-            <a href="mailto:info@werepairmac.co.uk" className="text-brand font-semibold">info@werepairmac.co.uk</a>.
+            <a href={EMAIL_HREF} className="text-brand font-semibold">{EMAIL}</a>.
             You also have the right to complain to the Information Commissioner&apos;s
             Office (ICO) at ico.org.uk.
           </p>

@@ -8,6 +8,7 @@ import {
 } from '@/lib/commonIssues';
 import { services, serviceLower } from '@/lib/services';
 import { CheckIcon, ArrowRightIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 /**
  * One symptom, expanded.
@@ -137,8 +138,8 @@ export default function CommonIssueCard({
               Read the full guide <ArrowRightIcon className="w-3.5 h-3.5" />
             </Link>
           )}
-          <a href="tel:07378349222" className="font-semibold text-accent-600 hover:underline">
-            Call 07378 349222
+          <a href={PHONE_TEL} className="font-semibold text-accent-600 hover:underline">
+            Call {PHONE_DISPLAY}
           </a>
         </div>
       </div>

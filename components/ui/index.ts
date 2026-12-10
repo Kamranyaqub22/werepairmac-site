@@ -12,3 +12,6 @@ export { default as IconBadge } from './IconBadge';
 export { Input, Select, Textarea } from './Field';
 export { cn } from './cn';
 export { default as Callout } from './Callout';
+export { default as ClosingCTA } from './ClosingCTA';
+export { default as PriceList } from './PriceList';
+export type { PriceListItem } from './PriceList';

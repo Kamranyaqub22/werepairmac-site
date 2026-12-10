@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { WhatsAppIcon } from '@/components/Icons';
+import { WHATSAPP_URL } from '@/lib/contact';
 
 export default function WhatsAppButton() {
   const [showPrompt, setShowPrompt] = useState(false);
@@ -27,7 +28,7 @@ export default function WhatsAppButton() {
               ×
             </span>
           </button>
-          <a href="https://wa.me/447378349222?text=Hi%2C%20I%20have%20an%20urgent%20repair%20enquiry" target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 group">
+          <a href={`${WHATSAPP_URL}?text=Hi%2C%20I%20have%20an%20urgent%20repair%20enquiry`} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 group">
             <div className="relative mt-1 flex-shrink-0">
               <span className="flex h-3 w-3 relative">
                 <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
@@ -43,7 +44,7 @@ export default function WhatsAppButton() {
       )}
 
       <a
-        href="https://wa.me/447378349222?text=Hi%2C%20I%20need%20help%20with%20a%20Mac%20or%20laptop%20repair"
+        href={`${WHATSAPP_URL}?text=Hi%2C%20I%20need%20help%20with%20a%20Mac%20or%20laptop%20repair`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Engineer: chat with us on WhatsApp"

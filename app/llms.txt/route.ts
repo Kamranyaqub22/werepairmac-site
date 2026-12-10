@@ -1,6 +1,7 @@
 import { services, SERVICE_CATEGORIES } from '@/lib/services';
 import { locations } from '@/lib/locations';
 import { LABOUR_RATE } from '@/lib/quotes';
+import { EMAIL, PHONE_DISPLAY, PHONE_E164 } from '@/lib/contact';
 
 // llms.txt, generated rather than hand-maintained.
 //
@@ -17,8 +18,6 @@ import { LABOUR_RATE } from '@/lib/quotes';
 
 export const dynamic = 'force-static';
 
-const PHONE_DISPLAY = '07378 349222';
-const PHONE_E164 = '+447378349222';
 const SITE = 'https://www.werepairmac.co.uk';
 
 export function GET() {
@@ -80,7 +79,7 @@ with no visit required.
 
 - **Phone**: ${PHONE_DISPLAY} (${PHONE_E164})
 - **WhatsApp**: ${PHONE_E164}
-- **Email**: info@werepairmac.co.uk
+- **Email**: ${EMAIL}
 - **Address**: 18 Vincent House, Burlington Road, New Malden, KT3 4NX
 - **Booking**: By phone or WhatsApp is fastest. An online estimate form is at ${SITE}/quote
 

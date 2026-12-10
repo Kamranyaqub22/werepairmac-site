@@ -138,6 +138,21 @@ closing call to action. Breakpoints: Tailwind defaults; test at 360, 390, 768,
 | `Badge` | Status/category pill; replaces `.tag` overrides |
 | `IconBadge` | Icon tile for feature lists and trust strips |
 | `Input`, `Select`, `Textarea` | Labelled form controls with help and error wiring |
+| `Callout` | Pale-navy info box with icon tile, title, body and one action (cross-sells, mail-in notice) |
+| `ClosingCTA` | The navy band that ends a page: title, body, Call button, optional WhatsApp and one internal link. One per page, worded for that page |
+| `PriceList` | Striped price table (label, note, “often fixable remotely”, `£min – £max`). Server-rendered so prices are indexable |
+
+Outside `components/ui`, these are also shared and must be reused rather than copied:
+
+| Component / module | Purpose |
+|---|---|
+| `components/BreadcrumbSchema` | Breadcrumb JSON-LD **and** the visible trail from the same `items` array. Put it first on the page. `visible={false}` for schema only |
+| `components/ServicePriceGuide` | Per-service price guide (uses `PriceList`, data in `lib/servicePricing.ts`) |
+| `components/RelatedAdvice`, `RelatedRepairs` | Related blog posts / case studies, whole card is one link |
+| `components/FAQAccordion` + `FAQSchema` | Visible FAQ and its schema, from the same array |
+| `components/Icons` | Every icon, including `WhatsAppIcon` and `CurrencyPoundIcon` (a real £) |
+| `lib/contact.ts` | Phone, WhatsApp and email: `PHONE_DISPLAY`, `PHONE_TEL`, `PHONE_E164`, `WHATSAPP_URL`, `whatsappLink(msg)`, `EMAIL`, `EMAIL_HREF`. **Never type the number or address** |
+| `lib/quotes.ts` | `LABOUR_RATE`, fault price ranges, `formatRange`. **Never type £120** |
 
 CSS classes: `.btn-primary`, `.btn-accent`, `.btn-outline`, `.btn-white`,
 `.btn-ghost-white`, `.btn-whatsapp`, `.btn-sm`, `.btn-lg`, `.section-heading`,
@@ -148,11 +163,11 @@ CSS classes: `.btn-primary`, `.btn-accent`, `.btn-outline`, `.btn-white`,
 Hero (navy, eyebrow, title, lead, one accent button + one secondary, trust
 ticks) · trust strip · card grid (full last row) · feature split · steps · price
 guide (never on mail-in pages) · FAQ (+ FAQ schema) · reviews · CTA band (one
-per page end) · form page · breadcrumbs · prose.
+per page end, `ClosingCTA`) · form page · breadcrumbs (`BreadcrumbSchema`) · prose.
 
 ## 9. Writing
 
-British English. Phone `07378 349222` linked as `tel:07378349222`. Prices
+British English. Phone `07378 349222` linked as `tel:07378349222`, always from `lib/contact.ts`. Prices
 `£120/hr`, ranges `£79–£149`. **Mail-in pages show no prices.** Button labels
 start with a verb. Promises worded the same everywhere: No fix, no fee ·
 Same-day callout · 90-day warranty · We come to you.
