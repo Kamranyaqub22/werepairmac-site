@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { PHONE_E164 } from '@/lib/contact';
 
 // "Save contact" on /scan. A vCard (.vcf) is the one format both iPhone and
 // Android open straight into the Contacts app, so the customer gets a proper
@@ -8,7 +9,7 @@ import sharp from 'sharp';
 // than a number scribbled somewhere. Built once at deploy time.
 export const dynamic = 'force-static';
 
-const PHONE = '+447378349222';
+const PHONE = PHONE_E164;
 const SITE = 'https://www.werepairmac.co.uk';
 
 /** vCard 3.0 needs commas, semicolons and backslashes escaped in text values. */

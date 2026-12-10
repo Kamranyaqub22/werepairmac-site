@@ -5,6 +5,7 @@ import { fetchGoogleReviews } from '@/lib/googleReviews';
 import { GOOGLE_REVIEW_URL } from '@/lib/googleBusiness';
 import { ScanActionTracking, ShareButton } from '@/components/ScanActions';
 import { CheckIcon, ClockIcon, PhoneIcon, ShieldCheckIcon, StarIcon, MailIcon, MapPinIcon } from '@/components/Icons';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '@/lib/contact';
 
 // The page behind the QR stickers and cards: one screen that does what a
 // customer standing next to a broken device wants — call, WhatsApp, save the
@@ -17,11 +18,9 @@ import { CheckIcon, ClockIcon, PhoneIcon, ShieldCheckIcon, StarIcon, MailIcon, M
 // that address must never change once codes are printed.
 
 const URL = 'https://www.werepairmac.co.uk/scan';
-const PHONE_DISPLAY = '0737 834 9222';
-const PHONE_TEL = 'tel:+447378349222';
-const WHATSAPP = 'https://wa.me/447378349222?text=Hi%2C%20I%20need%20help%20with%20a%20repair';
+const WHATSAPP = `${WHATSAPP_URL}?text=Hi%2C%20I%20need%20help%20with%20a%20repair`;
 const WHATSAPP_REPEAT =
-  'https://wa.me/447378349222?text=Hi%2C%20you%20repaired%20my%20device%20before%20and%20I%20need%20some%20help';
+  `${WHATSAPP_URL}?text=Hi%2C%20you%20repaired%20my%20device%20before%20and%20I%20need%20some%20help`;
 
 export const metadata: Metadata = {
   title: { absolute: 'We Repair Mac Call Out | Call, WhatsApp or Save Our Number' },

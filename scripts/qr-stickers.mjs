@@ -38,7 +38,7 @@ const DARK = '#091d3e';
 const INK = '#0a1f44'; // QR colour: near-black navy, maximum contrast
 const ORANGE = '#e8540a';
 const PEACH = '#ffb38a';
-const PHONE = '0737 834 9222';
+const PHONE = '07378 349222'; // same as lib/contact.ts PHONE_DISPLAY (Google's format)
 const QUIET = 3; // modules of white around the code
 
 /**

@@ -12,7 +12,7 @@ import {
   mailInPacking,
 } from '@/lib/mailIn';
 import { CheckIcon, PhoneIcon, ShieldCheckIcon, TruckIcon, WrenchIcon, ArrowRightIcon } from '@/components/Icons';
-import { PHONE_TEL } from '@/lib/contact';
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 const URL = 'https://www.werepairmac.co.uk/mail-in-repair';
 
@@ -95,7 +95,7 @@ export default function MailInRepairPage() {
               Start a mail-in repair <ArrowRightIcon className="w-4 h-4" />
             </a>
             <a href={PHONE_TEL} className="btn-ghost-white py-3.5 px-6 text-base inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> 0737 834 9222
+              <PhoneIcon className="w-4 h-4" /> {PHONE_DISPLAY}
             </a>
             <a href={MAIL_IN_WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-ghost-white py-3.5 px-6 text-base">
               Start on WhatsApp <ArrowRightIcon className="w-4 h-4" />
@@ -224,7 +224,7 @@ export default function MailInRepairPage() {
           </div>
           <div className="mt-10 text-center">
             <a href={PHONE_TEL} className="btn-primary py-3.5 px-8 text-base inline-flex items-center gap-2">
-              <PhoneIcon className="w-4 h-4" /> Call 0737 834 9222
+              <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
             </a>
           </div>
         </div>

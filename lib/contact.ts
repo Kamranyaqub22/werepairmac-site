@@ -5,8 +5,9 @@
  * Changing a value here changes it across the whole site (pages, schema,
  * metadata, emails, llms.txt).
  *
- * Exception: the /scan QR page and its vCard keep their own display format
- * ("0737 834 9222") because it matches the printed stickers.
+ * PHONE_DISPLAY matches how Google shows the number on the Business Profile
+ * ("07378 349222", Google's libphonenumber UK national format). Keep it that way
+ * so the site, Google and directories (Yell, Trustpilot) read identically.
  */
 
 /** As shown to people: "07378 349222". */

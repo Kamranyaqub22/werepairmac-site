@@ -11,7 +11,7 @@
 |---|---|
 | **Business name** | We Repair Mac Call Out (trading name; matches Google Business Profile and Facebook). "We Repair Mac" is the short form. |
 | **Website** | https://werepairmac.co.uk |
-| **Phone** | 0737 834 9222 (tel:07378349222) |
+| **Phone** | 07378 349222 (tel:07378349222) — written exactly as Google Business Profile shows it; source of truth `lib/contact.ts` |
 | **Email** | info@werepairmac.co.uk |
 | **WhatsApp** | https://wa.me/447378349222 |
 | **Address** | 18 Vincent House, Burlington Road, New Malden, KT3 4NX |
@@ -227,7 +227,7 @@ Stored in `.env.local` (never commit to git):
 - **Image sources**: prefer `/public/images/` for owned photos; Unsplash for stock (with `?w=600&auto=format&fit=crop&q=80` params)
     - All monetary figures: `£120/hr labour + parts` — the rate is £120 per hour (minimum 1 hour billing). Parts are quoted separately upfront. Never state a lower "from £XX" figure on the site
 - **Phone number formats**:
-  - Display: `0737 834 9222`
+  - Display: `07378 349222` (Google's format)
   - `href`: `tel:07378349222`  
   - WhatsApp: `+447378349222`
 - **Tone of voice**: professional but friendly, direct, confidence-building. Avoid jargon. British English spelling (colour, realise, etc.)
@@ -247,7 +247,7 @@ Stored in `.env.local` (never commit to git):
 - Always end sections with a CTA (phone number or button)
 
 ### Calls to action
-- Primary: **"Call 0737 834 9222"** — phone call is highest-converting
+- Primary: **"Call 07378 349222"** — phone call is highest-converting
 - Secondary: **"WhatsApp Us"** or **"Email for a Quote"**
 - Never use vague CTAs like "Click here" or "Learn more" without context
 
