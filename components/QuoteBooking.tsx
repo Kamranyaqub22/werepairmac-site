@@ -116,7 +116,7 @@ export default function QuoteBooking() {
               >
                 <div className="text-2xl mb-2">{d.icon}</div>
                 <div className="font-bold text-gray-900 text-sm">{d.label}</div>
-                <div className="text-xs text-gray-400 mt-0.5 leading-snug">{d.blurb}</div>
+                <div className="text-xs text-gray-500 mt-0.5 leading-snug">{d.blurb}</div>
               </button>
             );
           })}
@@ -144,7 +144,7 @@ export default function QuoteBooking() {
                     }`}
                   >
                     <span className="text-sm font-medium text-gray-800">{f.label}</span>
-                    <span className="text-xs font-semibold text-gray-400 whitespace-nowrap">{formatRange(f)}</span>
+                    <span className="text-xs font-semibold text-gray-500 whitespace-nowrap">{formatRange(f)}</span>
                   </button>
                 );
               })}
@@ -155,7 +155,7 @@ export default function QuoteBooking() {
               <div className="mt-6 bg-white rounded-xl border border-brand/20 p-6">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
-                    <div className="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-1">Estimated price</div>
+                    <div className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Estimated price</div>
                     <div className="text-3xl font-extrabold text-brand flex items-center gap-1">
                       <CurrencyPoundIcon className="w-6 h-6" />
                       {fault.min} – £{fault.max}
@@ -192,7 +192,7 @@ export default function QuoteBooking() {
       {/* ─────────── STEP 2: REQUEST A VISIT ─────────── */}
       <div ref={formRef} className="scroll-mt-24">
         <div className="text-center mb-8">
-          <span className="tag bg-accent/10 text-accent">Step 2 · Request a visit</span>
+          <span className="tag bg-accent-50 text-accent-700">Step 2 · Request a visit</span>
           <h2 className="section-heading mt-3">Request your home visit</h2>
           <p className="text-gray-500 mt-2 max-w-xl mx-auto">
             Tell us when suits you and we&apos;ll confirm a time by phone or WhatsApp. We don&apos;t lock you into a fixed slot — we agree a time that works around your day.
@@ -278,7 +278,7 @@ export default function QuoteBooking() {
               {status === 'sending' ? 'Sending…' : 'Request My Visit →'}
             </button>
             <PrivacyNote />
-            <p className="text-xs text-gray-400 text-center">
+            <p className="text-xs text-gray-500 text-center">
               Prefer to talk? Call{' '}
               <a href="tel:07378349222" className="text-brand font-semibold">07378 349222</a>{' '}
               — we&apos;ll confirm a time that suits you.

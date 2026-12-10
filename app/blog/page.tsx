@@ -75,7 +75,7 @@ export default function BlogIndexPage() {
                   />
                 </Link>
                 <div className="p-6">
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 mb-3">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-3">
                     <span className="font-semibold text-brand">{post.category}</span>
                     <span>{formatBlogDate(post.publishedAt)}</span>
                     <span>{post.readingTime} min read</span>

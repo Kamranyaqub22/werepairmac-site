@@ -267,7 +267,7 @@ export default function AdminPhotosPage() {
                           }
                           className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
                         />
-                        <span className="block text-xs text-gray-400 mt-1.5">
+                        <span className="block text-xs text-gray-500 mt-1.5">
                           {formatBytes(file.size)} · becomes the filename — check it describes
                           the device and the fault
                         </span>
@@ -320,7 +320,7 @@ export default function AdminPhotosPage() {
                         <div className="text-[11px] font-medium text-gray-700 break-words leading-snug">
                           {photo.name.replace(/\.jpg$/i, '').replace(/-/g, ' ')}
                         </div>
-                        <div className="text-[10px] text-gray-400 mt-1">
+                        <div className="text-[10px] text-gray-500 mt-1">
                           {formatBytes(photo.size)}
                         </div>
                       </figcaption>

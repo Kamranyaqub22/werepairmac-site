@@ -26,7 +26,7 @@ export default function CarePlans() {
               <span className="text-4xl font-extrabold text-brand">£{tier.annual}</span>
               <span className="text-sm text-gray-500 font-medium">/year</span>
             </div>
-            <p className="text-xs text-gray-400 mb-5 h-4">
+            <p className="text-xs text-gray-500 mb-5 h-4">
               £{(tier.annual / 12).toFixed(2)}/mo equivalent
             </p>
 
@@ -74,7 +74,7 @@ export default function CarePlans() {
         </div>
       </div>
 
-      <p className="text-center text-xs text-gray-400 mt-6">
+      <p className="text-center text-xs text-gray-500 mt-6">
         Paid annually by Direct Debit or bank transfer · no auto-renewal without your confirmation ·{' '}
         <a href="tel:07378349222" className="text-brand font-medium inline-flex items-center gap-1">
           <PhoneIcon className="w-3.5 h-3.5" /> 07378 349222

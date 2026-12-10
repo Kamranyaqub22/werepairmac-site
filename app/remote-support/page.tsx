@@ -44,7 +44,7 @@ export default function RemoteSupportPage() {
       {/* Hero */}
       <section className="bg-brand-dark text-white py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Remote Support · Fixed Today
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
@@ -81,7 +81,7 @@ export default function RemoteSupportPage() {
               </div>
             ))}
           </div>
-          <p className="text-center text-xs text-gray-400 mt-6">
+          <p className="text-center text-xs text-gray-500 mt-6">
             Physical faults (screens, batteries, liquid damage, no power) need a visit — <Link href="/quote" className="text-brand font-medium">get a quote for an on-site repair</Link>.
           </p>
         </div>

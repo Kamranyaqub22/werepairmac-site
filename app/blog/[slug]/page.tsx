@@ -175,7 +175,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   />
                 </Link>
                 <div className="p-6">
-                  <div className="text-xs text-gray-400 mb-3">
+                  <div className="text-xs text-gray-500 mb-3">
                     {formatBlogDate(relatedPost.publishedAt)}
                   </div>
                   <h3 className="font-bold text-lg text-gray-900 leading-snug mb-3">

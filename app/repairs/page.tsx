@@ -70,7 +70,7 @@ export default function RepairsIndexPage() {
                     />
                   </Link>
                   <div className="p-6">
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 mb-3">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-3">
                       {location && (
                         <span className="font-semibold text-brand">{location.name}</span>
                       )}

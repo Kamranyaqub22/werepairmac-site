@@ -39,7 +39,7 @@ export default function AboutPage() {
           />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent/80 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Based in New Malden · Serving Greater London
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">About We Repair Mac</h1>
@@ -128,7 +128,7 @@ export default function AboutPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
             {VALUES.map(({ Icon, title, desc }) => (
               <div key={title} className="card">
-                <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center mb-3">
                   <Icon className="w-5 h-5 text-brand" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{title}</h3>

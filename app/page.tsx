@@ -132,7 +132,7 @@ export default function HomePage() {
                   { Icon: ShieldCheckIcon, title: '90-day warranty included', desc: 'Every repair is backed by a 90-day parts and labour warranty. If the same fault returns, we fix it free.' },
                 ].map(({ Icon, title, desc }) => (
                   <div key={title} className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Icon className="w-5 h-5 text-brand" />
                     </div>
                     <div>
@@ -197,7 +197,7 @@ export default function HomePage() {
             <div className="text-center sm:text-left">
               <div className="text-xs text-brand font-semibold uppercase tracking-wider mb-1">Founder &amp; Engineer</div>
               <p className="text-gray-900 font-bold text-base mb-1">Hi, I&apos;m Kamran</p>
-              <p className="text-gray-500 text-sm leading-relaxed max-w-2xl">
+              <p className="text-gray-600 text-sm leading-relaxed max-w-2xl">
                 I bring over 14 years of hands-on Mac and laptop repair experience to your door. I diagnose the exact logic board or component fault in front of you, and won&apos;t leave until you&apos;re completely satisfied. You&apos;re trusting me with a £1,000+ device — I take that seriously.
               </p>
             </div>
@@ -326,7 +326,7 @@ export default function HomePage() {
             <h2 className="section-heading">Frequently asked questions</h2>
           </div>
           <FAQAccordion items={homeFaqs} />
-          <p className="text-center text-sm text-gray-400 mt-8">
+          <p className="text-center text-sm text-gray-500 mt-8">
             More questions?{' '}
             <Link href="/faqs" className="text-brand font-medium hover:underline">See all FAQs</Link>{' '}
             or{' '}
@@ -363,7 +363,7 @@ export default function HomePage() {
                   />
                 </Link>
                 <div className="p-6">
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400 mb-3">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-3">
                     <span className="font-semibold text-brand">{post.category}</span>
                     <span>{formatBlogDate(post.publishedAt)}</span>
                   </div>

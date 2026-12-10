@@ -49,7 +49,7 @@ export default function CarePlansPage() {
       {/* Hero */}
       <section className="bg-brand-dark text-white py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Care Plans · London
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
@@ -84,7 +84,7 @@ export default function CarePlansPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
             {WHY.map(({ Icon, title, desc }) => (
               <div key={title} className="card">
-                <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center mb-3">
                   <Icon className="w-5 h-5 text-brand" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{title}</h3>

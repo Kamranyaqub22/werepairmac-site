@@ -36,7 +36,7 @@ export function ContactMethodField({ className }: { className: string }) {
 
 export function PrivacyNote() {
   return (
-    <p className="text-xs text-gray-400 text-center">
+    <p className="text-xs text-gray-500 text-center">
       We only use your details to reply about your repair.{' '}
       <Link href="/privacy" className="underline hover:text-gray-600">
         Privacy policy

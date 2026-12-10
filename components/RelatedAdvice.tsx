@@ -40,7 +40,7 @@ export default function RelatedAdvice({
                 />
               </Link>
               <div className="p-5">
-                <div className="text-xs text-gray-400 mb-2">{formatBlogDate(post.publishedAt)}</div>
+                <div className="text-xs text-gray-500 mb-2">{formatBlogDate(post.publishedAt)}</div>
                 <h3 className="font-bold text-gray-900 leading-snug mb-2">
                   <Link href={`/blog/${post.slug}`} className="hover:text-brand transition-colors">
                     {post.title}

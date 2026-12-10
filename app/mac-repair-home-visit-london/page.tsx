@@ -104,7 +104,7 @@ export default function HomeVisitPage() {
       {/* Hero */}
       <section className="bg-brand-dark text-white py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Home &amp; Office Visits · All Greater London
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
@@ -205,7 +205,7 @@ export default function HomeVisitPage() {
             </div>
             <div>
               <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                <TruckIcon className="w-5 h-5 text-gray-400" /> Collected for the workshop
+                <TruckIcon className="w-5 h-5 text-gray-500" /> Collected for the workshop
               </h3>
               <ul className="space-y-2.5">
                 {WORKSHOP.map((item) => (

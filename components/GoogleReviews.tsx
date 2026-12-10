@@ -40,7 +40,7 @@ export default async function GoogleReviews() {
               <StarRow count={Math.round(data.rating)} size="w-5 h-5" />
               <p className="text-sm">
                 <span className="font-bold text-gray-900 text-base">{data.rating.toFixed(1)}</span>
-                <span className="text-gray-400"> · {data.total} Google reviews</span>
+                <span className="text-gray-500"> · {data.total} Google reviews</span>
               </p>
             </div>
           )}
@@ -77,14 +77,14 @@ export default async function GoogleReviews() {
           <div>
             <h2 className="section-heading">What our customers say</h2>
             {total && (
-              <p className="text-sm text-gray-400 mt-1">Based on {total} Google reviews</p>
+              <p className="text-sm text-gray-500 mt-1">Based on {total} Google reviews</p>
             )}
           </div>
           <div className="flex items-center gap-3">
             <StarRow count={Math.round(rating)} size="w-5 h-5" />
             <div className="text-sm">
               <span className="font-bold text-gray-900 text-base">{rating.toFixed(1)}</span>
-              <span className="text-gray-400"> · Google Reviews</span>
+              <span className="text-gray-500"> · Google Reviews</span>
             </div>
             <a
               href={GOOGLE_REVIEW_URL}
@@ -122,7 +122,7 @@ export default async function GoogleReviews() {
                 )}
                 <div>
                   <div className="font-semibold text-gray-900 text-sm leading-tight">{r.author_name}</div>
-                  <div className="text-xs text-gray-400">{r.relative_time_description}</div>
+                  <div className="text-xs text-gray-500">{r.relative_time_description}</div>
                 </div>
                 {/* Google G logo */}
                 <svg viewBox="0 0 24 24" className="w-4 h-4 ml-auto flex-shrink-0" aria-hidden="true">

@@ -35,7 +35,7 @@ export default function QuotePage() {
       {/* Hero */}
       <section className="bg-brand-dark text-white py-14">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Instant Estimate · London
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">

@@ -72,7 +72,7 @@ export default function ReviewPage() {
               ))}
             </div>
 
-            <p className="text-xs text-gray-400 mb-5">
+            <p className="text-xs text-gray-500 mb-5">
               Not happy with something? Please call us first on{' '}
               <a href="tel:07378349222" className="text-brand font-medium hover:underline">
                 07378 349222
@@ -80,7 +80,7 @@ export default function ReviewPage() {
               — we will put it right.
             </p>
 
-            <Link href="/" className="text-sm text-gray-400 hover:text-brand transition-colors">
+            <Link href="/" className="text-sm text-gray-500 hover:text-brand transition-colors">
               ← Back to werepairmac.co.uk
             </Link>
           </div>

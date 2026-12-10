@@ -6,12 +6,12 @@ Found in the December 2026 audit (axe-core on 18 pages at 1280 and 390px, render
 
 | ID | Sev | Problem | Where | Fix | Status |
 |---|---|---|---|---|---|
-| A11Y-01 | High | White text on orange buttons fails contrast: 3.68:1, hover 2.84:1 (56 buttons rendered on 18 pages) | app/globals.css .btn-accent; 19 files | Fill accent-600, hover accent-700 | Open |
-| A11Y-02 | High | gray-400 text on white and gray-50: 2.54:1 (621 rendered text blocks) | 60 class uses, e.g. repairs cards, blog meta | gray-500 minimum; gray-600 for card text | Open |
-| A11Y-03 | High | Footer text gray-500 / gray-600 on gray-950: 4.16:1 and 2.66:1 | components/Footer.tsx:57,63,153,162 | gray-400 minimum in the footer | Open |
-| A11Y-04 | High | White text on WhatsApp green: 1.98:1 | components/WhatsAppButton.tsx, Header, service pages | Dark ink #06371B, as on /scan | Open |
-| BUG-01 | High | Icon tiles and glass cards use bg-brand/8 and bg-white/8, which Tailwind never generates: they render with no background | Header.tsx:128,138; TrustBadges.tsx:19; app/page.tsx:135; [slug]:235,329,864,979; contact, care-plans, why-choose-us, about | Use the brand-50 token (or /10) | Open |
-| A11Y-08 | Med | No shared focus style; 8 inputs remove the outline and rely on a ring, buttons rely on browser default | globals.css, form components | One focus-visible ring token on every interactive element | Open |
+| A11Y-01 | High | White text on orange buttons fails contrast: 3.68:1, hover 2.84:1 (56 buttons rendered on 18 pages) | app/globals.css .btn-accent; 19 files | Fill accent-600, hover accent-700 | Fixed (batch A) |
+| A11Y-02 | High | gray-400 text on white and gray-50: 2.54:1 (621 rendered text blocks) | 60 class uses, e.g. repairs cards, blog meta | gray-500 minimum; gray-600 for card text | Fixed (batch A) |
+| A11Y-03 | High | Footer text gray-500 / gray-600 on gray-950: 4.16:1 and 2.66:1 | components/Footer.tsx:57,63,153,162 | gray-400 minimum in the footer | Fixed (batch A) |
+| A11Y-04 | High | White text on WhatsApp green: 1.98:1 | components/WhatsAppButton.tsx, Header, service pages | Dark ink #06371B, as on /scan | Fixed (batch A) |
+| BUG-01 | High | Icon tiles and glass cards use bg-brand/8 and bg-white/8, which Tailwind never generates: they render with no background | Header.tsx:128,138; TrustBadges.tsx:19; app/page.tsx:135; [slug]:235,329,864,979; contact, care-plans, why-choose-us, about | Use the brand-50 token (or /10) | Fixed (batch A) |
+| A11Y-08 | Med | No shared focus style; 8 inputs remove the outline and rely on a ring, buttons rely on browser default | globals.css, form components | One focus-visible ring token on every interactive element | Fixed (batch A) |
 
 ## Batch B: Forms, labels, screen readers
 

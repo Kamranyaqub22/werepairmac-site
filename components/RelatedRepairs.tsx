@@ -57,7 +57,7 @@ export default function RelatedRepairs({
                   />
                 </Link>
                 <div className="p-5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400 mb-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
                     {location && (
                       <span className="font-semibold text-brand">{location.name}</span>
                     )}

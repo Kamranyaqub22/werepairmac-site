@@ -37,7 +37,7 @@ export default function ServicePriceGuide({ service }: { service: Service }) {
               <div className="min-w-0">
                 <span className="font-semibold text-gray-900">{fault.label}</span>
                 {showDevice && (
-                  <span className="text-gray-400 text-sm"> · {fault.deviceLabel}</span>
+                  <span className="text-gray-500 text-sm"> · {fault.deviceLabel}</span>
                 )}
                 {fault.note && (
                   <p className="text-sm text-gray-500 mt-0.5 leading-snug">{fault.note}</p>

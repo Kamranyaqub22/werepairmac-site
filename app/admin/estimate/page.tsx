@@ -56,7 +56,7 @@ function Field({
 }) {
   return (
     <label className="block mb-3">
-      <span className="block text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-1">
+      <span className="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 mb-1">
         {label}
       </span>
       <input
@@ -85,7 +85,7 @@ function TextBlock({
 }) {
   return (
     <div className="mb-3">
-      <span className="block text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-1">
+      <span className="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 mb-1">
         {label}
       </span>
       {/* Printed separately below: a scrollable textarea only prints what's
@@ -287,7 +287,7 @@ export default function AdminEstimatePage() {
           {/* Customer / device */}
           <div className="grid md:grid-cols-2 print:grid-cols-2 gap-x-10 mb-8">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-400 mb-2">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-500 mb-2">
                 Prepared for
               </h3>
               <Field label="Customer name" value={customerName} onChange={setCustomerName} />
@@ -301,7 +301,7 @@ export default function AdminEstimatePage() {
               <Field label="Email" value={customerEmail} onChange={setCustomerEmail} />
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-400 mb-2">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-500 mb-2">
                 Device &amp; fault
               </h3>
               <Field
@@ -328,7 +328,7 @@ export default function AdminEstimatePage() {
           {/* Line items */}
           <table className="w-full text-sm border-collapse mb-2">
             <thead>
-              <tr className="border-b-2 border-brand text-left text-[11px] uppercase tracking-wide text-gray-400">
+              <tr className="border-b-2 border-brand text-left text-[11px] uppercase tracking-wide text-gray-500">
                 <th className="py-2 pr-2 font-semibold">Description</th>
                 <th className="py-2 px-2 w-16 text-right font-semibold">Qty</th>
                 <th className="py-2 px-2 w-28 text-right font-semibold">Unit price</th>
@@ -359,7 +359,7 @@ export default function AdminEstimatePage() {
                   </td>
                   <td className="py-2 px-2">
                     <div className="flex items-center justify-end gap-0.5">
-                      <span className="text-gray-400">&pound;</span>
+                      <span className="text-gray-500">&pound;</span>
                       <input
                         type="text"
                         inputMode="decimal"
@@ -378,7 +378,7 @@ export default function AdminEstimatePage() {
                       onClick={() => removeLineItem(item.id)}
                       disabled={lineItems.length === 1}
                       aria-label="Remove line"
-                      className="text-gray-400 hover:text-red-600 disabled:opacity-30"
+                      className="text-gray-500 hover:text-red-600 disabled:opacity-30"
                     >
                       ✕
                     </button>
@@ -400,7 +400,7 @@ export default function AdminEstimatePage() {
                 <span>Total</span>
                 <span>{formatGBP(subtotal)}</span>
               </div>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1">
                 No VAT &mdash; We Repair Mac is not VAT registered.
               </p>
             </div>
@@ -423,7 +423,7 @@ export default function AdminEstimatePage() {
             </div>
           </div>
 
-          <div className="mt-10 pt-4 border-t border-gray-200 text-center text-[11px] text-gray-400">
+          <div className="mt-10 pt-4 border-t border-gray-200 text-center text-[11px] text-gray-500">
             We Repair Mac &middot; 18 Vincent House, Burlington Road, New Malden, KT3 4NX &middot;
             07378 349222 &middot; info@werepairmac.co.uk &middot; www.werepairmac.co.uk
           </div>

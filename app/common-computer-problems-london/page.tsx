@@ -94,7 +94,7 @@ export default function CommonProblemsPage() {
       {/* Hero */}
       <section className="bg-brand-dark text-white py-14">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Fault Finder · {ISSUE_COUNT} Problems
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
@@ -149,7 +149,7 @@ export default function CommonProblemsPage() {
               >
                 <span aria-hidden="true">{area.icon}</span>
                 {area.navLabel}
-                <span className="text-gray-400 font-normal">{area.issues.length}</span>
+                <span className="text-gray-500 font-normal">{area.issues.length}</span>
               </a>
             ))}
           </nav>

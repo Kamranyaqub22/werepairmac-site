@@ -42,7 +42,7 @@ export default function ContactPage() {
             <h2 className="text-2xl font-bold mb-6">Get in Touch</h2>
             <div className="space-y-5">
               <div className="card flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0">
                   <PhoneIcon className="w-5 h-5 text-brand" />
                 </div>
                 <div>
@@ -54,7 +54,7 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="card flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0">
                   <MailIcon className="w-5 h-5 text-brand" />
                 </div>
                 <div>
@@ -66,7 +66,7 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="card flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0">
                   <MapPinIcon className="w-5 h-5 text-brand" />
                 </div>
                 <div>

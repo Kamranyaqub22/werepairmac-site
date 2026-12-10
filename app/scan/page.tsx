@@ -127,12 +127,12 @@ export default async function ScanPage() {
             <a
               href={PHONE_TEL}
               data-scan-action="call"
-              className="group flex h-16 items-center justify-center gap-3 rounded-2xl bg-accent text-lg font-bold text-white shadow-lg shadow-black/20 transition motion-safe:active:scale-[0.98] hover:bg-accent-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="group flex h-16 items-center justify-center gap-3 rounded-2xl bg-accent-600 text-lg font-bold text-white shadow-lg shadow-black/20 transition motion-safe:active:scale-[0.98] hover:bg-accent-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <PhoneIcon className="h-6 w-6" />
               <span className="flex flex-col items-start leading-tight">
                 Call now
-                <span className="text-xs font-medium text-white/85">{PHONE_DISPLAY}</span>
+                <span className="text-xs font-medium text-white">{PHONE_DISPLAY}</span>
               </span>
             </a>
             <a
@@ -140,12 +140,12 @@ export default async function ScanPage() {
               target="_blank"
               rel="noopener noreferrer"
               data-scan-action="whatsapp"
-              className="flex h-16 items-center justify-center gap-3 rounded-2xl bg-[#25D366] text-lg font-bold text-[#06371b] shadow-lg shadow-black/20 transition motion-safe:active:scale-[0.98] hover:bg-[#2fe072] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="flex h-16 items-center justify-center gap-3 rounded-2xl bg-whatsapp text-lg font-bold text-whatsapp-ink shadow-lg shadow-black/20 transition motion-safe:active:scale-[0.98] hover:bg-whatsapp-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <WhatsAppIcon className="h-6 w-6" />
               <span className="flex flex-col items-start leading-tight">
                 WhatsApp us
-                <span className="text-xs font-medium text-[#06371b]/80">Send a photo of the problem</span>
+                <span className="text-xs font-medium text-whatsapp-ink">Send a photo of the problem</span>
               </span>
             </a>
           </div>

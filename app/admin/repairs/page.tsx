@@ -479,7 +479,7 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-gray-200 px-4 py-2.5"
       />
-      {hint && <span className="block text-xs text-gray-400 mt-1">{hint}</span>}
+      {hint && <span className="block text-xs text-gray-500 mt-1">{hint}</span>}
     </label>
   );
 }

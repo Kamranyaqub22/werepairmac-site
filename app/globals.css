@@ -15,6 +15,23 @@
   h1, h2, h3, h4 {
     @apply tracking-tight;
   }
+  /* One visible keyboard focus style everywhere (mouse clicks don't show it). */
+  :focus-visible {
+    outline: 2px solid #1a45a0;
+    outline-offset: 2px;
+  }
+  /* On navy and dark bands the ring turns white so it stays visible. */
+  .bg-brand :focus-visible,
+  .bg-brand-dark :focus-visible,
+  .bg-hero-gradient :focus-visible,
+  .bg-gray-950 :focus-visible {
+    outline-color: #ffffff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 @layer components {
@@ -25,7 +42,7 @@
     @apply inline-flex items-center gap-2 border border-brand/30 text-brand font-semibold px-6 py-3 rounded-md hover:bg-brand hover:text-white transition-colors duration-150 text-sm;
   }
   .btn-accent {
-    @apply inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-md hover:bg-accent-light transition-colors duration-150 shadow-sm text-sm;
+    @apply inline-flex items-center gap-2 bg-accent-600 text-white font-semibold px-6 py-3 rounded-md hover:bg-accent-700 transition-colors duration-150 shadow-sm text-sm;
   }
   .btn-white {
     @apply inline-flex items-center gap-2 bg-white text-brand font-semibold px-6 py-3 rounded-md hover:bg-gray-50 transition-colors duration-150 shadow-sm text-sm;

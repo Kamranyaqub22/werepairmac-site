@@ -184,7 +184,7 @@ export default function ContactForm({
         {status === 'sending' ? 'Sending…' : submitLabel}
       </button>
       <PrivacyNote />
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-gray-500 text-center">
         Or call directly:{' '}
         <a href="tel:07378349222" className="text-brand font-semibold">
           07378 349222

@@ -83,7 +83,7 @@ export default function WhyChooseUsPage() {
           />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent/80 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Trusted across Greater London since 2015
           </span>
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Why Choose We Repair Mac</h1>
@@ -113,7 +113,7 @@ export default function WhyChooseUsPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {REASONS.map(({ Icon, title, desc }) => (
               <div key={title} className="card">
-                <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center mb-3">
                   <Icon className="w-5 h-5 text-brand" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
@@ -132,7 +132,7 @@ export default function WhyChooseUsPage() {
             <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 px-5 py-4 border-b border-gray-100 bg-gray-50/60">
               <span className="text-sm font-semibold text-gray-500">What matters</span>
               <span className="text-xs font-bold text-brand text-center w-20">We Repair Mac</span>
-              <span className="text-xs font-semibold text-gray-400 text-center w-20">Typical shop</span>
+              <span className="text-xs font-semibold text-gray-500 text-center w-20">Typical shop</span>
             </div>
             {COMPARISON.map((row) => (
               <div key={row.point} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 px-5 py-3.5 border-b border-gray-50 last:border-0">

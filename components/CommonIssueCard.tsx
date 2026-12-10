@@ -59,13 +59,13 @@ export default function CommonIssueCard({
             <span className="text-brand font-semibold">
               {price ? formatRange(price) : `£${LABOUR_RATE}/hr labour`}
             </span>
-            <span className="text-gray-400">·</span>
+            <span className="text-gray-500">·</span>
             <span className="text-gray-500">{FIX_LOCATION_LABEL[issue.where]}</span>
           </div>
         </div>
         <span
           aria-hidden="true"
-          className="flex-shrink-0 mt-1 text-gray-400 transition-transform group-open:rotate-45 text-xl leading-none"
+          className="flex-shrink-0 mt-1 text-gray-500 transition-transform group-open:rotate-45 text-xl leading-none"
         >
           +
         </span>
@@ -137,7 +137,7 @@ export default function CommonIssueCard({
               Read the full guide <ArrowRightIcon className="w-3.5 h-3.5" />
             </Link>
           )}
-          <a href="tel:07378349222" className="text-accent hover:underline">
+          <a href="tel:07378349222" className="font-semibold text-accent-600 hover:underline">
             Call 07378 349222
           </a>
         </div>

@@ -170,7 +170,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <dl className="grid sm:grid-cols-2 gap-px bg-gray-100 rounded-2xl overflow-hidden border border-gray-100 mb-10">
             {facts.map((fact) => (
               <div key={fact.label} className="bg-white p-5">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">
                   {fact.label}
                 </dt>
                 <dd className="text-base font-semibold text-gray-900">{fact.value}</dd>
@@ -342,7 +342,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       />
                     </Link>
                     <div className="p-6">
-                      <div className="text-xs text-gray-400 mb-3">
+                      <div className="text-xs text-gray-500 mb-3">
                         {itemLocation ? `${itemLocation.name} · ` : ''}
                         {formatCaseStudyDate(item.publishedAt)}
                       </div>

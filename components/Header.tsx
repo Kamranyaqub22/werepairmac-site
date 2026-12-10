@@ -69,7 +69,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                 buttons overlap "Contact". It still shows below xl, where the
                 links collapse into the burger menu and there is room to spare.
               */}
-              <div className="text-[11px] text-gray-400 font-normal whitespace-nowrap xl:hidden">Mac · Laptop · PC · Console · Data Recovery</div>
+              <div className="text-[11px] text-gray-500 font-normal whitespace-nowrap xl:hidden">Mac · Laptop · PC · Console · Data Recovery</div>
             </div>
           </Link>
 
@@ -94,7 +94,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                 onKeyDown={(e) => { if (e.key === 'Escape') setServicesOpen(false); }}
               >
                 Services
-                <ChevronDownIcon className="w-3.5 h-3.5 text-gray-400" />
+                <ChevronDownIcon className="w-3.5 h-3.5 text-gray-500" />
               </button>
 
               {servicesOpen && (
@@ -103,7 +103,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                     <div className="grid grid-cols-4 gap-1 p-4">
                       {servicesByCategory.map(({ category, items }) => (
                         <div key={category}>
-                          <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider px-2 mb-1.5">
+                          <div className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider px-2 mb-1.5">
                             {category}
                           </div>
                           {items.map((s) => (
@@ -125,20 +125,20 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                       href="/remote-support"
                       className="flex items-center gap-3 px-6 py-3 hover:bg-gray-50 transition-colors group border-t border-gray-100"
                     >
-                      <div className="w-8 h-8 bg-brand/8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm">🖥️</div>
+                      <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 text-sm">🖥️</div>
                       <div>
                         <div className="font-medium text-gray-800 text-[13px] group-hover:text-brand transition-colors">Remote Support</div>
-                        <div className="text-[11px] text-gray-400">Fixed today from £49 — no visit needed</div>
+                        <div className="text-[11px] text-gray-500">Fixed today from £49 — no visit needed</div>
                       </div>
                     </Link>
                     <Link
                       href="/common-computer-problems-london"
                       className="flex items-center gap-3 px-6 py-3 hover:bg-gray-50 transition-colors group border-t border-gray-100"
                     >
-                      <div className="w-8 h-8 bg-brand/8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm">🔎</div>
+                      <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 text-sm">🔎</div>
                       <div>
                         <div className="font-medium text-gray-800 text-[13px] group-hover:text-brand transition-colors">Common Problems</div>
-                        <div className="text-[11px] text-gray-400">What your fault is, and what to try first</div>
+                        <div className="text-[11px] text-gray-500">What your fault is, and what to try first</div>
                       </div>
                     </Link>
                   </div>
@@ -185,7 +185,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
             <div className="py-1">
               {servicesByCategory.map(({ category, items }) => (
                 <div key={category} className="mb-3">
-                  <div className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1 pt-2">{category}</div>
+                  <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1 pt-2">{category}</div>
                   {items.map((s) => (
                     <Link
                       key={s.slug}

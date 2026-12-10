@@ -27,7 +27,7 @@ export default function AreasWeCoverPage() {
       {/* Hero */}
       <section className="bg-brand-dark text-white py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Areas We Cover
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
@@ -67,10 +67,10 @@ export default function AreasWeCoverPage() {
                           href={`/mac-repair-${l.slug}`}
                           className="text-sm text-gray-600 hover:text-brand transition-colors"
                         >
-                          {l.name} <span className="text-gray-400">({l.postcode})</span>
+                          {l.name} <span className="text-gray-500">({l.postcode})</span>
                         </Link>
                         {combos.length > 0 && (
-                          <span className="block text-xs text-gray-400 mt-0.5 leading-relaxed">
+                          <span className="block text-xs text-gray-500 mt-0.5 leading-relaxed">
                             {combos.map((c, i) => (
                               <span key={c.slug}>
                                 {i > 0 && <span aria-hidden="true"> · </span>}

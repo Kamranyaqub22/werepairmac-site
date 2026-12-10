@@ -209,7 +209,7 @@ function ServicePage({ slug }: { slug: string }) {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+            <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
               Mobile Repair Service · London
             </span>
             <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">{service.title}</h1>
@@ -232,7 +232,7 @@ function ServicePage({ slug }: { slug: string }) {
           </div>
           {/* Issues card */}
           <div className="hidden md:block">
-            <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-6 border border-white/15">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/15">
               <h2 className="font-bold text-lg mb-4 text-white">Common {service.shortTitle} faults</h2>
               <ul className="space-y-2.5">
                 {service.commonIssues.map((issue) => (
@@ -291,13 +291,13 @@ function ServicePage({ slug }: { slug: string }) {
               <div>
                 <div className="text-4xl font-extrabold text-brand">£120</div>
                 <div className="text-sm font-semibold text-gray-700 mt-1">per hour labour</div>
-                <div className="text-xs text-gray-400 mt-1">minimum 1 hour · no hidden extras</div>
+                <div className="text-xs text-gray-500 mt-1">minimum 1 hour · no hidden extras</div>
               </div>
               <div className="text-3xl text-gray-300 font-light text-center hidden md:block">+</div>
               <div>
                 <div className="text-4xl font-extrabold text-brand">Parts</div>
                 <div className="text-sm font-semibold text-gray-700 mt-1">quoted separately</div>
-                <div className="text-xs text-gray-400 mt-1">agreed before any work starts</div>
+                <div className="text-xs text-gray-500 mt-1">agreed before any work starts</div>
               </div>
             </div>
             <div className="border-t border-gray-200 mt-6 pt-6 grid sm:grid-cols-3 gap-4 text-center">
@@ -313,7 +313,7 @@ function ServicePage({ slug }: { slug: string }) {
               ))}
             </div>
           </div>
-          <p className="text-center text-xs text-gray-400 mt-4">
+          <p className="text-center text-xs text-gray-500 mt-4">
             Software-only repairs with no parts are just the hourly labour charge. For screen replacements, batteries and board work, we confirm the parts cost with you before starting.
           </p>
         </div>
@@ -326,7 +326,7 @@ function ServicePage({ slug }: { slug: string }) {
           <div className="grid md:grid-cols-3 gap-6 mt-10">
             {WHY_US.map(({ Icon, title, desc }) => (
               <div key={title} className="card">
-                <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center mb-3">
                   <Icon className="w-5 h-5 text-brand" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
@@ -404,7 +404,7 @@ function ServicePage({ slug }: { slug: string }) {
                     />
                   </Link>
                   <div className="p-5">
-                    <div className="text-xs text-gray-400 mb-2">{formatBlogDate(post.publishedAt)}</div>
+                    <div className="text-xs text-gray-500 mb-2">{formatBlogDate(post.publishedAt)}</div>
                     <h3 className="font-bold text-gray-900 leading-snug mb-2">
                       <Link href={`/blog/${post.slug}`} className="hover:text-brand transition-colors">
                         {post.title}
@@ -835,7 +835,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <span className="inline-flex items-center gap-1.5 bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+            <span className="inline-flex items-center gap-1.5 bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
               <MapPinIcon className="w-3.5 h-3.5" /> Mobile {family.label} · {location.name}
             </span>
             <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
@@ -861,7 +861,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
             </div>
           </div>
           <div className="hidden md:block">
-            <div className="bg-white/8 backdrop-blur-sm rounded-2xl p-6 border border-white/15">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/15">
               <h2 className="font-bold text-lg mb-4 text-white">{headings.issues}</h2>
               <ul className="space-y-2.5">
                 {service.commonIssues.map((issue) => (
@@ -929,13 +929,13 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
               <div>
                 <div className="text-4xl font-extrabold text-brand">£120</div>
                 <div className="text-sm font-semibold text-gray-700 mt-1">per hour labour</div>
-                <div className="text-xs text-gray-400 mt-1">minimum 1 hour · no hidden extras</div>
+                <div className="text-xs text-gray-500 mt-1">minimum 1 hour · no hidden extras</div>
               </div>
               <div className="text-3xl text-gray-300 font-light text-center hidden md:block">+</div>
               <div>
                 <div className="text-4xl font-extrabold text-brand">Parts</div>
                 <div className="text-sm font-semibold text-gray-700 mt-1">quoted separately</div>
-                <div className="text-xs text-gray-400 mt-1">agreed before any work starts</div>
+                <div className="text-xs text-gray-500 mt-1">agreed before any work starts</div>
               </div>
             </div>
             <div className="border-t border-gray-200 mt-6 pt-6 grid sm:grid-cols-3 gap-4 text-center">
@@ -976,7 +976,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
             {WHY_US.map(({ Icon, title, desc }) => (
               <div key={title} className="card">
-                <div className="w-10 h-10 rounded-lg bg-brand/8 flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center mb-3">
                   <Icon className="w-5 h-5 text-brand" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{title}</h3>

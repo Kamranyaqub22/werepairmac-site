@@ -80,7 +80,7 @@ export default function MailInRepairPage() {
       {/* Hero */}
       <section className="bg-brand-dark text-white py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block bg-accent text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Mail-In Repair · UK-Wide
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
@@ -184,7 +184,7 @@ export default function MailInRepairPage() {
               </div>
             ))}
           </div>
-          <p className="text-center text-xs text-gray-400 mt-6">
+          <p className="text-center text-xs text-gray-500 mt-6">
             Batteries, screens and keyboards are not taken by post. Screens in particular are easily damaged in transit.
           </p>
           <p className="text-center text-sm text-gray-500 mt-4">
