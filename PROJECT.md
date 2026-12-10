@@ -82,72 +82,21 @@ public/
 
 ## 3. Design System
 
-### 3.1 Colour Palette
+The full specification is **`docs/design-system.md`** (colour roles with contrast
+ratios, type scale, spacing, layers, components, patterns, writing rules). Open
+issues and rollout batches: `docs/design-system-issues.md`.
 
-| Token | Hex | Usage |
-|---|---|---|
-| `brand` (DEFAULT) | `#0f2b5b` | Primary navy — buttons, headings accent, top bar bg, icon bg |
-| `brand-dark` | `#091d3e` | Button hover state |
-| `brand-light` | `#1a45a0` | Gradient end, lighter accents |
-| `accent` (DEFAULT) | `#e8540a` | CTA buttons ("Call Now"), urgency highlights |
-| `accent-light` | `#ff6b2b` | Button hover |
-| `gray-950` | Tailwind default | Footer background |
-| `white` | `#ffffff` | Card backgrounds, nav |
-| `gray-50` | Tailwind | Alternating section backgrounds |
-| `amber-400` | Tailwind | Star ratings |
-
-**Background alternation pattern for page sections:**
-- Section 1 (e.g. hero): full-width gradient
-- Section 2: `bg-white`
-- Section 3: `bg-gray-50`
-- Section 4: `bg-white border-t border-gray-100`
-- (repeat white / gray-50 alternation)
-
-### 3.2 Typography
-
-- **Font family**: Inter (300–800 weights via Google Fonts)
-- **`section-heading`** class: `text-2xl md:text-3xl font-bold text-gray-900 leading-snug tracking-tight`
-- **Body**: `text-gray-500 leading-relaxed text-sm` or `text-base`
-- **Small metadata / labels**: `text-xs text-gray-400`
-- **Bold labels**: `font-semibold text-gray-900 text-sm`
-
-### 3.3 Spacing & Layout
-
-- **Max content width**: `max-w-7xl mx-auto px-4 sm:px-6`
-- **Standard section padding**: `py-14`
-- **Card gap**: `gap-5`
-- **Grid columns**: `lg:grid-cols-4` for service cards, `md:grid-cols-2` for two-column
-
-### 3.4 Component Classes (defined in `globals.css`)
-
-| Class | Description |
-|---|---|
-| `.btn-primary` | Navy filled button (brand bg, white text) |
-| `.btn-accent` | Orange filled button (accent bg) — main CTA |
-| `.btn-outline` | Navy outlined button |
-| `.btn-white` | White filled button (used on dark backgrounds) |
-| `.btn-ghost-white` | Outlined white button (used on brand/dark bg) |
-| `.section-heading` | Standard h2 style |
-| `.card` | White card with border, shadow, hover state |
-| `.tag` | Small pill label (blue-50 bg, brand text) |
-
-### 3.5 Iconography
-
-All SVG icons live in `components/Icons.tsx` and are exported as named React components.
-
-**Available icons:**
-`PhoneIcon`, `MailIcon`, `MapPinIcon`, `ArrowRightIcon`, `CheckIcon`, `ShieldCheckIcon`, `ClockIcon`, `TruckIcon`, `WrenchIcon`, `CurrencyPoundIcon`, `BoltIcon`, `StarIcon`, `ChevronDownIcon`, `MenuIcon`, `XIcon`
-
-To add a new icon: add the SVG export to `Icons.tsx` and import it wherever needed.
-
-### 3.6 Images
-
-- **Service card images**: `h-44 object-cover` with gradient overlay (`bg-gradient-to-t from-brand/60`)
-- **Hero images**: full viewport width, `object-cover`
-- **All images**: use `next/image` with explicit `width`/`height` or `fill` + `sizes`
-- **Alt text**: descriptive, keyword-aware — never empty for meaningful images
-
----
+- Tokens: `tailwind.config.ts` (brand and accent 50–950 scales, semantic
+  success / warning / danger / info / whatsapp / star, radius, z-index, widths).
+- Shared classes: `app/globals.css` (`.btn-*`, `.section-heading`, `.lead`,
+  `.eyebrow`, `.card`, `.tag`, `.field-*`).
+- Building blocks: `components/ui` (Button, Container, Section, SectionHeader,
+  Card, Badge, IconBadge, Input/Select/Textarea). Use these for new work.
+- Font: Inter, self-hosted via `next/font` in `app/layout.tsx` (not Google Fonts CSS).
+- Icons: `components/Icons.tsx` only. No emoji as icons.
+- Key rules: white text on orange uses `accent-600`; no `gray-400` text on light
+  backgrounds; WhatsApp buttons use dark `whatsapp-ink` text; no arbitrary
+  `text-[11px]` sizes or `z-[90]` layers; `bg-brand/8` does not exist (use `bg-brand-50`).
 
 ## 4. Services
 
