@@ -11,3 +11,4 @@ export type { BadgeTone } from './Badge';
 export { default as IconBadge } from './IconBadge';
 export { Input, Select, Textarea } from './Field';
 export { cn } from './cn';
+export { default as Callout } from './Callout';

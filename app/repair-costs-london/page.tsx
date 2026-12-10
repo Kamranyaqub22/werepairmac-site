@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Repair Costs London | We Repair Mac',
     description:
-      'Honest price ranges for Mac, laptop, PC and console repairs across London. Labour £120/hr plus parts, quoted upfront. No fix, no fee.',
+      `Honest price ranges for Mac, laptop, PC and console repairs across London. Labour £${LABOUR_RATE}/hr plus parts, quoted upfront. No fix, no fee.`,
     url: 'https://www.werepairmac.co.uk/repair-costs-london',
     type: 'website',
   },

@@ -208,7 +208,7 @@ export default async function ScanPage() {
             data-scan-action="whatsapp_repeat"
             className="mt-4 flex h-12 items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-brand ring-1 ring-amber-200 shadow-sm transition hover:ring-brand/40 motion-safe:active:scale-[0.98]"
           >
-            <WhatsAppIcon className="h-5 w-5 text-[#1faa53]" /> Message us about a past repair
+            <WhatsAppIcon className="h-5 w-5 text-whatsapp-hover" /> Message us about a past repair
           </a>
         </section>
 

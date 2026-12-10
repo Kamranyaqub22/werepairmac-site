@@ -50,7 +50,7 @@ Found in the December 2026 audit (axe-core on 18 pages at 1280 and 390px, render
 |---|---|---|---|---|---|
 | TYPE-01 | Med | Most paragraph text renders at 14px | site-wide (2,008 blocks at 14px/400) | body 16px, small 14px for cards and meta | Fixed (batch D) |
 | TYPE-02 | Low | 18 font sizes in use, including arbitrary 10, 11, 12.5, 13 and 15px (31 uses) | Header.tsx, admin pages, scan | Map onto the 9-step scale; 12px floor | Fixed (batch D) |
-| TYPE-03 | Low | Page titles use 800 and 700 inconsistently; section headings hand-styled in many files instead of .section-heading | app/**/page.tsx | SectionHeader component | Partly fixed (batch D: hero titles unified; SectionHeader adoption in E) |
+| TYPE-03 | Low | Page titles use 800 and 700 inconsistently; section headings hand-styled in many files instead of .section-heading | app/**/page.tsx | SectionHeader component | Ongoing: hero titles unified (D); SectionHeader used for new and edited sections |
 | COL-01 | Med | Off-brand colours: orange-400/300 (15), blue-50/100/200/900 (48), slate (17), emerald, raw hex | app/[slug]/page.tsx, areas-we-cover, quote, GoogleReviews, HeroSlider, Footer, scan | Map to brand-100, accent-300, gray; keep raw hex only in email templates | Fixed (batch D) |
 | UX-06 | Low | Hero has five variants with different padding, title size, eyebrow style; /faqs uses a one-off blue gradient | see Page patterns | One Hero pattern with 2 options | Fixed (batch D) |
 
@@ -60,12 +60,12 @@ Found in the December 2026 audit (axe-core on 18 pages at 1280 and 390px, render
 
 | ID | Sev | Problem | Where | Fix | Status |
 |---|---|---|---|---|---|
-| LAY-01 | Low | Five section paddings and eight container widths | app/** | Section and Container components | Open |
-| LAY-02 | Low | Seven radius values, ten shadow values (two custom) | site-wide | 4 radius tokens, 4 elevation levels | Open |
-| DUP-01 | Med | The same thing is built several times: two accordions, three card recipes, two price lists, three WhatsApp buttons, MailInCallout copied into 3 pages, RelatedAdvice copied into [slug] | FAQAccordion / CommonIssueCard; ServicePriceGuide / repair-costs-london:137; [slug]:386-424; care-plans:101; remote-support:126 | One component each (Card, PriceList, WhatsAppLink, Accordion) | Open |
-| DUP-02 | Med | Service pages show two cost sections, and £120 is typed by hand in 27 places although LABOUR_RATE exists; phone number typed ~97 times | app/[slug]/page.tsx:283,356; HeroSlider.tsx:112 | One price section; read LABOUR_RATE and a contact constant | Open |
-| UX-04 | Low | Every page ends with two CTA bands in a row (the page’s, then the footer’s) | Footer.tsx:15 + each page | Keep one | Open |
-| UX-05 | Low | Breadcrumb schema on 12 pages but no visible breadcrumbs; /faqs has no FAQ schema | BreadcrumbSchema pages; app/faqs | Visible Breadcrumbs component; add FAQSchema (SEO review first) | Open |
-| DOC-01 | Low | PROJECT.md says Inter loads from Google Fonts; the code self-hosts it with next/font | PROJECT.md §3 | Rewrite §3 from this document | Open |
-| DOC-02 | Low | No style guide or token reference for whoever edits the site next | repo | Keep this document in the repo as docs/design-system | Open |
+| LAY-01 | Low | Five section paddings and eight container widths | app/** | Section and Container components | Ongoing: Section/Container used for new and edited pages, no site-wide rewrite |
+| LAY-02 | Low | Seven radius values, ten shadow values (two custom) | site-wide | 4 radius tokens, 4 elevation levels | Ongoing: tokens defined; adopted as pages are edited |
+| DUP-01 | Med | The same thing is built several times: two accordions, three card recipes, two price lists, three WhatsApp buttons, MailInCallout copied into 3 pages, RelatedAdvice copied into [slug] | FAQAccordion / CommonIssueCard; ServicePriceGuide / repair-costs-london:137; [slug]:386-424; care-plans:101; remote-support:126 | One component each (Card, PriceList, WhatsAppLink, Accordion) | Partly fixed (batch E): RelatedAdvice copy removed, one WhatsAppIcon, one Callout. Open: shared PriceList; two accordions kept on purpose (FAQ list vs long fault cards) |
+| DUP-02 | Med | Service pages show two cost sections, and £120 is typed by hand in 27 places although LABOUR_RATE exists; phone number typed ~97 times | app/[slug]/page.tsx:283,356; HeroSlider.tsx:112 | One price section; read LABOUR_RATE and a contact constant | Partly fixed (batch E): labour rate reads LABOUR_RATE. Needs your decision: second cost section on service pages. Open: phone number constant |
+| UX-04 | Low | Every page ends with two CTA bands in a row (the page’s, then the footer’s) | Footer.tsx:15 + each page | Keep one | Needs your decision |
+| UX-05 | Low | Breadcrumb schema on 12 pages but no visible breadcrumbs; /faqs has no FAQ schema | BreadcrumbSchema pages; app/faqs | Visible Breadcrumbs component; add FAQSchema (SEO review first) | Needs your decision (SEO review first) |
+| DOC-01 | Low | PROJECT.md says Inter loads from Google Fonts; the code self-hosts it with next/font | PROJECT.md §3 | Rewrite §3 from this document | Fixed (PROJECT.md §3 rewritten) |
+| DOC-02 | Low | No style guide or token reference for whoever edits the site next | repo | Keep this document in the repo as docs/design-system | Fixed (docs/design-system.md) |
 

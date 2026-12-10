@@ -6,6 +6,7 @@ import FAQSchema from '@/components/FAQSchema';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { remoteFixables, remoteSteps, REMOTE_SESSION_PRICE } from '@/lib/carePlans';
 import { CheckIcon, PhoneIcon, BoltIcon, ShieldCheckIcon, ArrowRightIcon, ComputerDesktopIcon } from '@/components/Icons';
+import Callout from '@/components/ui/Callout';
 
 const WHATSAPP = 'https://wa.me/447378349222?text=Hi%2C%20I%27d%20like%20a%20remote%20support%20session';
 
@@ -123,15 +124,14 @@ export default function RemoteSupportPage() {
           </div>
 
           {/* Care plan cross-sell */}
-          <div className="mt-6 rounded-2xl bg-brand/5 border border-brand/15 p-6 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-            <div className="flex-1">
-              <h3 className="font-bold text-gray-900">Need help often? Get it included.</h3>
-              <p className="text-base text-gray-600 mt-1">Care Plan members get remote support included plus monitoring, antivirus and discounted repairs — from £99/year.</p>
-            </div>
-            <Link href="/care-plans" className="btn-outline py-3 px-6 whitespace-nowrap">
-              See care plans <ArrowRightIcon className="w-4 h-4" />
-            </Link>
-          </div>
+          <Callout
+            className="mt-6"
+            icon={<ShieldCheckIcon className="w-6 h-6" />}
+            title="Need help often? Get it included."
+            body="Care Plan members get remote support included plus monitoring, antivirus and discounted repairs — from £99/year."
+            href="/care-plans"
+            action="See care plans"
+          />
         </div>
       </section>
 

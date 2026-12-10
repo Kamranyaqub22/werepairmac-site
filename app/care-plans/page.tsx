@@ -6,6 +6,7 @@ import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { ShieldCheckIcon, BoltIcon, ClockIcon, CurrencyPoundIcon, PhoneIcon, ComputerDesktopIcon, ArrowRightIcon } from '@/components/Icons';
+import Callout from '@/components/ui/Callout';
 
 export const metadata: Metadata = {
   // Brand is appended by the root layout's `title.template` — do not repeat it.
@@ -98,16 +99,14 @@ export default function CarePlansPage() {
       {/* Cross-sell remote support */}
       <section className="py-12 bg-white">
         <div className="max-w-4xl mx-auto px-4">
-          <div className="rounded-2xl bg-brand/5 border border-brand/15 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-            <ComputerDesktopIcon className="w-12 h-12 text-brand flex-shrink-0" />
-            <div className="flex-1">
-              <h3 className="font-bold text-gray-900 text-lg">Just need a one-off fix?</h3>
-              <p className="text-base text-gray-600 mt-1">Many software problems can be fixed remotely today from £49 — no plan, no visit needed.</p>
-            </div>
-            <Link href="/remote-support" className="btn-primary py-3 px-6 whitespace-nowrap">
-              Remote support <ArrowRightIcon className="w-4 h-4" />
-            </Link>
-          </div>
+          <Callout
+            icon={<ComputerDesktopIcon className="w-6 h-6" />}
+            title="Just need a one-off fix?"
+            body="Many software problems can be fixed remotely today from £49 — no plan, no visit needed."
+            href="/remote-support"
+            action="Remote support"
+            actionVariant="primary"
+          />
         </div>
       </section>
 

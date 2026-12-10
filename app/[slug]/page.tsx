@@ -22,6 +22,7 @@ import ServiceCommonIssues from '@/components/ServiceCommonIssues';
 import RelatedAdvice from '@/components/RelatedAdvice';
 import RelatedRepairs from '@/components/RelatedRepairs';
 import { getCaseStudiesForLocation, getCaseStudiesForService } from '@/lib/caseStudies';
+import { LABOUR_RATE } from '@/lib/quotes';
 import {
   PhoneIcon, MapPinIcon, CheckIcon,
   ShieldCheckIcon, ClockIcon, TruckIcon, WrenchIcon,
@@ -129,7 +130,7 @@ function ServicePage({ slug }: { slug: string }) {
   const genericFaqs = [
     { q: `How quickly can you come for ${service.shortTitle} in London?`, a: 'We offer same-day callouts across Greater London. Book before 2pm and we can usually visit on the same day. Evening and weekend slots are also available.' },
     { q: 'Do I need to bring my device to a shop?', a: 'No - we come to you. Our engineers visit your home or office anywhere in Greater London. Most repairs are completed on-site in front of you.' },
-    { q: `What does ${service.shortTitle} cost?`, a: 'Our labour rate is £120 per hour (minimum 1 hour), plus the cost of any parts required. We provide a clear upfront quote covering both labour and parts before we start any work — no surprises, no hidden fees.' },
+    { q: `What does ${service.shortTitle} cost?`, a: `Our labour rate is £${LABOUR_RATE} per hour (minimum 1 hour), plus the cost of any parts required. We provide a clear upfront quote covering both labour and parts before we start any work — no surprises, no hidden fees.` },
     { q: 'Is there a warranty on the repair?', a: 'Yes. All repairs carry a 90-day parts and labour warranty. If the same fault recurs, we fix it free of charge.' },
     { q: 'What if you cannot fix it?', a: 'If we cannot fix your device, you pay nothing. No diagnostic fee, no callout charge - that is our No Fix, No Fee guarantee.' },
   ];
@@ -170,7 +171,7 @@ function ServicePage({ slug }: { slug: string }) {
       '@type': 'Offer',
       priceCurrency: 'GBP',
       price: '120',
-      description: 'From £120 per hour labour plus parts. No fix, no fee.',
+      description: `From £${LABOUR_RATE} per hour labour plus parts. No fix, no fee.`,
     },
   };
 
@@ -289,7 +290,7 @@ function ServicePage({ slug }: { slug: string }) {
           <div className="bg-gray-50 rounded-2xl border border-gray-200 p-8">
             <div className="grid md:grid-cols-3 gap-6 items-center text-center">
               <div>
-                <div className="text-4xl font-extrabold text-brand">£120</div>
+                <div className="text-4xl font-extrabold text-brand">£{LABOUR_RATE}</div>
                 <div className="text-sm font-semibold text-gray-700 mt-1">per hour labour</div>
                 <div className="text-xs text-gray-500 mt-1">minimum 1 hour · no hidden extras</div>
               </div>
@@ -384,42 +385,10 @@ function ServicePage({ slug }: { slug: string }) {
       <FAQSchema items={faqs} />
 
       {/* Related repair advice */}
-      {relatedPosts.length > 0 && (
-        <section className="py-14 bg-white border-t border-gray-100">
-          <div className="max-w-7xl mx-auto px-4">
-            <h2 className="section-heading text-center">Related Repair Advice</h2>
-            <p className="text-center text-gray-500 mt-2 mb-10 max-w-2xl mx-auto">
-              Practical guides from our engineers covering {serviceLower(service)}.
-            </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {relatedPosts.map((post) => (
-                <article key={post.slug} className="card p-0 overflow-hidden relative group focus-within:ring-2 focus-within:ring-brand-light">
-                  <div className="relative h-40">
-                    <Image
-                      src={post.image}
-                      alt=""
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="text-xs text-gray-500 mb-2">{formatBlogDate(post.publishedAt)}</div>
-                    <h3 className="font-bold text-gray-900 leading-snug mb-2">
-                      <Link href={`/blog/${post.slug}`} className="group-hover:text-brand transition-colors after:absolute after:inset-0 focus-visible:outline-none">
-                        {post.title}
-                      </Link>
-                    </h3>
-                    <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:gap-2.5 transition-all">
-                      Read more <ArrowRightIcon className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <RelatedAdvice
+        posts={relatedPosts}
+        intro={`Practical guides from our engineers covering ${serviceLower(service)}.`}
+      />
 
       {/* Areas we cover for this service — links to dedicated town pages */}
       {townPages.length > 0 && (
@@ -802,7 +771,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
       '@type': 'Offer',
       priceCurrency: 'GBP',
       price: '120',
-      description: 'From £120 per hour labour plus parts. No fix, no fee.',
+      description: `From £${LABOUR_RATE} per hour labour plus parts. No fix, no fee.`,
     },
   };
 
@@ -927,7 +896,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
           <div className="bg-gray-50 rounded-2xl border border-gray-200 p-8">
             <div className="grid md:grid-cols-3 gap-6 items-center text-center">
               <div>
-                <div className="text-4xl font-extrabold text-brand">£120</div>
+                <div className="text-4xl font-extrabold text-brand">£{LABOUR_RATE}</div>
                 <div className="text-sm font-semibold text-gray-700 mt-1">per hour labour</div>
                 <div className="text-xs text-gray-500 mt-1">minimum 1 hour · no hidden extras</div>
               </div>

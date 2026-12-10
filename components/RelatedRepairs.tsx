@@ -37,7 +37,7 @@ export default function RelatedRepairs({
 
   return (
     <section className="py-14 bg-gray-50 border-t border-gray-100">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <h2 className="section-heading text-center">{heading}</h2>
         <p className="text-center text-gray-500 mt-2 mb-10 max-w-2xl mx-auto">{intro}</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { TruckIcon, ArrowRightIcon } from '@/components/Icons';
+import { TruckIcon } from '@/components/Icons';
+import Callout from '@/components/ui/Callout';
 
 // Mail-in option for visitors outside the call-out area. Shown only on the
 // service pages for workshop jobs (consoles, logic board, liquid damage, data
@@ -27,19 +27,15 @@ export default function MailInCallout({ variant }: { variant: 'console' | 'speci
 
   return (
     <section className="py-10 bg-white">
-      <div className="max-w-4xl mx-auto px-4">
-        <div className="rounded-2xl bg-brand/5 border border-brand/15 p-6 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-          <div className="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center flex-shrink-0">
-            <TruckIcon className="w-6 h-6" />
-          </div>
-          <div className="flex-1">
-            <h2 className="font-bold text-gray-900 text-lg">{copy.heading}</h2>
-            <p className="text-base text-gray-600 mt-1">{copy.body}</p>
-          </div>
-          <Link href="/mail-in-repair" className="btn-outline py-3 px-6 whitespace-nowrap">
-            How mail-in works <ArrowRightIcon className="w-4 h-4" />
-          </Link>
-        </div>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <Callout
+          as="h2"
+          icon={<TruckIcon className="w-6 h-6" />}
+          title={copy.heading}
+          body={copy.body}
+          href="/mail-in-repair"
+          action="How mail-in works"
+        />
       </div>
     </section>
   );
