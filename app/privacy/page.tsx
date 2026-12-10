@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       <section className="bg-brand-dark text-white py-16">
         <div className="max-w-3xl mx-auto px-4">
           <h1 className="text-3xl md:text-4xl font-extrabold mb-3">Privacy Policy</h1>
-          <p className="text-blue-100">Last updated: July 2026</p>
+          <p className="text-brand-100">Last updated: July 2026</p>
         </div>
       </section>
 

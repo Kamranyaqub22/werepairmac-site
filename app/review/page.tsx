@@ -26,14 +26,14 @@ export default function ReviewPage() {
             <h1 className="text-2xl font-extrabold text-white leading-snug">
               Were you happy with your repair?
             </h1>
-            <p className="text-blue-200 text-sm mt-2">
+            <p className="text-brand-200 text-sm mt-2">
               A quick review on Google makes a huge difference to us — it takes under a minute.
             </p>
           </div>
 
           {/* Body */}
           <div className="px-8 py-8 text-center">
-            <p className="text-gray-600 text-sm leading-relaxed mb-6">
+            <p className="text-gray-600 leading-relaxed mb-6">
               We are a small independent business and every review genuinely helps.
               Just click the button below — Google will open directly on your phone or browser.
             </p>

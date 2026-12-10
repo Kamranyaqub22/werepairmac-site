@@ -66,8 +66,8 @@ fallback. Weights 400, 500, 600, 700; 800 for display and page titles only.
 
 | Name | Size / line-height · weight | Tailwind | Use |
 |---|---|---|---|
-| display | 48 / 1.05 · 800 (36 on phones) | `text-4xl md:text-5xl font-extrabold` | Home hero |
-| h1 | 36 / 1.1 · 800 (30 on phones) | `text-3xl md:text-4xl font-extrabold` | Page titles |
+| display | 48 / 1.15 · 800 (30 on phones) | `text-3xl md:text-5xl font-extrabold leading-tight` | Hero titles (navy hero bands) |
+| h1 | 36 / 1.15 · 800 (30 on phones) | `text-3xl md:text-4xl font-extrabold` | Page titles outside a hero (forms, legal, scan) |
 | h2 | 30 / 1.2 · 700 (24 on phones) | `.section-heading` | Section headings |
 | h3 | 20 / 1.3 · 700 | `text-xl font-bold` | Card titles |
 | h4 | 16 / 1.4 · 600 | `text-base font-semibold` | Small headings |

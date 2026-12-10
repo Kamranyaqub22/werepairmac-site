@@ -215,7 +215,7 @@ export default function HomeVisitPage() {
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-gray-500 mt-4 leading-relaxed">
+              <p className="text-base text-gray-600 mt-4 leading-relaxed">
                 These need a microscope and proper rework equipment. We collect the machine,
                 quote before starting and return it tested — see{' '}
                 <Link href="/macbook-logic-board-repair-london" className="text-brand font-semibold hover:underline">

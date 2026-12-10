@@ -55,7 +55,7 @@ export default function CarePlansPage() {
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
             Look after your tech — for less than a coffee a week
           </h1>
-          <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-brand-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
             Monitoring, antivirus, backups, remote support and discounted repairs — all in one simple annual plan for your Mac, laptop or PC.
           </p>
           <a href="tel:07378349222" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
@@ -102,7 +102,7 @@ export default function CarePlansPage() {
             <ComputerDesktopIcon className="w-12 h-12 text-brand flex-shrink-0" />
             <div className="flex-1">
               <h3 className="font-bold text-gray-900 text-lg">Just need a one-off fix?</h3>
-              <p className="text-sm text-gray-600 mt-1">Many software problems can be fixed remotely today from £49 — no plan, no visit needed.</p>
+              <p className="text-base text-gray-600 mt-1">Many software problems can be fixed remotely today from £49 — no plan, no visit needed.</p>
             </div>
             <Link href="/remote-support" className="btn-primary py-3 px-6 whitespace-nowrap">
               Remote support <ArrowRightIcon className="w-4 h-4" />

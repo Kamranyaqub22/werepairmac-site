@@ -137,10 +137,10 @@ export default function FAQPage() {
       <FAQPageSchema />
 
       {/* Hero */}
-      <section className="bg-gradient-to-br from-blue-900 to-brand text-white py-12">
+      <section className="bg-brand-dark text-white py-14">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Frequently Asked Questions</h1>
-          <p className="text-blue-100 text-lg">
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">Frequently Asked Questions</h1>
+          <p className="text-brand-100 text-lg">
             Everything you need to know about our Mac and laptop repair service across London.
           </p>
         </div>
@@ -163,7 +163,7 @@ export default function FAQPage() {
       <section className="bg-brand text-white py-12 text-center">
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="text-2xl font-bold mb-3">Still have a question?</h2>
-          <p className="text-blue-100 mb-6">Call or email - we usually respond within 30 minutes.</p>
+          <p className="text-brand-100 mb-6">Call or email - we usually respond within 30 minutes.</p>
           <div className="flex flex-wrap gap-3 justify-center">
             <a href="tel:07378349222" className="btn-accent py-3 px-8">📞 07378 349222</a>
             <a href="mailto:info@werepairmac.co.uk" className="btn-outline border-white text-white hover:bg-white hover:text-brand py-3 px-6">

@@ -86,7 +86,7 @@ export default function MailInRepairPage() {
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
             Outside our area? Post it to us.
           </h1>
-          <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-brand-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
             PS5 and Xbox HDMI port repairs from anywhere in the UK, with the cost confirmed before you post anything. MacBook logic board, liquid damage and data recovery repairs too, quoted after inspection. Everything comes back insured with a 90-day warranty.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -109,7 +109,7 @@ export default function MailInRepairPage() {
           <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 text-center">
             <div className="text-sm text-gray-500 uppercase tracking-wider font-semibold mb-1">Mail-in HDMI port repair</div>
             <div className="text-2xl md:text-3xl font-extrabold text-brand mb-2">Cost confirmed before you post</div>
-            <p className="text-sm text-gray-500 max-w-md mx-auto mb-6">
+            <p className="text-base text-gray-600 max-w-md mx-auto mb-6">
               Message us with your console and the fault and we confirm the cost up front. Damage beyond the port is quoted before any work. No fix, no fee.
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-600">
@@ -160,7 +160,7 @@ export default function MailInRepairPage() {
             {mailInPacking.map((tip) => (
               <li key={tip} className="flex items-start gap-3 text-gray-700">
                 <CheckIcon className="w-4 h-4 text-brand flex-shrink-0 mt-1" />
-                <span className="text-sm leading-relaxed">{tip}</span>
+                <span className="leading-relaxed">{tip}</span>
               </li>
             ))}
           </ul>

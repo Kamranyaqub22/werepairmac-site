@@ -33,7 +33,7 @@ export default function AreasWeCoverPage() {
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
             Mac &amp; laptop repair across every corner of London
           </h1>
-          <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-brand-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
             Same-day home and office visits across every London borough, plus the Surrey and M25 border. Find your area below.
           </p>
           <a href="tel:07378349222" className="btn-accent py-3.5 px-8 text-base inline-flex items-center gap-2">
@@ -51,7 +51,7 @@ export default function AreasWeCoverPage() {
             {groups.map((group) => (
               <div key={group.borough}>
                 <h2 className="font-bold text-gray-900 text-lg mb-3 flex items-center gap-2">
-                  <MapPinIcon className="w-4 h-4 text-orange-400 flex-shrink-0" />
+                  <MapPinIcon className="w-4 h-4 text-accent-300 flex-shrink-0" />
                   {group.borough}
                 </h2>
                 <ul className="space-y-3">
@@ -95,7 +95,7 @@ export default function AreasWeCoverPage() {
       <section className="relative bg-brand-dark text-white py-16 overflow-hidden">
         <div className="relative z-10 max-w-2xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-3">Don&apos;t see your area listed?</h2>
-          <p className="text-blue-100 mb-6">
+          <p className="text-brand-100 mb-6">
             We travel across all of Greater London and the surrounding Surrey and M25 border areas — if you&apos;re nearby, we can almost certainly come to you.
           </p>
           <div className="flex flex-wrap justify-center gap-3">

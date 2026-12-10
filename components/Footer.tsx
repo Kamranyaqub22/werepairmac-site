@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl font-bold text-white mb-1">Need a repair?</h2>
-            <p className="text-blue-200 text-sm">Same-day home &amp; office visits across Greater London. No fix, no fee.</p>
+            <p className="text-brand-200 text-sm">Same-day home &amp; office visits across Greater London. No fix, no fee.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a href="tel:07378349222" className="btn-white">
@@ -52,7 +52,7 @@ export default function Footer() {
               height={40}
               className="rounded-lg object-cover flex-shrink-0"
             />
-            <span className="font-bold text-white text-[15px]">We Repair Mac</span>
+            <span className="font-bold text-white text-base">We Repair Mac</span>
           </Link>
           <p className="text-sm leading-relaxed mb-5 text-gray-400">
             Professional Mac, laptop, PC, PlayStation, Xbox and Nintendo Switch repair across Greater London. Home and office visits, 7 days a week.

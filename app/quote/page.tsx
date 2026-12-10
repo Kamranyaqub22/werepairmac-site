@@ -41,13 +41,13 @@ export default function QuotePage() {
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
             Get a price, then book your repair
           </h1>
-          <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-brand-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
             Choose your device and fault for a realistic price range, then request a home visit at a time that suits you. We&apos;ll confirm by phone or WhatsApp.
           </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {POINTS.map(({ Icon, text }) => (
-              <span key={text} className="inline-flex items-center gap-1.5 text-sm text-blue-100">
-                <Icon className="w-4 h-4 text-orange-400 flex-shrink-0" /> {text}
+              <span key={text} className="inline-flex items-center gap-1.5 text-sm text-brand-100">
+                <Icon className="w-4 h-4 text-accent-300 flex-shrink-0" /> {text}
               </span>
             ))}
           </div>

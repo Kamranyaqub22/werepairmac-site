@@ -212,7 +212,7 @@ export default function RepairCostsPage() {
               </ul>
             </div>
           </div>
-          <p className="text-sm text-gray-500 mt-6 leading-relaxed">
+          <p className="text-base text-gray-600 mt-6 leading-relaxed">
             These are guide figures based on the jobs we do most, not a quote. The exact price
             for your machine is confirmed on site before anything is opened — and under our no
             fix, no fee guarantee, a repair we cannot complete costs you nothing at all.

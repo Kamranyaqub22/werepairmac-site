@@ -66,7 +66,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-5">
           <div className="rounded-2xl bg-brand text-white p-7 flex flex-col">
             <h3 className="text-xl font-bold mb-2">Join a Care Plan</h3>
-            <p className="text-blue-100 text-sm mb-5 flex-1 leading-relaxed">
+            <p className="text-brand-100 text-sm mb-5 flex-1 leading-relaxed">
               Keep your Mac, laptop or PC monitored, protected and backed up — with remote support and discounted repairs. From <strong className="text-white">£99/year</strong>.
             </p>
             <Link href="/care-plans" className="btn-white justify-center py-3 self-start px-6">
@@ -137,7 +137,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <div className="font-semibold text-gray-900 text-sm mb-0.5">{title}</div>
-                      <div className="text-sm text-gray-500 leading-relaxed">{desc}</div>
+                      <div className="text-base text-gray-600 leading-relaxed">{desc}</div>
                     </div>
                   </div>
                 ))}
@@ -197,7 +197,7 @@ export default function HomePage() {
             <div className="text-center sm:text-left">
               <div className="text-xs text-brand font-semibold uppercase tracking-wider mb-1">Founder &amp; Engineer</div>
               <p className="text-gray-900 font-bold text-base mb-1">Hi, I&apos;m Kamran</p>
-              <p className="text-gray-600 text-sm leading-relaxed max-w-2xl">
+              <p className="text-gray-600 leading-relaxed max-w-2xl">
                 I bring over 14 years of hands-on Mac and laptop repair experience to your door. I diagnose the exact logic board or component fault in front of you, and won&apos;t leave until you&apos;re completely satisfied. You&apos;re trusting me with a £1,000+ device — I take that seriously.
               </p>
             </div>
@@ -273,7 +273,7 @@ export default function HomePage() {
                 ].map(([label, desc]) => (
                   <div key={label} className="border border-white/10 rounded-xl p-4 bg-white/5">
                     <div className="font-semibold mb-1">{label}</div>
-                    <div className="text-sm text-blue-100 leading-relaxed">{desc}</div>
+                    <div className="text-sm text-brand-100 leading-relaxed">{desc}</div>
                   </div>
                 ))}
               </div>

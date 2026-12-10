@@ -91,17 +91,17 @@ export default async function BlogPostPage({ params }: PageProps) {
           />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-blue-100 hover:text-white transition-colors mb-6">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-brand-100 hover:text-white transition-colors mb-6">
             <ArrowRightIcon className="w-4 h-4 rotate-180" />
             Back to blog
           </Link>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-blue-100 mb-4">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-brand-100 mb-4">
             <span className="tag bg-white/10 text-white">{post.category}</span>
             <span>{formatBlogDate(post.publishedAt)}</span>
             <span>{post.readingTime} min read</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-5">{post.title}</h1>
-          <p className="text-lg text-blue-100 leading-relaxed max-w-3xl">{post.excerpt}</p>
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-5">{post.title}</h1>
+          <p className="text-lg text-brand-100 leading-relaxed max-w-3xl">{post.excerpt}</p>
         </div>
       </section>
 

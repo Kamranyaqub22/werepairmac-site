@@ -9,7 +9,7 @@ import {
   deviceCategories, getDevice, formatRange, LABOUR_RATE,
   type FaultEstimate,
 } from '@/lib/quotes';
-import { CheckIcon, ArrowRightIcon, PhoneIcon, CurrencyPoundIcon } from '@/components/Icons';
+import { CheckIcon, ArrowRightIcon, PhoneIcon } from '@/components/Icons';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 const TIME_WINDOWS = ['Morning (8am–12pm)', 'Afternoon (12pm–5pm)', 'Evening (5pm–9pm)', 'As soon as possible'];
@@ -162,9 +162,8 @@ export default function QuoteBooking() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
                     <div className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Estimated price</div>
-                    <div className="text-3xl font-extrabold text-brand flex items-center gap-1">
-                      <CurrencyPoundIcon className="w-6 h-6" />
-                      {fault.min} – £{fault.max}
+                    <div className="text-3xl font-extrabold text-brand whitespace-nowrap">
+                      £{fault.min}–£{fault.max}
                     </div>
                     <div className="text-xs text-gray-500 mt-1">
                       Includes labour (£{LABOUR_RATE}/hr) + typical parts · confirmed before any work

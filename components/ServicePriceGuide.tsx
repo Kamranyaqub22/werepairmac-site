@@ -53,7 +53,7 @@ export default function ServicePriceGuide({ service }: { service: Service }) {
           ))}
         </div>
 
-        <p className="text-sm text-gray-500 mt-4 leading-relaxed">
+        <p className="text-base text-gray-600 mt-4 leading-relaxed">
           All-in figures covering labour at £{LABOUR_RATE}/hour (one-hour minimum) plus the parts
           a typical job needs. They are a guide, not a quote: the exact price is confirmed with
           you on site before anything is opened, and under our no fix, no fee guarantee you pay

@@ -73,16 +73,16 @@ export default function HeroSlider() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: copy */}
           <div>
-            <p className="text-accent-light font-semibold text-sm uppercase tracking-wider mb-3">
+            <p className="text-accent-300 font-semibold text-sm uppercase tracking-wider mb-3">
               Home Visit Repair Service · All of Greater London
             </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-5">
-              Mac &amp; Laptop Repair<br className="hidden sm:block" /> that comes to <span className="text-accent-light">your door.</span>
+              Mac &amp; Laptop Repair<br className="hidden sm:block" /> that comes to <span className="text-accent-300">your door.</span>
             </h1>
             <p className="text-white/75 text-lg mb-3 leading-relaxed max-w-md">
               Skip the shop. Our engineer travels to your home or office, diagnoses and fixes your Mac or laptop <strong className="text-white">on-site in front of you</strong> - usually in under an hour.
             </p>
-            <p className="text-white/55 text-sm mb-8 max-w-md">
+            <p className="text-brand-200 text-sm mb-8 max-w-md">
               Unlike repair shops that ask you to drop off and wait days, we come to you - same day, 7 days a week, no callout charge.
             </p>
 
@@ -109,13 +109,13 @@ export default function HeroSlider() {
             <div className="grid grid-cols-2 gap-2.5 max-w-sm">
               {['No shop visit needed', 'Fixed at your home', 'Same-day available', 'No Fix, No Fee'].map((item) => (
                 <div key={item} className="flex items-center gap-2 text-sm text-white/80">
-                  <CheckIcon className="w-4 h-4 text-accent-light flex-shrink-0" />
+                  <CheckIcon className="w-4 h-4 text-accent-300 flex-shrink-0" />
                   {item}
                 </div>
               ))}
             </div>
 
-            <p className="text-white/50 text-xs mt-4 max-w-sm">
+            <p className="text-brand-200 text-xs mt-4 max-w-sm">
               Labour <strong className="text-white/70">£120/hr</strong> &middot; Parts quoted upfront &middot; Most repairs under 1 hr
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function HeroSlider() {
                 />
               ))}
               {/* Slide controls: 24px hit areas around small dots, plus pause */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 z-10">
+              <div className="absolute bottom-2 left-1/2 -trangray-x-1/2 flex items-center gap-1 z-10">
                 {slides.map((_, i) => (
                   <button
                     key={i}

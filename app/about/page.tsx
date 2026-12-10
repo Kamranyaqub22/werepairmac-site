@@ -42,8 +42,8 @@ export default function AboutPage() {
           <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Based in New Malden · Serving Greater London
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">About We Repair Mac</h1>
-          <p className="text-blue-100 text-lg max-w-2xl mx-auto leading-relaxed">
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">About We Repair Mac</h1>
+          <p className="text-brand-100 text-lg max-w-2xl mx-auto leading-relaxed">
             London&apos;s mobile Mac and laptop repair specialists. We come to you - no shop visits, no waiting weeks.
           </p>
         </div>
@@ -73,10 +73,10 @@ export default function AboutPage() {
                 Founder
               </span>
               <h2 className="text-3xl font-bold text-gray-900 mb-2">Hi, I&apos;m Kamran</h2>
-              <p className="text-gray-500 leading-relaxed mb-4 text-[15px]">
+              <p className="text-gray-500 leading-relaxed mb-4 text-base">
                 I&apos;ve been repairing Macs, laptops and PCs across London for over 14 years. I founded We Repair Mac to give London a faster, more transparent alternative to waiting weeks and paying Apple Store prices for repairs that take an hour on the bench.
               </p>
-              <p className="text-gray-500 leading-relaxed mb-6 text-[15px]">
+              <p className="text-gray-500 leading-relaxed mb-6 text-base">
                 When you book with me, I come to your door, explain exactly what&apos;s wrong, and get it fixed in front of you. You&apos;re handing over a £1,000+ device to a stranger — I take that seriously, and I won&apos;t leave until you&apos;re happy.
               </p>
               <div className="flex flex-wrap gap-3">
@@ -106,7 +106,7 @@ export default function AboutPage() {
           </div>
           <div>
             <h2 className="text-3xl font-bold mb-6">Our Story</h2>
-            <div className="text-gray-600 leading-relaxed space-y-4 text-[15px]">
+            <div className="text-gray-600 leading-relaxed space-y-4 text-base">
               <p>
                 We Repair Mac was founded with a simple idea: people in London should not need to carry their broken MacBook or laptop to a shop, wait days or weeks, and pay Apple Store prices. They deserved a professional, reliable repair service that comes to them.
               </p>
@@ -153,7 +153,7 @@ export default function AboutPage() {
         </div>
         <div className="relative z-10 max-w-2xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-3">Get in Touch</h2>
-          <p className="text-blue-100 mb-6">Same-day repairs across Greater London. No fix, no fee.</p>
+          <p className="text-brand-100 mb-6">Same-day repairs across Greater London. No fix, no fee.</p>
           <div className="flex flex-wrap gap-3 justify-center">
             <a href="tel:07378349222" className="btn-accent py-4 px-8 inline-flex items-center gap-2">
               <PhoneIcon className="w-4 h-4" /> 07378 349222

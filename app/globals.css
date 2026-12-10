@@ -57,7 +57,7 @@
     @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow duration-200;
   }
   .tag {
-    @apply inline-block bg-blue-50 text-brand text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide;
+    @apply inline-block bg-brand-50 text-brand text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide;
   }
 
   /* ── Design system additions (see docs/design-system.md) ─────────────── */

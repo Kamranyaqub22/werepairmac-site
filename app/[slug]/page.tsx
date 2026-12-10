@@ -212,8 +212,8 @@ function ServicePage({ slug }: { slug: string }) {
             <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
               Mobile Repair Service · London
             </span>
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">{service.title}</h1>
-            <p className="text-blue-100 text-lg mb-6 leading-relaxed">{service.longDescription}</p>
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">{service.title}</h1>
+            <p className="text-brand-100 text-lg mb-6 leading-relaxed">{service.longDescription}</p>
             <div className="flex flex-wrap gap-3">
               <a href="tel:07378349222" className="btn-accent py-4 px-8 text-base inline-flex items-center gap-2">
                 <PhoneIcon className="w-4 h-4" /> Call 07378 349222
@@ -224,8 +224,8 @@ function ServicePage({ slug }: { slug: string }) {
             </div>
             <div className="flex flex-wrap gap-4 mt-6">
               {['No Fix, No Fee', 'Same Day Visit', '90-Day Warranty'].map((badge) => (
-                <span key={badge} className="inline-flex items-center gap-1.5 text-sm text-blue-100">
-                  <CheckIcon className="w-4 h-4 text-orange-400 flex-shrink-0" /> {badge}
+                <span key={badge} className="inline-flex items-center gap-1.5 text-sm text-brand-100">
+                  <CheckIcon className="w-4 h-4 text-accent-300 flex-shrink-0" /> {badge}
                 </span>
               ))}
             </div>
@@ -236,8 +236,8 @@ function ServicePage({ slug }: { slug: string }) {
               <h2 className="font-bold text-lg mb-4 text-white">Common {service.shortTitle} faults</h2>
               <ul className="space-y-2.5">
                 {service.commonIssues.map((issue) => (
-                  <li key={issue} className="flex items-center gap-2.5 text-sm text-blue-100">
-                    <CheckIcon className="w-4 h-4 text-orange-400 flex-shrink-0" />
+                  <li key={issue} className="flex items-center gap-2.5 text-sm text-brand-100">
+                    <CheckIcon className="w-4 h-4 text-accent-300 flex-shrink-0" />
                     {issue}
                   </li>
                 ))}
@@ -433,7 +433,7 @@ function ServicePage({ slug }: { slug: string }) {
               {townPages.map((t) => (
                 <Link key={t.slug} href={`/${t.slug}`}
                   className="inline-flex items-center gap-1.5 bg-gray-50 border border-gray-200 hover:border-brand hover:text-brand text-gray-700 text-sm font-medium rounded-full px-4 py-2 transition-colors">
-                  <MapPinIcon className="w-3.5 h-3.5 text-orange-400" /> {service.shortTitle} {t.townName}
+                  <MapPinIcon className="w-3.5 h-3.5 text-accent-300" /> {service.shortTitle} {t.townName}
                 </Link>
               ))}
             </div>
@@ -459,8 +459,8 @@ function ServicePage({ slug }: { slug: string }) {
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-brand-dark/20" />
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-3">
-                  <div className="font-bold text-white text-sm group-hover:text-orange-300 transition-colors">{s.shortTitle}</div>
-                  <div className="text-blue-200 text-xs mt-0.5 flex items-center gap-1">
+                  <div className="font-bold text-white text-sm group-hover:text-accent-200 transition-colors">{s.shortTitle}</div>
+                  <div className="text-brand-200 text-xs mt-0.5 flex items-center gap-1">
                     See prices &amp; book <ArrowRightIcon className="w-3 h-3" />
                   </div>
                 </div>
@@ -484,7 +484,7 @@ function ServicePage({ slug }: { slug: string }) {
         </div>
         <div className="relative z-10 max-w-2xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-3">Book Your {service.shortTitle} Today</h2>
-          <p className="text-blue-100 mb-6">Same-day visits across Greater London. No fix, no fee. No callout charge.</p>
+          <p className="text-brand-100 mb-6">Same-day visits across Greater London. No fix, no fee. No callout charge.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a href="tel:07378349222" className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
               <PhoneIcon className="w-4 h-4" /> Call 07378 349222
@@ -537,14 +537,14 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-blue-100 text-xs font-medium px-3 py-1 rounded-full mb-4">
-              <MapPinIcon className="w-3.5 h-3.5 text-orange-400" /> {location.name} &middot; {location.postcode} &middot; {location.borough}
+            <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-brand-100 text-xs font-medium px-3 py-1 rounded-full mb-4">
+              <MapPinIcon className="w-3.5 h-3.5 text-accent-300" /> {location.name} &middot; {location.postcode} &middot; {location.borough}
             </span>
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
               Mac, PC &amp; Laptop Repair<br />
-              <span className="text-orange-400">{location.name}</span>
+              <span className="text-accent-300">{location.name}</span>
             </h1>
-            <p className="text-blue-100 text-lg mb-6 leading-relaxed">
+            <p className="text-brand-100 text-lg mb-6 leading-relaxed">
               Professional Mac, PC, laptop and gaming repair in {location.name} ({location.postcode}). Our engineers come directly to your home or office - same-day service with no callout charge.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -557,8 +557,8 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
             </div>
             <div className="flex flex-wrap gap-4 mt-6">
               {['No Fix, No Fee', 'No Callout Charge', 'Same-Day Visits', '90-Day Warranty'].map((badge) => (
-                <span key={badge} className="inline-flex items-center gap-1.5 text-sm text-blue-100">
-                  <CheckIcon className="w-4 h-4 text-orange-400 flex-shrink-0" /> {badge}
+                <span key={badge} className="inline-flex items-center gap-1.5 text-sm text-brand-100">
+                  <CheckIcon className="w-4 h-4 text-accent-300 flex-shrink-0" /> {badge}
                 </span>
               ))}
             </div>
@@ -607,8 +607,8 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 to-brand-dark/10" />
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-3.5">
-                  <h3 className="font-bold text-white text-sm group-hover:text-orange-300 transition-colors">{s.shortTitle}</h3>
-                  <p className="text-blue-200 text-xs mt-0.5 flex items-center gap-1">
+                  <h3 className="font-bold text-white text-sm group-hover:text-accent-200 transition-colors">{s.shortTitle}</h3>
+                  <p className="text-brand-200 text-xs mt-0.5 flex items-center gap-1">
                     Book now <ArrowRightIcon className="w-3 h-3" />
                   </p>
                 </div>
@@ -633,7 +633,7 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
             <div>
               <h2 className="text-xl font-bold text-gray-900 mb-1">Meet Kamran — founder of We Repair Mac</h2>
               <p className="text-sm text-brand font-semibold mb-3">Founder · 14+ years of Mac, PC &amp; laptop repair experience</p>
-              <div className="text-gray-600 leading-relaxed text-sm space-y-3">
+              <div className="text-gray-600 leading-relaxed space-y-3">
                 <p>
                   I founded We Repair Mac to give London a faster, more transparent alternative to the traditional repair shop. With over 14 years of experience across Mac, PC and laptop repair, I&apos;ve built a small team of experienced engineers who work the way I do: we come to you, quote before we start, and charge nothing if we can&apos;t fix the fault.
                 </p>
@@ -707,7 +707,7 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
         <section className="py-12 bg-gray-50 border-t border-gray-100">
           <div className="max-w-4xl mx-auto px-4">
             <h2 className="text-2xl font-bold mb-2 text-center">Areas near {location.name} we also cover</h2>
-            <p className="text-center text-gray-500 mb-8 max-w-2xl mx-auto text-sm">
+            <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
               Our engineer travels across {location.borough || 'Greater London'} and beyond. If you are close to {location.name}, we can almost certainly come to you.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
@@ -717,7 +717,7 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
                   href={`/mac-repair-${n.slug}`}
                   className="inline-flex items-center gap-1.5 bg-white border border-gray-200 hover:border-brand hover:text-brand text-gray-700 text-sm font-medium rounded-full px-4 py-2 transition-colors"
                 >
-                  <MapPinIcon className="w-3.5 h-3.5 text-orange-400" />
+                  <MapPinIcon className="w-3.5 h-3.5 text-accent-300" />
                   Mac Repair {n.name}
                 </Link>
               ))}
@@ -745,7 +745,7 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
         </div>
         <div className="relative z-10 max-w-2xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-3">Book a Repair in {location.name}</h2>
-          <p className="text-blue-100 mb-6">Same-day visits, no callout charge, no fix no fee.</p>
+          <p className="text-brand-100 mb-6">Same-day visits, no callout charge, no fix no fee.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a href="tel:07378349222" className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
               <PhoneIcon className="w-4 h-4" /> Call 07378 349222
@@ -838,10 +838,10 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
             <span className="inline-flex items-center gap-1.5 bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
               <MapPinIcon className="w-3.5 h-3.5" /> Mobile {family.label} · {location.name}
             </span>
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
-              {family.label} in <span className="text-orange-400">{location.name}</span>
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+              {family.label} in <span className="text-accent-300">{location.name}</span>
             </h1>
-            <div className="text-blue-100 text-lg mb-6 leading-relaxed space-y-3">
+            <div className="text-brand-100 text-lg mb-6 leading-relaxed space-y-3">
               {intro.map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <div className="flex flex-wrap gap-3">
@@ -854,8 +854,8 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
             </div>
             <div className="flex flex-wrap gap-4 mt-6">
               {['No Fix, No Fee', 'No Callout Charge', 'Same-Day Visits', '90-Day Warranty'].map((badge) => (
-                <span key={badge} className="inline-flex items-center gap-1.5 text-sm text-blue-100">
-                  <CheckIcon className="w-4 h-4 text-orange-400 flex-shrink-0" /> {badge}
+                <span key={badge} className="inline-flex items-center gap-1.5 text-sm text-brand-100">
+                  <CheckIcon className="w-4 h-4 text-accent-300 flex-shrink-0" /> {badge}
                 </span>
               ))}
             </div>
@@ -865,8 +865,8 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
               <h2 className="font-bold text-lg mb-4 text-white">{headings.issues}</h2>
               <ul className="space-y-2.5">
                 {service.commonIssues.map((issue) => (
-                  <li key={issue} className="flex items-center gap-2.5 text-sm text-blue-100">
-                    <CheckIcon className="w-4 h-4 text-orange-400 flex-shrink-0" />
+                  <li key={issue} className="flex items-center gap-2.5 text-sm text-brand-100">
+                    <CheckIcon className="w-4 h-4 text-accent-300 flex-shrink-0" />
                     {issue}
                   </li>
                 ))}
@@ -1036,7 +1036,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
                 {nearbySameService.map((l) => (
                   <Link key={l.slug} href={`/${family.base}-${l.slug}`}
                     className="inline-flex items-center gap-1.5 bg-white border border-gray-200 hover:border-brand hover:text-brand text-gray-700 text-sm font-medium rounded-full px-4 py-2 transition-colors">
-                    <MapPinIcon className="w-3.5 h-3.5 text-orange-400" /> {l.name}
+                    <MapPinIcon className="w-3.5 h-3.5 text-accent-300" /> {l.name}
                   </Link>
                 ))}
               </div>
@@ -1054,7 +1054,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
         </div>
         <div className="relative z-10 max-w-2xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-3">Book {family.label} in {location.name}</h2>
-          <p className="text-blue-100 mb-6">Same-day visits, no callout charge, no fix no fee.</p>
+          <p className="text-brand-100 mb-6">Same-day visits, no callout charge, no fix no fee.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a href="tel:07378349222" className="btn-accent text-base px-10 py-4 inline-flex items-center gap-2">
               <PhoneIcon className="w-4 h-4" /> Call 07378 349222

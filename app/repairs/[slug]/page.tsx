@@ -148,19 +148,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
           <Link
             href="/repairs"
-            className="inline-flex items-center gap-2 text-sm text-blue-100 hover:text-white transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-sm text-brand-100 hover:text-white transition-colors mb-6"
           >
             <ArrowRightIcon className="w-4 h-4 rotate-180" />
             Back to real repairs
           </Link>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-blue-100 mb-4">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-brand-100 mb-4">
             {location && <span className="tag bg-white/10 text-white">{location.name}</span>}
             <span>{formatCaseStudyDate(caseStudy.publishedAt)}</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-5">
             {caseStudy.title}
           </h1>
-          <p className="text-lg text-blue-100 leading-relaxed max-w-3xl">{caseStudy.excerpt}</p>
+          <p className="text-lg text-brand-100 leading-relaxed max-w-3xl">{caseStudy.excerpt}</p>
         </div>
       </section>
 

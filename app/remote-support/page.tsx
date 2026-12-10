@@ -50,7 +50,7 @@ export default function RemoteSupportPage() {
           <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
             Get fixed remotely — today, from £{REMOTE_SESSION_PRICE}
           </h1>
-          <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-brand-100 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
             Software playing up? No need to wait for a visit. We connect over a secure screen-share and fix it live while you watch — most sessions done in under an hour.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -111,7 +111,7 @@ export default function RemoteSupportPage() {
           <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 text-center">
             <div className="text-sm text-gray-500 uppercase tracking-wider font-semibold mb-1">Standard remote session</div>
             <div className="text-5xl font-extrabold text-brand mb-2">£{REMOTE_SESSION_PRICE}</div>
-            <p className="text-sm text-gray-500 max-w-md mx-auto mb-6">Agreed upfront before we start. Larger jobs quoted first. Pay by bank transfer on completion.</p>
+            <p className="text-base text-gray-600 max-w-md mx-auto mb-6">Agreed upfront before we start. Larger jobs quoted first. Pay by bank transfer on completion.</p>
             <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-600 mb-6">
               <span className="inline-flex items-center gap-1.5"><BoltIcon className="w-4 h-4 text-brand" /> Usually same day</span>
               <span className="inline-flex items-center gap-1.5"><ShieldCheckIcon className="w-4 h-4 text-brand" /> Secure & watched by you</span>
@@ -126,7 +126,7 @@ export default function RemoteSupportPage() {
           <div className="mt-6 rounded-2xl bg-brand/5 border border-brand/15 p-6 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
             <div className="flex-1">
               <h3 className="font-bold text-gray-900">Need help often? Get it included.</h3>
-              <p className="text-sm text-gray-600 mt-1">Care Plan members get remote support included plus monitoring, antivirus and discounted repairs — from £99/year.</p>
+              <p className="text-base text-gray-600 mt-1">Care Plan members get remote support included plus monitoring, antivirus and discounted repairs — from £99/year.</p>
             </div>
             <Link href="/care-plans" className="btn-outline py-3 px-6 whitespace-nowrap">
               See care plans <ArrowRightIcon className="w-4 h-4" />

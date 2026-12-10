@@ -225,7 +225,7 @@ export default function CommonProblemsPage() {
               </ul>
             </div>
           </div>
-          <p className="text-sm text-gray-500 mt-6 leading-relaxed">
+          <p className="text-base text-gray-600 mt-6 leading-relaxed">
             If you are not sure which column yours belongs in, ring and describe the symptom.
             Working that out over the phone costs nothing and takes a couple of minutes, and it
             is a better use of both our time than a visit that did not need to happen.

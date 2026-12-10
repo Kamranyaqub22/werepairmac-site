@@ -86,8 +86,8 @@ export default function WhyChooseUsPage() {
           <span className="inline-block bg-accent-600 text-white text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
             Trusted across Greater London since 2015
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Why Choose We Repair Mac</h1>
-          <p className="text-blue-100 text-lg max-w-2xl mx-auto leading-relaxed">
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">Why Choose We Repair Mac</h1>
+          <p className="text-brand-100 text-lg max-w-2xl mx-auto leading-relaxed">
             London&apos;s mobile Mac, laptop, PC and console repair service. A real engineer comes to your door, fixes it in front of you, and you only pay when it&apos;s done.
           </p>
           <div className="flex flex-wrap gap-3 justify-center mt-8">
@@ -106,7 +106,7 @@ export default function WhyChooseUsPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="section-heading">Six reasons London calls us first</h2>
-            <p className="text-gray-500 mt-3 text-[15px] leading-relaxed">
+            <p className="text-gray-500 mt-3 text-base leading-relaxed">
               We built We Repair Mac to be the faster, more transparent alternative to carrying your device to a shop and paying Apple Store prices for a repair that takes an hour on the bench.
             </p>
           </div>
@@ -165,7 +165,7 @@ export default function WhyChooseUsPage() {
           </div>
           <div>
             <h2 className="text-3xl font-bold mb-6">A repair service you can actually trust</h2>
-            <div className="text-gray-600 leading-relaxed space-y-4 text-[15px]">
+            <div className="text-gray-600 leading-relaxed space-y-4 text-base">
               <p>
                 We know handing over a £1,000+ device to someone in your own home is a big deal. That is exactly why we do the repair in front of you, explain what is wrong in plain English, and never ask for payment until you are satisfied.
               </p>
@@ -206,7 +206,7 @@ export default function WhyChooseUsPage() {
         </div>
         <div className="relative z-10 max-w-2xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-3">Ready when you are</h2>
-          <p className="text-blue-100 mb-6">Same-day repairs across Greater London. No fix, no fee.</p>
+          <p className="text-brand-100 mb-6">Same-day repairs across Greater London. No fix, no fee.</p>
           <div className="flex flex-wrap gap-3 justify-center">
             <a href="tel:07378349222" className="btn-accent py-4 px-8 inline-flex items-center gap-2">
               <PhoneIcon className="w-4 h-4" /> 07378 349222

@@ -61,7 +61,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
               priority
             />
             <div className="leading-none">
-              <div className="font-bold text-gray-900 text-[15px] whitespace-nowrap">We Repair Mac</div>
+              <div className="font-bold text-gray-900 text-base whitespace-nowrap">We Repair Mac</div>
               {/*
                 Hidden exactly where the desktop links appear. The nav row is
                 capped at max-w-7xl, so widening the window buys no extra space
@@ -71,12 +71,12 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                 buttons overlap "Contact". It still shows below xl, where the
                 links collapse into the burger menu and there is room to spare.
               */}
-              <div className="text-[11px] text-gray-500 font-normal whitespace-nowrap xl:hidden">Mac · Laptop · PC · Console · Data Recovery</div>
+              <div className="text-xs text-gray-500 font-normal whitespace-nowrap xl:hidden">Mac · Laptop · PC · Console · Data Recovery</div>
             </div>
           </Link>
 
           {/* Desktop navigation */}
-          <div className="hidden xl:flex items-center gap-6 text-[13px] font-medium text-gray-600 whitespace-nowrap">
+          <div className="hidden xl:flex items-center gap-6 text-sm font-medium text-gray-600 whitespace-nowrap">
             <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">Home</Link>
 
             <div
@@ -105,7 +105,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                     <div className="grid grid-cols-4 gap-1 p-4">
                       {servicesByCategory.map(({ category, items }) => (
                         <div key={category}>
-                          <div className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider px-2 mb-1.5">
+                          <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-2 mb-1.5">
                             {category}
                           </div>
                           {items.map((s) => (
@@ -115,7 +115,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                               className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors group"
                             >
                               <span className="text-sm flex-shrink-0" aria-hidden="true">{s.icon}</span>
-                              <span className="font-medium text-gray-700 text-[12.5px] leading-snug group-hover:text-brand transition-colors">
+                              <span className="font-medium text-gray-700 text-sm leading-snug group-hover:text-brand transition-colors">
                                 {s.shortTitle}
                               </span>
                             </Link>
@@ -129,8 +129,8 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                     >
                       <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" aria-hidden="true">🖥️</div>
                       <div>
-                        <div className="font-medium text-gray-800 text-[13px] group-hover:text-brand transition-colors">Remote Support</div>
-                        <div className="text-[11px] text-gray-500">Fixed today from £49 — no visit needed</div>
+                        <div className="font-medium text-gray-800 text-sm group-hover:text-brand transition-colors">Remote Support</div>
+                        <div className="text-xs text-gray-500">Fixed today from £49 — no visit needed</div>
                       </div>
                     </Link>
                     <Link
@@ -139,8 +139,8 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                     >
                       <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" aria-hidden="true">🔎</div>
                       <div>
-                        <div className="font-medium text-gray-800 text-[13px] group-hover:text-brand transition-colors">Common Problems</div>
-                        <div className="text-[11px] text-gray-500">What your fault is, and what to try first</div>
+                        <div className="font-medium text-gray-800 text-sm group-hover:text-brand transition-colors">Common Problems</div>
+                        <div className="text-xs text-gray-500">What your fault is, and what to try first</div>
                       </div>
                     </Link>
                   </div>
@@ -184,7 +184,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
       {/* Mobile menu */}
       {menuOpen && (
         <div id="mobile-menu" className="xl:hidden border-t border-gray-100 bg-white">
-          <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1 text-[14px] font-medium text-gray-700">
+          <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1 text-sm font-medium text-gray-700">
             <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand transition-colors">Home</Link>
 
             <div className="py-1">

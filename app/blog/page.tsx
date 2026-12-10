@@ -21,8 +21,8 @@ export default function BlogIndexPage() {
       <section className="bg-brand-dark text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <span className="tag bg-white/10 text-white">Repair Advice</span>
-          <h1 className="text-4xl md:text-5xl font-extrabold mt-4 mb-4">Helpful repair advice from working engineers</h1>
-          <p className="text-blue-100 max-w-3xl text-lg leading-relaxed">
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mt-4 mb-4">Helpful repair advice from working engineers</h1>
+          <p className="text-brand-100 max-w-3xl text-lg leading-relaxed">
             New articles publish automatically every week, covering Mac, laptop, PC, PlayStation, Xbox, Nintendo Switch, data recovery, and practical fault-finding tips for London customers.
           </p>
         </div>

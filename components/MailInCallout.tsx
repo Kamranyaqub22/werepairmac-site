@@ -34,7 +34,7 @@ export default function MailInCallout({ variant }: { variant: 'console' | 'speci
           </div>
           <div className="flex-1">
             <h2 className="font-bold text-gray-900 text-lg">{copy.heading}</h2>
-            <p className="text-sm text-gray-600 mt-1">{copy.body}</p>
+            <p className="text-base text-gray-600 mt-1">{copy.body}</p>
           </div>
           <Link href="/mail-in-repair" className="btn-outline py-3 px-6 whitespace-nowrap">
             How mail-in works <ArrowRightIcon className="w-4 h-4" />

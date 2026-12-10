@@ -120,7 +120,7 @@ export default function CommonIssueCard({
           </>
         )}
 
-        <p className="text-sm text-gray-500 mt-4 leading-relaxed">
+        <p className="text-base text-gray-600 mt-4 leading-relaxed">
           {price
             ? 'A guide range, not a quote — the exact figure is confirmed on site before anything is opened, and you pay nothing if we cannot fix it.'
             : `${LABOUR_ONLY_NOTE}. Quoted before we start, and nothing to pay if we cannot put it right.`}

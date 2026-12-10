@@ -48,11 +48,13 @@ Found in the December 2026 audit (axe-core on 18 pages at 1280 and 390px, render
 
 | ID | Sev | Problem | Where | Fix | Status |
 |---|---|---|---|---|---|
-| TYPE-01 | Med | Most paragraph text renders at 14px | site-wide (2,008 blocks at 14px/400) | body 16px, small 14px for cards and meta | Open |
-| TYPE-02 | Low | 18 font sizes in use, including arbitrary 10, 11, 12.5, 13 and 15px (31 uses) | Header.tsx, admin pages, scan | Map onto the 9-step scale; 12px floor | Open |
-| TYPE-03 | Low | Page titles use 800 and 700 inconsistently; section headings hand-styled in many files instead of .section-heading | app/**/page.tsx | SectionHeader component | Open |
-| COL-01 | Med | Off-brand colours: orange-400/300 (15), blue-50/100/200/900 (48), slate (17), emerald, raw hex | app/[slug]/page.tsx, areas-we-cover, quote, GoogleReviews, HeroSlider, Footer, scan | Map to brand-100, accent-300, gray; keep raw hex only in email templates | Open |
-| UX-06 | Low | Hero has five variants with different padding, title size, eyebrow style; /faqs uses a one-off blue gradient | see Page patterns | One Hero pattern with 2 options | Open |
+| TYPE-01 | Med | Most paragraph text renders at 14px | site-wide (2,008 blocks at 14px/400) | body 16px, small 14px for cards and meta | Fixed (batch D) |
+| TYPE-02 | Low | 18 font sizes in use, including arbitrary 10, 11, 12.5, 13 and 15px (31 uses) | Header.tsx, admin pages, scan | Map onto the 9-step scale; 12px floor | Fixed (batch D) |
+| TYPE-03 | Low | Page titles use 800 and 700 inconsistently; section headings hand-styled in many files instead of .section-heading | app/**/page.tsx | SectionHeader component | Partly fixed (batch D: hero titles unified; SectionHeader adoption in E) |
+| COL-01 | Med | Off-brand colours: orange-400/300 (15), blue-50/100/200/900 (48), slate (17), emerald, raw hex | app/[slug]/page.tsx, areas-we-cover, quote, GoogleReviews, HeroSlider, Footer, scan | Map to brand-100, accent-300, gray; keep raw hex only in email templates | Fixed (batch D) |
+| UX-06 | Low | Hero has five variants with different padding, title size, eyebrow style; /faqs uses a one-off blue gradient | see Page patterns | One Hero pattern with 2 options | Fixed (batch D) |
+
+| BUG-02 | High | The “pound” icon (CurrencyPoundIcon) actually drew a euro sign, shown on 9 pages including the site-wide trust strip | components/Icons.tsx | Correct pound outline; plain £ in the quote estimate | Fixed (batch D) |
 
 ## Batch E: Layout, duplicates, docs
 

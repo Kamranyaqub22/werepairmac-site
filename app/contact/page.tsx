@@ -28,8 +28,8 @@ export default function ContactPage() {
           />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Contact Us</h1>
-          <p className="text-blue-100 text-lg">
+          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">Contact Us</h1>
+          <p className="text-brand-100 text-lg">
             Call or email to book a repair. We are available 24/7 — call or book any time.
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function ContactPage() {
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="section-heading text-center">What happens after you call</h2>
-          <p className="text-gray-500 text-center mt-3 mb-10 max-w-2xl mx-auto text-[15px] leading-relaxed">
+          <p className="text-gray-500 text-center mt-3 mb-10 max-w-2xl mx-auto text-base leading-relaxed">
             There is no call centre and no ticket queue. You speak to an engineer, describe
             the fault, and get an honest answer about whether it is worth repairing before
             anyone books a visit.
@@ -147,13 +147,13 @@ export default function ContactPage() {
       <section className="py-14 bg-gray-50 border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h2 className="text-2xl font-bold mb-4">Where we travel</h2>
-          <p className="text-gray-600 leading-relaxed text-[15px] mb-4">
+          <p className="text-gray-600 leading-relaxed text-base mb-4">
             We are based in New Malden and cover every London borough plus the Surrey and
             M25 border. Areas closest to KT3 — Kingston, Wimbledon, Surbiton, Worcester Park,
             Raynes Park and Sutton — are usually same-day. Further out across Greater London
             we will give you a realistic window rather than a vague morning-or-afternoon slot.
           </p>
-          <p className="text-gray-600 leading-relaxed text-[15px] mb-6">
+          <p className="text-gray-600 leading-relaxed text-base mb-6">
             If the problem turns out to be software rather than hardware, we can often fix it
             the same day over a secure screen-share instead, without anyone travelling at all.
           </p>

@@ -74,15 +74,15 @@ export default async function ScanPage() {
   const reviews = await fetchGoogleReviews();
 
   return (
-    <div className="min-h-[100svh] bg-slate-50">
+    <div className="min-h-[100svh] bg-gray-50">
       <ScanActionTracking />
 
       {/* ── Hero: who we are, and the two actions that matter ── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-dark via-brand to-brand-light text-white">
         {/* soft glow, decorative only */}
-        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/30 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -trangray-x-1/2 rounded-full bg-accent/30 blur-3xl" />
         <div className="relative mx-auto max-w-md px-5 pb-7 pt-[max(1.25rem,env(safe-area-inset-top))] text-center">
-          <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-100/90">We Repair Mac Call Out</p>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-100">We Repair Mac Call Out</p>
 
           <div className="relative mx-auto h-24 w-24">
             <Image
@@ -99,7 +99,7 @@ export default async function ScanPage() {
           </div>
 
           <h1 className="mt-3 text-2xl font-extrabold leading-tight">Hi, I&apos;m Kamran.</h1>
-          <p className="mt-1.5 text-[15px] leading-relaxed text-blue-100">
+          <p className="mt-1.5 text-base leading-relaxed text-brand-100">
             Mac, laptop, PC and console repair.
             <br />I come to you, anywhere in London.
           </p>
@@ -181,14 +181,14 @@ export default async function ScanPage() {
               data-scan-action={a.action}
               {...(a.download ? { download: 'We Repair Mac Call Out.vcf' } : {})}
               {...(a.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="flex min-h-[92px] flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand/40 hover:shadow-md motion-safe:active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="flex min-h-[92px] flex-col justify-between rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:border-brand/40 hover:shadow-md motion-safe:active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/10 text-brand">
                 <Icon d={a.d} className="h-5 w-5" />
               </span>
               <span>
-                <span className="block text-[15px] font-bold text-slate-900">{a.label}</span>
-                <span className="block text-xs text-slate-500">{a.sub}</span>
+                <span className="block text-base font-bold text-gray-900">{a.label}</span>
+                <span className="block text-xs text-gray-500">{a.sub}</span>
               </span>
             </a>
           ))}
@@ -196,8 +196,8 @@ export default async function ScanPage() {
 
         {/* ── For people scanning the sticker on a device we fixed ── */}
         <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <h2 className="text-base font-bold text-slate-900">Fixed by us before?</h2>
-          <p className="mt-1 text-sm leading-relaxed text-slate-600">
+          <h2 className="text-base font-bold text-gray-900">Fixed by us before?</h2>
+          <p className="mt-1 text-sm leading-relaxed text-gray-600">
             Your repair is covered by our 90-day warranty. If something isn&apos;t right, or it&apos;s a new problem,
             message us a photo and we&apos;ll take it from there.
           </p>
@@ -213,7 +213,7 @@ export default async function ScanPage() {
         </section>
 
         {/* ── Why us ── */}
-        <section aria-labelledby="promises" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section aria-labelledby="promises" className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 id="promises" className="sr-only">Our promises</h2>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-5">
             {promises.map(({ icon: PIcon, title, text }) => (
@@ -222,8 +222,8 @@ export default async function ScanPage() {
                   <PIcon className="h-4 w-4" />
                 </span>
                 <span>
-                  <span className="block text-sm font-bold text-slate-900">{title}</span>
-                  <span className="block text-xs leading-snug text-slate-500">{text}</span>
+                  <span className="block text-sm font-bold text-gray-900">{title}</span>
+                  <span className="block text-xs leading-snug text-gray-500">{text}</span>
                 </span>
               </li>
             ))}
@@ -232,7 +232,7 @@ export default async function ScanPage() {
 
         {/* ── What we fix ── */}
         <section aria-labelledby="we-fix">
-          <h2 id="we-fix" className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-500">
+          <h2 id="we-fix" className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500">
             What we fix
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -241,13 +241,13 @@ export default async function ScanPage() {
                 key={f.href}
                 href={f.href}
                 data-scan-action={`service:${f.href.slice(1)}`}
-                className="inline-flex min-h-10 items-center rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-brand hover:text-brand"
+                className="inline-flex min-h-10 items-center rounded-full border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:border-brand hover:text-brand"
               >
                 {f.label}
               </Link>
             ))}
           </div>
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-gray-500">
             Outside London?{' '}
             <Link href="/mail-in-repair" data-scan-action="mail_in" className="font-semibold text-brand hover:underline">
               Post it to us
@@ -261,9 +261,9 @@ export default async function ScanPage() {
         </section>
 
         {/* ── Share ── */}
-        <section className="rounded-2xl bg-gradient-to-br from-brand/5 to-accent/5 p-5 text-center ring-1 ring-slate-200">
-          <h2 className="text-base font-bold text-slate-900">Know someone with a broken laptop?</h2>
-          <p className="mb-4 mt-1 text-sm text-slate-600">Send them our details in two taps.</p>
+        <section className="rounded-2xl bg-gradient-to-br from-brand/5 to-accent/5 p-5 text-center ring-1 ring-gray-200">
+          <h2 className="text-base font-bold text-gray-900">Know someone with a broken laptop?</h2>
+          <p className="mb-4 mt-1 text-sm text-gray-600">Send them our details in two taps.</p>
           <ShareButton
             url="https://www.werepairmac.co.uk/scan?src=share"
             title="We Repair Mac Call Out"
@@ -272,7 +272,7 @@ export default async function ScanPage() {
         </section>
 
         {/* ── Footer ── */}
-        <footer className="space-y-2 pt-2 text-center text-xs text-slate-500">
+        <footer className="space-y-2 pt-2 text-center text-xs text-gray-500">
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <a href="mailto:info@werepairmac.co.uk" data-scan-action="email" className="inline-flex items-center gap-1 hover:text-brand">
               <MailIcon className="h-3.5 w-3.5" /> info@werepairmac.co.uk
