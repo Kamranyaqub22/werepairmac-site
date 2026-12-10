@@ -170,7 +170,7 @@ export default function HomeVisitPage() {
                   <div className="w-9 h-9 rounded-lg bg-brand/10 text-brand flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-xs font-bold text-gray-300">0{i + 1}</span>
+                  <span className="text-xs font-bold text-gray-500">0{i + 1}</span>
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
                 <p className="text-sm text-gray-500 leading-relaxed">{desc}</p>

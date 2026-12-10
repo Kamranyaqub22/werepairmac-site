@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
+import ClosingCTA from '@/components/ui/ClosingCTA';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import TrustBadges from '@/components/TrustBadges';
 import { deviceCategories, formatRange, LABOUR_RATE } from '@/lib/quotes';
@@ -251,18 +252,13 @@ export default function RepairCostsPage() {
       </section>
       <FAQSchema items={faqs} />
 
-      {/* Trust close */}
-      <section className="py-12 bg-brand text-white">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <ShieldCheckIcon className="w-10 h-10 mx-auto mb-4 text-white/80" />
-          <h2 className="text-2xl font-bold mb-3">No fix, no fee — genuinely</h2>
-          <p className="text-white/80 leading-relaxed">
-            If we cannot repair it, there is nothing to pay. Not the callout, not the
-            diagnosis, not the travel. That is why we would rather tell you on the phone that a
-            job is not worth doing than drive across London to bill you an hour for saying so.
-          </p>
-        </div>
-      </section>
+      {/* Closing CTA */}
+      <ClosingCTA
+        icon={<ShieldCheckIcon className="w-10 h-10" />}
+        title="No fix, no fee — genuinely"
+        body="If we cannot repair it, there is nothing to pay. Not the callout, not the diagnosis, not the travel. That is why we would rather tell you on the phone that a job is not worth doing than drive across London to bill you an hour for saying so."
+        secondary={{ href: '/quote', label: 'Get a quote' }}
+      />
     </>
   );
 }

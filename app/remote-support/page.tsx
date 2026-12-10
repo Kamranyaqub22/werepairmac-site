@@ -3,6 +3,7 @@ import Link from 'next/link';
 import TrustBadges from '@/components/TrustBadges';
 import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
+import ClosingCTA from '@/components/ui/ClosingCTA';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { remoteFixables, remoteSteps, REMOTE_SESSION_PRICE } from '@/lib/carePlans';
 import { CheckIcon, PhoneIcon, BoltIcon, ShieldCheckIcon, ArrowRightIcon, ComputerDesktopIcon } from '@/components/Icons';
@@ -165,6 +166,14 @@ export default function RemoteSupportPage() {
         </div>
       </section>
       <FAQSchema items={faqs} />
+
+      {/* Closing CTA */}
+      <ClosingCTA
+        icon={<ComputerDesktopIcon className="w-10 h-10" />}
+        title="Get help on screen today"
+        body={`Call or WhatsApp and we will tell you straight away whether your problem can be fixed remotely. A standard session is £${REMOTE_SESSION_PRICE}, agreed before we start.`}
+        whatsapp={WHATSAPP}
+      />
     </>
   );
 }

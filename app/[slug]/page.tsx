@@ -17,6 +17,7 @@ import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import TrustBadges from '@/components/TrustBadges';
 import LocationMap from '@/components/LocationMap';
 import ServicePriceGuide from '@/components/ServicePriceGuide';
+import { getServicePricing } from '@/lib/servicePricing';
 import MailInCallout, { MAIL_IN_SPECIALIST_SLUGS } from '@/components/MailInCallout';
 import ServiceCommonIssues from '@/components/ServiceCommonIssues';
 import RelatedAdvice from '@/components/RelatedAdvice';
@@ -280,45 +281,48 @@ function ServicePage({ slug }: { slug: string }) {
         </section>
       )}
 
-      {/* Pricing */}
-      <section className="py-12 bg-white">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="text-center mb-8">
-            <h2 className="section-heading">What {serviceLower(service)} costs</h2>
-            <p className="text-gray-500 mt-2">Agreed upfront before we touch your device. No surprises.</p>
-          </div>
-          <div className="bg-gray-50 rounded-2xl border border-gray-200 p-8">
-            <div className="grid md:grid-cols-3 gap-6 items-center text-center">
-              <div>
-                <div className="text-4xl font-extrabold text-brand">£{LABOUR_RATE}</div>
-                <div className="text-sm font-semibold text-gray-700 mt-1">per hour labour</div>
-                <div className="text-xs text-gray-500 mt-1">minimum 1 hour · no hidden extras</div>
-              </div>
-              <div className="text-3xl text-gray-300 font-light text-center hidden md:block">+</div>
-              <div>
-                <div className="text-4xl font-extrabold text-brand">Parts</div>
-                <div className="text-sm font-semibold text-gray-700 mt-1">quoted separately</div>
-                <div className="text-xs text-gray-500 mt-1">agreed before any work starts</div>
-              </div>
+      {/* Pricing panel: only where ServicePriceGuide has no figures, so the page
+          never carries two cost sections. Combo pages keep theirs (no guide there). */}
+      {!getServicePricing(service.slug) && (
+        <section className="py-12 bg-white">
+          <div className="max-w-4xl mx-auto px-4">
+            <div className="text-center mb-8">
+              <h2 className="section-heading">What {serviceLower(service)} costs</h2>
+              <p className="text-gray-500 mt-2">Agreed upfront before we touch your device. No surprises.</p>
             </div>
-            <div className="border-t border-gray-200 mt-6 pt-6 grid sm:grid-cols-3 gap-4 text-center">
-              {[
-                { label: 'No fix → you pay £0', sub: 'No diagnostic fee, no callout charge if we cannot repair' },
-                { label: 'No callout charge', sub: 'We travel anywhere in Greater London at no extra cost' },
-                { label: '90-day warranty', sub: 'Parts and labour covered if the same fault returns' },
-              ].map(({ label, sub }) => (
-                <div key={label}>
-                  <div className="font-bold text-gray-900 text-sm">{label}</div>
-                  <div className="text-xs text-gray-500 mt-0.5 leading-relaxed">{sub}</div>
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-8">
+              <div className="grid md:grid-cols-3 gap-6 items-center text-center">
+                <div>
+                  <div className="text-4xl font-extrabold text-brand">£{LABOUR_RATE}</div>
+                  <div className="text-sm font-semibold text-gray-700 mt-1">per hour labour</div>
+                  <div className="text-xs text-gray-500 mt-1">minimum 1 hour · no hidden extras</div>
                 </div>
-              ))}
+                <div className="text-3xl text-gray-300 font-light text-center hidden md:block">+</div>
+                <div>
+                  <div className="text-4xl font-extrabold text-brand">Parts</div>
+                  <div className="text-sm font-semibold text-gray-700 mt-1">quoted separately</div>
+                  <div className="text-xs text-gray-500 mt-1">agreed before any work starts</div>
+                </div>
+              </div>
+              <div className="border-t border-gray-200 mt-6 pt-6 grid sm:grid-cols-3 gap-4 text-center">
+                {[
+                  { label: 'No fix → you pay £0', sub: 'No diagnostic fee, no callout charge if we cannot repair' },
+                  { label: 'No callout charge', sub: 'We travel anywhere in Greater London at no extra cost' },
+                  { label: '90-day warranty', sub: 'Parts and labour covered if the same fault returns' },
+                ].map(({ label, sub }) => (
+                  <div key={label}>
+                    <div className="font-bold text-gray-900 text-sm">{label}</div>
+                    <div className="text-xs text-gray-500 mt-0.5 leading-relaxed">{sub}</div>
+                  </div>
+                ))}
+              </div>
             </div>
+            <p className="text-center text-xs text-gray-500 mt-4">
+              Software-only repairs with no parts are just the hourly labour charge. For screen replacements, batteries and board work, we confirm the parts cost with you before starting.
+            </p>
           </div>
-          <p className="text-center text-xs text-gray-500 mt-4">
-            Software-only repairs with no parts are just the hourly labour charge. For screen replacements, batteries and board work, we confirm the parts cost with you before starting.
-          </p>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Why Choose Us */}
       <section className="py-16 bg-gray-50 border-t border-gray-100">
@@ -488,7 +492,7 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
       <BreadcrumbSchema items={[
         { name: 'Home', url: 'https://www.werepairmac.co.uk' },
         { name: 'Areas We Cover', url: 'https://www.werepairmac.co.uk/areas-we-cover' },
-        { name: `Mac Repair ${location.name}`, url: `https://www.werepairmac.co.uk/mac-repair-${locationSlug}` },
+        { name: location.name, url: `https://www.werepairmac.co.uk/mac-repair-${locationSlug}` },
       ]} />
 
       {/* Hero */}
@@ -787,7 +791,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
       <BreadcrumbSchema items={[
         { name: 'Home', url: 'https://www.werepairmac.co.uk' },
         { name: 'Areas We Cover', url: 'https://www.werepairmac.co.uk/areas-we-cover' },
-        { name: `${location.name}`, url: `https://www.werepairmac.co.uk/mac-repair-${location.slug}` },
+        { name: location.name, url: `https://www.werepairmac.co.uk/mac-repair-${location.slug}` },
         { name: `${family.label} ${location.name}`, url: `https://www.werepairmac.co.uk/${slug}` },
       ]} />
       <script

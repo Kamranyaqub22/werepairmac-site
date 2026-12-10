@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
+import ClosingCTA from '@/components/ui/ClosingCTA';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import TrustBadges from '@/components/TrustBadges';
 import CommonIssueCard from '@/components/CommonIssueCard';
@@ -267,18 +268,13 @@ export default function CommonProblemsPage() {
       </section>
       <FAQSchema items={faqs} />
 
-      {/* Trust close */}
-      <section className="py-12 bg-brand text-white">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <ShieldCheckIcon className="w-10 h-10 mx-auto mb-4 text-white/80" />
-          <h2 className="text-2xl font-bold mb-3">We will tell you when not to bother</h2>
-          <p className="text-white/80 leading-relaxed">
-            Half the advice on this page is how to avoid paying us. That is deliberate. The jobs
-            worth doing are the ones you genuinely cannot do yourself, and being straight about
-            which is which is the whole reason people call us back.
-          </p>
-        </div>
-      </section>
+      {/* Closing CTA */}
+      <ClosingCTA
+        icon={<ShieldCheckIcon className="w-10 h-10" />}
+        title="We will tell you when not to bother"
+        body="Half the advice on this page is how to avoid paying us. That is deliberate. The jobs worth doing are the ones you genuinely cannot do yourself, and being straight about which is which is the whole reason people call us back."
+        secondary={{ href: '/quote', label: 'Get a quote' }}
+      />
     </>
   );
 }

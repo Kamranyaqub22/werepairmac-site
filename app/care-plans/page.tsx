@@ -4,6 +4,7 @@ import CarePlans from '@/components/CarePlans';
 import TrustBadges from '@/components/TrustBadges';
 import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
+import ClosingCTA from '@/components/ui/ClosingCTA';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { ShieldCheckIcon, BoltIcon, ClockIcon, CurrencyPoundIcon, PhoneIcon, ComputerDesktopIcon, ArrowRightIcon } from '@/components/Icons';
 import Callout from '@/components/ui/Callout';
@@ -140,6 +141,14 @@ export default function CarePlansPage() {
         </div>
       </section>
       <FAQSchema items={faqs} />
+
+      {/* Closing CTA */}
+      <ClosingCTA
+        icon={<ShieldCheckIcon className="w-10 h-10" />}
+        title="Choose a plan or ask us first"
+        body="Call or WhatsApp and we will tell you which plan suits your devices, or whether you need one at all. Plans start from £99/year."
+        whatsapp="https://wa.me/447378349222?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20a%20care%20plan"
+      />
     </>
   );
 }

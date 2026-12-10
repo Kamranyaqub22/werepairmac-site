@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { services } from '@/lib/services';
 import { locations } from '@/lib/locations';
 import { hasCaseStudies } from '@/lib/caseStudies';
-import { PhoneIcon, MailIcon, MapPinIcon, FacebookIcon, WhatsAppIcon } from '@/components/Icons';
+import { PhoneIcon, MailIcon, MapPinIcon, FacebookIcon } from '@/components/Icons';
 import { FACEBOOK_URL } from '@/lib/social';
 
 export default function Footer() {
@@ -11,36 +11,6 @@ export default function Footer() {
 
   return (
     <footer className="print:hidden bg-gray-950 text-gray-400">
-      {/* CTA band */}
-      <div className="bg-brand py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h2 className="text-2xl font-bold text-white mb-1">Need a repair?</h2>
-            <p className="text-brand-200 text-sm">Same-day home &amp; office visits across Greater London. No fix, no fee.</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a href="tel:07378349222" className="btn-white">
-              <PhoneIcon className="w-4 h-4 text-brand" />
-              07378 349222
-            </a>
-            <a
-              href="https://wa.me/447378349222?text=Hi%2C%20I%20need%20help%20with%20a%20repair"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-white"
-            >
-              {/* WhatsApp icon */}
-              <WhatsAppIcon className="w-4 h-4 text-whatsapp flex-shrink-0" />
-              WhatsApp
-            </a>
-            <a href="mailto:info@werepairmac.co.uk" className="btn-ghost-white">
-              <MailIcon className="w-4 h-4" />
-              Email for a Quote
-            </a>
-          </div>
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Brand */}
         <div>

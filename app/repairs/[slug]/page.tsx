@@ -14,7 +14,7 @@ import {
 } from '@/lib/caseStudies';
 import { serviceLower } from '@/lib/services';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
-import { ArrowRightIcon, PhoneIcon, CheckIcon } from '@/components/Icons';
+import { PhoneIcon, CheckIcon } from '@/components/Icons';
 
 /** Portrait photos get a narrower column so they don't dominate the page. */
 function isPortrait(photo: { width?: number; height?: number }): boolean {
@@ -146,13 +146,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
           />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
-          <Link
-            href="/repairs"
-            className="inline-flex items-center gap-2 text-sm text-brand-100 hover:text-white transition-colors mb-6"
-          >
-            <ArrowRightIcon className="w-4 h-4 rotate-180" />
-            Back to real repairs
-          </Link>
           <div className="flex flex-wrap items-center gap-3 text-sm text-brand-100 mb-4">
             {location && <span className="tag bg-white/10 text-white">{location.name}</span>}
             <span>{formatCaseStudyDate(caseStudy.publishedAt)}</span>
@@ -286,7 +279,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <div className="mt-12 rounded-2xl bg-gray-50 border border-gray-100 p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Same fault on your Mac?</h2>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Seeing the same fault?</h2>
                   <p className="text-gray-500 leading-relaxed">
                     We come to your home or office
                     {location ? ` in ${location.name}` : ' anywhere in Greater London'} for{' '}
