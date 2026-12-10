@@ -352,31 +352,31 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-3 gap-6">
             {latestPosts.map((post) => (
-              <article key={post.slug} className="card p-0 overflow-hidden">
-                <Link href={`/blog/${post.slug}`} className="block relative h-52">
+              <article key={post.slug} className="card p-0 overflow-hidden relative group focus-within:ring-2 focus-within:ring-brand-light">
+                <div className="relative h-52">
                   <Image
                     src={post.image}
-                    alt={post.title}
+                    alt=""
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                </Link>
+                </div>
                 <div className="p-6">
                   <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-3">
                     <span className="font-semibold text-brand">{post.category}</span>
                     <span>{formatBlogDate(post.publishedAt)}</span>
                   </div>
                   <h3 className="font-bold text-xl text-gray-900 leading-snug mb-3">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-brand transition-colors">
+                    <Link href={`/blog/${post.slug}`} className="group-hover:text-brand transition-colors after:absolute after:inset-0 focus-visible:outline-none">
                       {post.title}
                     </Link>
                   </h3>
                   <p className="text-sm text-gray-500 leading-relaxed mb-4">{post.excerpt}</p>
-                  <Link href={`/blog/${post.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:gap-3 transition-all">
+                  <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-brand group-hover:gap-3 transition-all">
                     Read article
                     <ArrowRightIcon className="w-4 h-4" />
-                  </Link>
+                  </span>
                 </div>
               </article>
             ))}

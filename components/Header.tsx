@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { services, SERVICE_CATEGORIES } from '@/lib/services';
 import { PhoneIcon, ChevronDownIcon, MenuIcon, XIcon } from '@/components/Icons';
 
@@ -23,11 +24,12 @@ interface HeaderProps {
 }
 
 export default function Header({ showRepairs = false }: HeaderProps) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
   return (
-    <header className="print:hidden bg-white border-b border-gray-200 sticky top-0 z-50">
+    <header className="print:hidden bg-white border-b border-gray-200 sticky top-0 z-header">
       {/* Top bar */}
       <div className="bg-brand text-white text-xs py-2">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2">
@@ -52,7 +54,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
           <Link href="/" className="flex items-center gap-3 flex-shrink-0">
             <Image
               src="/logo.jpg"
-              alt="We Repair Mac"
+              alt=""
               width={44}
               height={44}
               className="rounded-lg object-cover flex-shrink-0"
@@ -75,7 +77,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
 
           {/* Desktop navigation */}
           <div className="hidden xl:flex items-center gap-6 text-[13px] font-medium text-gray-600 whitespace-nowrap">
-            <Link href="/" className="hover:text-brand transition-colors">Home</Link>
+            <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">Home</Link>
 
             <div
               className="relative"
@@ -146,19 +148,19 @@ export default function Header({ showRepairs = false }: HeaderProps) {
               )}
             </div>
 
-            <Link href="/areas-we-cover" className="hover:text-brand transition-colors">Areas We Cover</Link>
-            <Link href="/care-plans" className="hover:text-brand transition-colors">Care Plans</Link>
-            <Link href="/about" className="hover:text-brand transition-colors">About</Link>
+            <Link href="/areas-we-cover" aria-current={pathname === '/areas-we-cover' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">Areas We Cover</Link>
+            <Link href="/care-plans" aria-current={pathname === '/care-plans' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">Care Plans</Link>
+            <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">About</Link>
             {showRepairs && (
-              <Link href="/repairs" className="hover:text-brand transition-colors">Real Repairs</Link>
+              <Link href="/repairs" aria-current={pathname === '/repairs' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">Real Repairs</Link>
             )}
-            <Link href="/blog" className="hover:text-brand transition-colors">Blog</Link>
-            <Link href="/faqs" className="hover:text-brand transition-colors">FAQs</Link>
-            <Link href="/contact" className="hover:text-brand transition-colors">Contact</Link>
+            <Link href="/blog" aria-current={pathname === '/blog' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">Blog</Link>
+            <Link href="/faqs" aria-current={pathname === '/faqs' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">FAQs</Link>
+            <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined} className="hover:text-brand transition-colors aria-[current=page]:text-brand">Contact</Link>
           </div>
 
           <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
-            <Link href="/quote" className="btn-outline px-4 py-2.5">Get a Quote</Link>
+            <Link href="/quote" aria-current={pathname === '/quote' ? 'page' : undefined} className="btn-outline px-4 py-2.5">Get a Quote</Link>
             <a href="tel:07378349222" className="btn-accent px-5 py-2.5">
               <PhoneIcon className="w-4 h-4" />
               Call Now
@@ -183,7 +185,7 @@ export default function Header({ showRepairs = false }: HeaderProps) {
       {menuOpen && (
         <div id="mobile-menu" className="xl:hidden border-t border-gray-100 bg-white">
           <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1 text-[14px] font-medium text-gray-700">
-            <Link href="/" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand transition-colors">Home</Link>
+            <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand transition-colors">Home</Link>
 
             <div className="py-1">
               {servicesByCategory.map(({ category, items }) => (
@@ -213,16 +215,16 @@ export default function Header({ showRepairs = false }: HeaderProps) {
             </div>
 
             <div className="border-t border-gray-100 pt-2 mt-1 flex flex-col gap-1">
-              <Link href="/quote" onClick={() => setMenuOpen(false)} className="py-2.5 font-semibold text-brand hover:text-brand-dark">Get a Quote</Link>
-              <Link href="/areas-we-cover" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Areas We Cover</Link>
-              <Link href="/care-plans" onClick={() => setMenuOpen(false)} className="py-2.5 font-semibold text-brand hover:text-brand-dark">Care Plans</Link>
-              <Link href="/about" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">About</Link>
+              <Link href="/quote" aria-current={pathname === '/quote' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 font-semibold text-brand hover:text-brand-dark">Get a Quote</Link>
+              <Link href="/areas-we-cover" aria-current={pathname === '/areas-we-cover' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Areas We Cover</Link>
+              <Link href="/care-plans" aria-current={pathname === '/care-plans' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 font-semibold text-brand hover:text-brand-dark">Care Plans</Link>
+              <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">About</Link>
               {showRepairs && (
-                <Link href="/repairs" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Real Repairs</Link>
+                <Link href="/repairs" aria-current={pathname === '/repairs' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Real Repairs</Link>
               )}
-              <Link href="/blog" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Blog</Link>
-              <Link href="/faqs" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">FAQs</Link>
-              <Link href="/contact" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Contact</Link>
+              <Link href="/blog" aria-current={pathname === '/blog' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Blog</Link>
+              <Link href="/faqs" aria-current={pathname === '/faqs' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">FAQs</Link>
+              <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined} onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-brand">Contact</Link>
             </div>
 
             <a href="tel:07378349222" className="btn-accent mt-3 justify-center py-3">

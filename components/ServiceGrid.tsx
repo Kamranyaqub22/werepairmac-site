@@ -14,7 +14,7 @@ export default function ServiceGrid() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s) => (
             <Link
               href={`/${s.slug}`}
@@ -25,7 +25,7 @@ export default function ServiceGrid() {
               <div className="relative h-44 overflow-hidden bg-gray-100">
                 <Image
                   src={s.image}
-                  alt={s.shortTitle}
+                  alt=""
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

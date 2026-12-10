@@ -47,7 +47,7 @@ export default function Footer() {
           <Link href="/" className="flex items-center gap-2.5 mb-5">
             <Image
               src="/logo.jpg"
-              alt="We Repair Mac"
+              alt=""
               width={40}
               height={40}
               className="rounded-lg object-cover flex-shrink-0"
@@ -79,7 +79,7 @@ export default function Footer() {
               target="_blank"
               rel="me noopener noreferrer"
               aria-label="We Repair Mac on Facebook"
-              className="w-9 h-9 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-600 transition-colors"
+              className="w-11 h-11 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-600 transition-colors"
             >
               <FacebookIcon className="w-4 h-4" />
             </a>

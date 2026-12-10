@@ -17,32 +17,32 @@ Found in the December 2026 audit (axe-core on 18 pages at 1280 and 390px, render
 
 | ID | Sev | Problem | Where | Fix | Status |
 |---|---|---|---|---|---|
-| A11Y-05 | High | No form label is linked to its field (0 htmlFor in ContactForm and QuoteBooking); selects and the date input have no accessible name at all | ContactForm.tsx:96-170; QuoteBooking.tsx:219-269; EnquiryFields.tsx:24 | Field component with a real label for every control | Open |
-| A11Y-12 | High | Hero slider auto-advances every 5s with no pause and ignores reduced motion (WCAG 2.2.2) | components/HeroSlider.tsx:34-39 | Pause button; no autoplay under reduced motion | Open |
-| A11Y-13 | High | Mobile menu button has no aria-expanded / aria-controls, 36px target | components/Header.tsx:169 | Add state, type="button", 44px | Open |
-| A11Y-14 | Med | No “Skip to content” link; keyboard users tab through the whole header | app/layout.tsx:98 | Skip link to #main | Open |
-| A11Y-15 | Med | Form errors not announced (no role="alert"); focus lost when the success message replaces the form | ContactForm.tsx:173; QuoteBooking.tsx:273 | role="alert"; move focus to the success heading | Open |
-| A11Y-16 | Med | Star ratings have no text alternative | components/GoogleReviews.tsx:13-20 | “Rated 5 out of 5” label, stars hidden | Open |
-| A11Y-17 | Med | Hero slider background images all carry alt text: 10 images announced | components/HeroSlider.tsx:51-57 | alt="" on the background layer | Open |
-| A11Y-18 | Low | Icons are exposed to screen readers (only Facebook has aria-hidden); emoji used as icons in menu, FAQ, quote, 404 | components/Icons.tsx; Header, faqs, QuoteBooking, not-found | aria-hidden by default; replace emoji with Icons | Open |
-| A11Y-06 | Med | WhatsApp floating button’s accessible name does not include its visible text | components/WhatsAppButton.tsx:45 | Name it “WhatsApp Engineer” or drop aria-label | Open |
-| A11Y-07 | Med | Hero slider dots are 8×8px touch targets | components/HeroSlider.tsx:137 | 24px hit area around an 8px dot; add pause | Open |
-| A11Y-09 | Low | Floating WhatsApp button sits outside any landmark (axe “region”, every page) | components/WhatsAppButton.tsx | Wrap in an aside with a label | Open |
-| A11Y-10 | Low | Logo image alt repeats the visible name next to it | components/Header.tsx, Footer.tsx | alt="" on the logo image | Open |
-| COL-02 | Low | No semantic colours: success and error states use ad hoc green, red and amber shades | forms, review, admin | success / warning / danger tokens | Open |
+| A11Y-05 | High | No form label is linked to its field (0 htmlFor in ContactForm and QuoteBooking); selects and the date input have no accessible name at all | ContactForm.tsx:96-170; QuoteBooking.tsx:219-269; EnquiryFields.tsx:24 | Field component with a real label for every control | Fixed (batch B) |
+| A11Y-12 | High | Hero slider auto-advances every 5s with no pause and ignores reduced motion (WCAG 2.2.2) | components/HeroSlider.tsx:34-39 | Pause button; no autoplay under reduced motion | Fixed (batch B) |
+| A11Y-13 | High | Mobile menu button has no aria-expanded / aria-controls, 36px target | components/Header.tsx:169 | Add state, type="button", 44px | Fixed (batch B) |
+| A11Y-14 | Med | No “Skip to content” link; keyboard users tab through the whole header | app/layout.tsx:98 | Skip link to #main | Fixed (batch B) |
+| A11Y-15 | Med | Form errors not announced (no role="alert"); focus lost when the success message replaces the form | ContactForm.tsx:173; QuoteBooking.tsx:273 | role="alert"; move focus to the success heading | Fixed (batch B) |
+| A11Y-16 | Med | Star ratings have no text alternative | components/GoogleReviews.tsx:13-20 | “Rated 5 out of 5” label, stars hidden | Fixed (batch B) |
+| A11Y-17 | Med | Hero slider background images all carry alt text: 10 images announced | components/HeroSlider.tsx:51-57 | alt="" on the background layer | Fixed (batch B) |
+| A11Y-18 | Low | Icons are exposed to screen readers (only Facebook has aria-hidden); emoji used as icons in menu, FAQ, quote, 404 | components/Icons.tsx; Header, faqs, QuoteBooking, not-found | aria-hidden by default; replace emoji with Icons | Fixed (batch B) |
+| A11Y-06 | Med | WhatsApp floating button’s accessible name does not include its visible text | components/WhatsAppButton.tsx:45 | Name it “WhatsApp Engineer” or drop aria-label | Fixed (batch B) |
+| A11Y-07 | Med | Hero slider dots are 8×8px touch targets | components/HeroSlider.tsx:137 | 24px hit area around an 8px dot; add pause | Fixed (batch B) |
+| A11Y-09 | Low | Floating WhatsApp button sits outside any landmark (axe “region”, every page) | components/WhatsAppButton.tsx | Wrap in an aside with a label | Fixed (batch B) |
+| A11Y-10 | Low | Logo image alt repeats the visible name next to it | components/Header.tsx, Footer.tsx | alt="" on the logo image | Fixed (batch B) |
+| COL-02 | Low | No semantic colours: success and error states use ad hoc green, red and amber shades | forms, review, admin | success / warning / danger tokens | Fixed (batch B) |
 
 ## Batch C: Floating UI, layers, targets
 
 | ID | Sev | Problem | Where | Fix | Status |
 |---|---|---|---|---|---|
-| A11Y-19 | Low | No aria-current on nav links; cookie banner says role="dialog" but does not behave as one | Header.tsx:78-157; CookieConsent.tsx:97 | aria-current from the path; role="region" | Open |
-| A11Y-20 | Low | Cards have three links to the same page (image, title, “Read”) | RelatedAdvice.tsx, RelatedRepairs.tsx | One stretched link per card | Open |
-| PRIV-01 | Med | Google Maps embed loads before cookie consent | components/LocationMap.tsx:11 | Click-to-load placeholder until consent | Open |
-| A11Y-11 | Low | Footer social icons 36px; blog “Read article” links 20px tall | Footer.tsx:82; app/blog | 44px icon buttons; make the whole card the link | Open |
-| UX-01 | Med | Cookie banner covers the hero call buttons on first visit at desktop width | components/CookieConsent.tsx | Bottom-anchored compact bar on all pages, as on /scan | Open |
-| UX-02 | Med | Layer order inverted: WhatsApp button (z 100) and mobile call bar (z 90) sit above the cookie banner (z 60) | WhatsAppButton.tsx:15, MobileCTABar.tsx:9, CookieConsent.tsx | z-index tokens: floating 50, consent 60 | Open |
-| UX-03 | Low | Home service grid has 21 cards in 4 columns, leaving one orphan card | components/ServiceGrid.tsx | Group into Mac / PC / Console, or 3 columns with a balanced count | Open |
-| LAY-03 | Low | z-index uses arbitrary values (z-[60], z-[90], z-[100]) | see UX-02 | Named z-index tokens | Open |
+| A11Y-19 | Low | No aria-current on nav links; cookie banner says role="dialog" but does not behave as one | Header.tsx:78-157; CookieConsent.tsx:97 | aria-current from the path; role="region" | Fixed (batch C) |
+| A11Y-20 | Low | Cards have three links to the same page (image, title, “Read”) | RelatedAdvice.tsx, RelatedRepairs.tsx | One stretched link per card | Fixed (batch C) |
+| PRIV-01 | Med | Google Maps embed loads before cookie consent | components/LocationMap.tsx:11 | Click-to-load placeholder until consent | Fixed (batch C) |
+| A11Y-11 | Low | Footer social icons 36px; blog “Read article” links 20px tall | Footer.tsx:82; app/blog | 44px icon buttons; make the whole card the link | Fixed (batch C) |
+| UX-01 | Med | Cookie banner covers the hero call buttons on first visit at desktop width | components/CookieConsent.tsx | Bottom-anchored compact bar on all pages, as on /scan | Fixed (batch C) |
+| UX-02 | Med | Layer order inverted: WhatsApp button (z 100) and mobile call bar (z 90) sit above the cookie banner (z 60) | WhatsAppButton.tsx:15, MobileCTABar.tsx:9, CookieConsent.tsx | z-index tokens: floating 50, consent 60 | Fixed (batch C) |
+| UX-03 | Low | Home service grid has 21 cards in 4 columns, leaving one orphan card | components/ServiceGrid.tsx | Group into Mac / PC / Console, or 3 columns with a balanced count | Fixed (batch C) |
+| LAY-03 | Low | z-index uses arbitrary values (z-[60], z-[90], z-[100]) | see UX-02 | Named z-index tokens | Fixed (batch C) |
 
 ## Batch D: Type and brand colour clean-up
 

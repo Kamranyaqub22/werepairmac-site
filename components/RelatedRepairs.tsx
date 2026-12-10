@@ -46,8 +46,8 @@ export default function RelatedRepairs({
             const cover = caseStudy.photos[0];
 
             return (
-              <article key={caseStudy.slug} className="card p-0 overflow-hidden">
-                <Link href={`/repairs/${caseStudy.slug}`} className="block relative h-40">
+              <article key={caseStudy.slug} className="card p-0 overflow-hidden relative group focus-within:ring-2 focus-within:ring-brand-light">
+                <div className="relative h-40">
                   <Image
                     src={cover.src}
                     alt={cover.alt}
@@ -55,7 +55,7 @@ export default function RelatedRepairs({
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   />
-                </Link>
+                </div>
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
                     {location && (
@@ -66,7 +66,7 @@ export default function RelatedRepairs({
                   <h3 className="font-bold text-gray-900 leading-snug mb-2">
                     <Link
                       href={`/repairs/${caseStudy.slug}`}
-                      className="hover:text-brand transition-colors"
+                      className="group-hover:text-brand transition-colors after:absolute after:inset-0 focus-visible:outline-none"
                     >
                       {caseStudy.title}
                     </Link>
@@ -78,12 +78,9 @@ export default function RelatedRepairs({
                     <span className="tag text-xs">{caseStudy.device}</span>
                     <span className="tag text-xs">{VISIT_TYPE_LABEL[caseStudy.visitType]}</span>
                   </div>
-                  <Link
-                    href={`/repairs/${caseStudy.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all"
-                  >
-                    Read the repair <ArrowRightIcon className="w-3.5 h-3.5" />
-                  </Link>
+                  <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:gap-2.5 transition-all">
+                  Read the repair <ArrowRightIcon className="w-3.5 h-3.5" />
+                </span>
                 </div>
               </article>
             );

@@ -6,7 +6,7 @@ import { PhoneIcon, ArrowRightIcon } from '@/components/Icons';
 // one tap away from every page, so the booking form is never buried.
 export default function MobileCTABar() {
   return (
-    <div className="print:hidden fixed bottom-0 left-0 right-0 z-[90] sm:hidden grid grid-cols-2 gap-2 p-2.5 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <aside aria-label="Quick contact" className="print:hidden fixed bottom-0 left-0 right-0 z-floating sm:hidden grid grid-cols-2 gap-2 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur border-t border-gray-200 shadow-lg">
       <a
         href="tel:07378349222"
         data-call-source="mobile-sticky-bar"
@@ -17,6 +17,6 @@ export default function MobileCTABar() {
       <Link href="/quote" className="btn-primary justify-center py-3 text-sm">
         Get a Quote <ArrowRightIcon className="w-4 h-4" />
       </Link>
-    </div>
+    </aside>
   );
 }

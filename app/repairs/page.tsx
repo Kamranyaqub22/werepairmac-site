@@ -59,8 +59,8 @@ export default function RepairsIndexPage() {
               const cover = caseStudy.photos[0];
 
               return (
-                <article key={caseStudy.slug} className="card p-0 overflow-hidden">
-                  <Link href={`/repairs/${caseStudy.slug}`} className="block relative h-52">
+                <article key={caseStudy.slug} className="card p-0 overflow-hidden relative group focus-within:ring-2 focus-within:ring-brand-light">
+                  <div className="relative h-52">
                     <Image
                       src={cover.src}
                       alt={cover.alt}
@@ -68,7 +68,7 @@ export default function RepairsIndexPage() {
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     />
-                  </Link>
+                  </div>
                   <div className="p-6">
                     <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-3">
                       {location && (
@@ -79,7 +79,7 @@ export default function RepairsIndexPage() {
                     <h2 className="font-bold text-xl text-gray-900 leading-snug mb-3">
                       <Link
                         href={`/repairs/${caseStudy.slug}`}
-                        className="hover:text-brand transition-colors"
+                        className="group-hover:text-brand transition-colors after:absolute after:inset-0 focus-visible:outline-none"
                       >
                         {caseStudy.title}
                       </Link>
@@ -91,13 +91,10 @@ export default function RepairsIndexPage() {
                       <span className="tag">{caseStudy.device}</span>
                       <span className="tag">{VISIT_TYPE_LABEL[caseStudy.visitType]}</span>
                     </div>
-                    <Link
-                      href={`/repairs/${caseStudy.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:gap-3 transition-all"
-                    >
+                    <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-brand group-hover:gap-3 transition-all">
                       Read the repair
                       <ArrowRightIcon className="w-4 h-4" />
-                    </Link>
+                    </span>
                   </div>
                 </article>
               );

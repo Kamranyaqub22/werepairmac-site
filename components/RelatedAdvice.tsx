@@ -29,8 +29,8 @@ export default function RelatedAdvice({
         <p className="text-center text-gray-500 mt-2 mb-10 max-w-2xl mx-auto">{intro}</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts.map((post) => (
-            <article key={post.slug} className="card p-0 overflow-hidden">
-              <Link href={`/blog/${post.slug}`} className="block relative h-40">
+            <article key={post.slug} className="card p-0 overflow-hidden relative group focus-within:ring-2 focus-within:ring-brand-light">
+              <div className="relative h-40">
                 <Image
                   src={post.image}
                   alt={post.title}
@@ -38,20 +38,17 @@ export default function RelatedAdvice({
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                 />
-              </Link>
+              </div>
               <div className="p-5">
                 <div className="text-xs text-gray-500 mb-2">{formatBlogDate(post.publishedAt)}</div>
                 <h3 className="font-bold text-gray-900 leading-snug mb-2">
-                  <Link href={`/blog/${post.slug}`} className="hover:text-brand transition-colors">
+                  <Link href={`/blog/${post.slug}`} className="group-hover:text-brand transition-colors after:absolute after:inset-0 focus-visible:outline-none">
                     {post.title}
                   </Link>
                 </h3>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all"
-                >
+                <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:gap-2.5 transition-all">
                   Read more <ArrowRightIcon className="w-3.5 h-3.5" />
-                </Link>
+                </span>
               </div>
             </article>
           ))}

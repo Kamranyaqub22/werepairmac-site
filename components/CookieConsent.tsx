@@ -92,74 +92,50 @@ export default function CookieConsent() {
         </>
       )}
 
-      {/* Consent banner — only shown before a choice is made */}
-      {ready && consent === null && compact && (
+      {/* Consent banner — only shown before a choice is made. A slim full-width
+          bar: on phones it sits just above the sticky Call/Quote bar (which is
+          only on pages with site chrome); it layers above floating buttons. */}
+      {ready && consent === null && (
         <div
-          role="dialog"
+          role="region"
           aria-label="Cookie consent"
-          className="print:hidden fixed bottom-0 inset-x-0 z-[60] pb-[env(safe-area-inset-bottom)] bg-gray-950/95 backdrop-blur border-t border-gray-800"
+          className={`print:hidden fixed inset-x-0 z-consent bg-gray-950/95 backdrop-blur border-t border-gray-800 ${
+            compact ? 'bottom-0 pb-[env(safe-area-inset-bottom)]' : 'bottom-[4.25rem] sm:bottom-0 sm:pb-[env(safe-area-inset-bottom)]'
+          }`}
         >
-          <div className="mx-auto max-w-md px-4 py-2.5 flex items-center gap-3">
-            <p className="text-xs leading-snug flex-1 text-gray-300">
-              Analytics cookies?{' '}
-              <Link href="/cookies" className="text-white underline">
-                Details
-              </Link>
+          <div className={`mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 ${compact ? 'max-w-md' : 'max-w-page'}`}>
+            <p className="text-xs sm:text-sm leading-snug flex-1 text-gray-300">
+              {compact ? (
+                <>
+                  Analytics cookies?{' '}
+                  <Link href="/cookies" className="text-white underline">
+                    Details
+                  </Link>
+                </>
+              ) : (
+                <>
+                  We use cookies to run this site and, with your permission, analytics (Google Analytics and Microsoft
+                  Clarity).{' '}
+                  <Link href="/cookies" className="text-white font-semibold underline hover:no-underline">
+                    Cookie policy
+                  </Link>
+                </>
+              )}
             </p>
             <button
               type="button"
               onClick={() => choose('declined')}
-              className="h-9 px-3 rounded-md text-xs font-semibold border border-gray-700 text-gray-200"
+              className="h-11 px-3 sm:px-4 flex-shrink-0 rounded-lg text-sm font-semibold border border-gray-700 text-gray-200 hover:bg-gray-800 transition-colors"
             >
               Decline
             </button>
             <button
               type="button"
               onClick={() => choose('accepted')}
-              className="h-9 px-4 rounded-md text-xs font-semibold bg-brand-light text-white"
+              className="h-11 px-4 sm:px-5 flex-shrink-0 rounded-lg text-sm font-semibold bg-brand-light text-white hover:bg-brand transition-colors"
             >
               Accept
             </button>
-          </div>
-        </div>
-      )}
-
-      {ready && consent === null && !compact && (
-        <div
-          role="dialog"
-          aria-label="Cookie consent"
-          className="print:hidden fixed bottom-0 inset-x-0 z-[60] sm:bottom-4 sm:inset-x-4 sm:mx-auto sm:max-w-3xl"
-        >
-          <div className="bg-gray-950 text-gray-200 border-t border-gray-800 sm:border sm:rounded-2xl shadow-2xl px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-4">
-            <p className="text-sm leading-relaxed flex-1 text-gray-300">
-              We use cookies to run this site and, with your permission,
-              analytics tools (Google Analytics and Microsoft Clarity) to
-              understand how it&apos;s used. See our{' '}
-              <Link href="/cookies" className="text-white font-semibold underline hover:no-underline">
-                Cookie Policy
-              </Link>{' '}
-              and{' '}
-              <Link href="/privacy" className="text-white font-semibold underline hover:no-underline">
-                Privacy Policy
-              </Link>
-              .
-            </p>
-            <div className="flex gap-2.5 flex-shrink-0">
-              <button
-                type="button"
-                onClick={() => choose('declined')}
-                className="px-4 py-2.5 rounded-md text-sm font-semibold border border-gray-700 text-gray-200 hover:bg-gray-800 transition-colors"
-              >
-                Decline
-              </button>
-              <button
-                type="button"
-                onClick={() => choose('accepted')}
-                className="px-5 py-2.5 rounded-md text-sm font-semibold bg-brand text-white hover:bg-brand-dark transition-colors"
-              >
-                Accept
-              </button>
-            </div>
           </div>
         </div>
       )}
