@@ -6,6 +6,7 @@ import TrustBadges from '@/components/TrustBadges';
 import ServiceGrid from '@/components/ServiceGrid';
 import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
+import WebSiteSchema from '@/components/WebSiteSchema';
 import GoogleReviews from '@/components/GoogleReviews';
 import { NINTENDO_SWITCH_IMAGE, XBOX_CONSOLE_IMAGE } from '@/lib/consoleImages';
 import { locations } from '@/lib/locations';
@@ -15,7 +16,7 @@ import { LABOUR_RATE } from '@/lib/quotes';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
-  title: 'Mac & Laptop Repair London | We Come To You | We Repair Mac',
+  title: 'Mobile Mac & Laptop Repair London | We Repair Mac Call Out',
   description:
     `London's mobile Mac, laptop & console repair service. Same-day home or office visits, no shop needed. No fix, no fee. Call ${PHONE_DISPLAY}.`,
   alternates: { canonical: 'https://www.werepairmac.co.uk' },
@@ -54,6 +55,8 @@ export default function HomePage() {
 
   return (
     <>
+      <WebSiteSchema />
+
       {/* ── HERO ── */}
       <HeroSlider />
 

@@ -19,7 +19,7 @@ const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-int
 
 export const metadata: Metadata = {
   title: {
-    default: 'Mac & Laptop Repair London | We Come To You | We Repair Mac',
+    default: 'Mobile Mac & Laptop Repair London | We Repair Mac Call Out',
     template: '%s | We Repair Mac',
   },
   description:
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     locale: 'en_GB',
     url: 'https://www.werepairmac.co.uk',
     siteName: 'We Repair Mac Call Out',
-    title: 'Mac & Laptop Repair London | We Come To You | We Repair Mac',
+    title: 'Mobile Mac & Laptop Repair London | We Repair Mac Call Out',
     description:
       `Same-day Mac, laptop, PC and console repairs across Greater London. No fix, no fee. Call ${PHONE_DISPLAY}.`,
     images: [
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mac & Laptop Repair London | We Come To You | We Repair Mac',
+    title: 'Mobile Mac & Laptop Repair London | We Repair Mac Call Out',
     description: 'Same-day Mac, laptop, PC and console repairs across Greater London. No fix, no fee.',
   },
   robots: {
