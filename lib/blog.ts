@@ -1573,6 +1573,44 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
       'From the outside, a dead power supply and a dead board look exactly the same: nothing happens. Telling them apart takes a meter and about half an hour. A console that won’t power on typically comes to £120–£250 to diagnose and repair, and the price is agreed before any part is fitted.',
     preventionIntro:
       'The internal power supply takes the brunt of whatever comes through the wall socket. A few habits make it last longer.',
+  },  {
+    slug: 'imac-wont-turn-on-what-to-check',
+    title: 'iMac Won’t Turn On? What To Check Before Assuming The Worst',
+    metaTitle: 'iMac Won’t Turn On? What To Check First',
+    publishedAt: '2026-12-15T08:55:00.000Z',
+    excerpt: 'An iMac with no fan, no sound and no picture is often the lead, the socket or a stuck power state. What to try first, and what a dead power supply means.',
+    category: 'iMac Repair',
+    serviceSlug: 'imac-repair-london',
+    image: '/images/blog/imac-wont-turn-on-what-to-check.jpg',
+    readingTime: 5,
+    firstResponse: 'An iMac that shows no sign of life is often not dead: check the mains lead and socket, hold the power button for about 10 seconds, then press it normally, and on an Intel iMac try a reset of the power controller by unplugging it. If that does nothing, the likeliest fault on an Intel iMac is the power supply inside the case, and on a 24-inch iMac it is worth trying a different power adapter before suspecting anything else. First, though, make sure it is really off rather than on with a black screen, because that is a different fault with a different fix.',
+    whySpeedMatters: 'Unlike a laptop, an iMac has no battery to go flat, so a sudden failure to power on almost always means the power path between the wall and the board has been interrupted. That is not something waiting makes worse, but repeated attempts can, if the cause is a failing supply that clicks, smells hot or trips the electrics. A desktop that sits on a desk for years also collects dust inside, and an iMac that shut itself off during heavy use may simply have overheated and needs to cool before it will start.',
+    quickChecks: [
+      'Check it is truly off. Listen at the back for the fan, look for a faint image by shining a torch at the screen, and check the keyboard or mouse can wake it. Any of those means the iMac has power and the fault is elsewhere.',
+      'Plug the lead firmly into the iMac and straight into a wall socket you have tested with a lamp. On a 24-inch iMac, make sure the magnetic connector is fully seated and try another compatible adapter if you have one.',
+      'Unplug every accessory, including drives, hubs and printers, then press and hold the power button for about 10 seconds, let go, and press it again normally.',
+      'On an Intel iMac, unplug the mains lead for 15 seconds, plug it back in, wait 5 seconds and then press the power button. This resets the controller that manages power; Apple silicon iMacs do not need it.',
+    ],
+    engineerChecks: [
+      'Confirm whether any part of the iMac is receiving power, which separates a dead supply or adapter from a board or display fault.',
+      'On Intel iMacs, test the internal power supply, which sits behind the display and can only be reached by removing the glued-on screen.',
+      'Inspect the board and supply for scorch marks, liquid residue or dust packed around the fan and heatsink.',
+      'Where the Mac has power but will not start, use Apple’s firmware revive and restore tools before any hardware is changed.',
+    ],
+    preventionTips: [
+      'Keep the iMac on a surge-protected socket, and unplug it during a thunderstorm if you can.',
+      'Leave the vents at the back clear, rather than pushed against a wall or boxed into shelving, so the power supply and fan are not cooking.',
+      'Back up with Time Machine to an external drive, so a dead power supply is an inconvenience rather than a crisis.',
+    ],
+    sectionHeadings: [
+      'Is your iMac off, or just showing nothing?',
+      'Power supply, board or display: how we find out',
+      'Keeping a desktop Mac powering up',
+    ],
+    diagnosisIntro:
+      'On most Intel iMacs the power supply is behind the screen, and the screen is held on with adhesive, so a replacement means the display coming off and being resealed. That is a workshop job, not one to do on a desk. A no-power fault on a Mac typically comes to £120–£300, with any logic board work quoted separately after inspection.',
+    preventionIntro:
+      'Desktop Macs are built to run for years, and most of the power faults we see come from surges, heat and dust.',
   },
 ];
 
@@ -1634,6 +1672,7 @@ const POSTS_WITH_DEDICATED_IMAGE = new Set<string>([
   'is-it-worth-repairing-old-macbook-pro',
   'macbook-keyboard-replacement-top-case',
   'can-a-graphics-card-be-repaired',
+  'imac-wont-turn-on-what-to-check',
 ]);
 
 function pickBlogImage(blueprint: BlogBlueprint): string {
