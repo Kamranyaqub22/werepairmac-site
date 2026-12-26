@@ -23,6 +23,8 @@ export interface BlogPost {
   excerpt: string;
   category: string;
   serviceSlug: string;
+  /** Service the "Need help?" box links to, when a closer match exists. Tagging and related posts still use serviceSlug. */
+  ctaServiceSlug?: string;
   image: string;
   readingTime: number;
   publishedAt: string;
@@ -70,6 +72,8 @@ interface BlogBlueprint {
   excerpt: string;
   category: string;
   serviceSlug: string;
+  /** Service the "Need help?" box links to, when a closer match exists. Tagging and related posts still use serviceSlug. */
+  ctaServiceSlug?: string;
   image: string;
   readingTime: number;
   firstResponse: string;
@@ -726,10 +730,11 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
     slug: 'macbook-keyboard-keys-sticking-cleaning-guide',
     title: 'MacBook Keys Sticking? Why Air Dusters Usually Are Not Enough',
     metaTitle: 'MacBook Keys Sticking? Why Air Dusters Aren’t Enough',
-    updatedAt: '2026-08-31',
+    updatedAt: '2026-12-26',
     excerpt: 'A sticky MacBook keyboard often points to trapped crumbs or dried liquid underneath the butterfly or scissor mechanisms.',
     category: 'MacBook Repair',
     serviceSlug: 'macbook-repair-london',
+    ctaServiceSlug: 'macbook-keyboard-replacement-london',
     image: '/images/albert-vinas-F3t-AzyTbyU-unsplash.jpg',
     readingTime: 4,
     firstResponse: 'If your MacBook keys feel crunchy, repeat characters randomly, or refuse to press down cleanly, compressed air might just push the debris further back. It is important to know if you have a butterfly keyboard (2015-2019) or a newer scissor switch, as they require very different care.',
@@ -757,7 +762,7 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
       'Keeping crumbs out of the keyboard',
     ],
     diagnosisIntro:
-      'A sticking key is either debris under the mechanism or a failed butterfly or scissor clip. Blowing air at it tends to move the debris rather than remove it.',
+      'A sticking key is either debris under the mechanism or a failed butterfly or scissor clip. Blowing air at it tends to move the debris rather than remove it. If the mechanism has failed, see our <a href="/macbook-keyboard-replacement-london" class="text-brand font-semibold hover:underline">MacBook keyboard replacement</a> page for prices and what the repair involves.',
     preventionIntro:
       'Butterfly-era keyboards in particular are intolerant of anything falling between the keys.',
   },
@@ -1713,6 +1718,7 @@ function buildBlogPost(blueprint: BlogBlueprint, index: number): BlogPost {
     excerpt: blueprint.excerpt,
     category: blueprint.category,
     serviceSlug: blueprint.serviceSlug,
+    ctaServiceSlug: blueprint.ctaServiceSlug,
     image: pickBlogImage(blueprint),
     readingTime: blueprint.readingTime,
     publishedAt,

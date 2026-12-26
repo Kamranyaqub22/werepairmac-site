@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   if (!post) notFound();
 
-  const service = getService(post.serviceSlug);
+  const service = getService(post.ctaServiceSlug ?? post.serviceSlug);
   const relatedPosts = getRelatedBlogPosts(post, 3);
 
   const schema = {

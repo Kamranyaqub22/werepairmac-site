@@ -24,7 +24,7 @@ import RelatedAdvice from '@/components/RelatedAdvice';
 import RelatedRepairs from '@/components/RelatedRepairs';
 import ScreenRepairPage from '@/components/screen-repair/ScreenRepairPage';
 import { getCaseStudiesForLocation, getCaseStudiesForService } from '@/lib/caseStudies';
-import { LABOUR_RATE } from '@/lib/quotes';
+import { LABOUR_RATE, formatRange, getDevice } from '@/lib/quotes';
 import {
   PhoneIcon, MapPinIcon, CheckIcon,
   ShieldCheckIcon, ClockIcon, TruckIcon, WrenchIcon,
@@ -309,6 +309,64 @@ function ServicePage({ slug }: { slug: string }) {
                 <WhatsAppIcon className="w-5 h-5 flex-shrink-0" /> Send a photo on WhatsApp
               </Button>
             </div>
+          </div>
+        </Section>
+      )}
+
+      {/* Console hub only: it owns the cleaning and servicing searches (see lib/services.ts). */}
+      {slug === 'gaming-console-repair-london' && (
+        <Section tone="muted" size="compact" container="content" id="console-cleaning" className="scroll-mt-16 lg:scroll-mt-24">
+          <div className="grid md:grid-cols-[3fr_2fr] gap-6 md:gap-10 items-center">
+            <div>
+              <SectionHeader title="PS5 and console cleaning in London" className="mb-4" />
+              <div className="space-y-4 text-gray-700 leading-relaxed">
+                <p>
+                  A good share of console jobs are not faults at all but a build-up of dust. After two or three years in a
+                  typical London living room, and sooner with carpet, a cabinet or pets, the heatsink is packed and the
+                  thermal paste has dried out. The console gets loud, slows down, then cuts out mid-game.
+                </p>
+                <p>We clean PS5, PS4, Xbox and Switch consoles at your home or office, usually in one visit:</p>
+                <ul className="space-y-2">
+                  {[
+                    'Strip the console down and clear the dust from the fan, heatsink and vents',
+                    'Renew the thermal paste, or top up the liquid metal on a PS5 if it needs it',
+                    'Run it under load before we leave to check it stays cool and stays on',
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-2.5">
+                      <CheckIcon className="w-5 h-5 mt-0.5 text-brand flex-shrink-0" /> {t}
+                    </li>
+                  ))}
+                </ul>
+                <p>
+                  <strong className="text-gray-900">{formatRange(getDevice('console')!.faults.find((f) => f.id === 'overheat')!)}</strong> for overheating and
+                  cleaning work. The exact price is agreed before we start.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 mt-6">
+                <Button variant="whatsapp" href={whatsappLink('Hi, I would like my console cleaned. It is a: ')}>
+                  <WhatsAppIcon className="w-5 h-5 flex-shrink-0" /> Book a clean on WhatsApp
+                </Button>
+                <Button variant="outline" href={PHONE_TEL}>
+                  <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}
+                </Button>
+              </div>
+            </div>
+            <figure>
+              <Image
+                src="/images/repairs/ps5-overheating-shutdown-clean-liquid-metal-battersea-2.jpg"
+                alt="PS5 heatsink held in one hand, its fins blocked with thick matted dust"
+                width={1350}
+                height={1800}
+                sizes="(max-width: 768px) 100vw, 400px"
+                className="w-full aspect-[4/3] object-cover rounded-card"
+              />
+              <figcaption className="mt-3 text-sm text-gray-600">
+                A PS5 that kept switching off mid-game, serviced at the customer’s home in an hour.{' '}
+                <Link href="/repairs/ps5-overheating-shutdown-clean-liquid-metal-battersea" className="text-brand font-semibold underline hover:no-underline">
+                  See the repair
+                </Link>
+              </figcaption>
+            </figure>
           </div>
         </Section>
       )}
