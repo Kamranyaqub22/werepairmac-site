@@ -9,6 +9,8 @@
 // 👉 These are editable business numbers. Adjust min/max to match your real
 //    pricing whenever you like — nothing else needs to change.
 
+import { MAX_PREMIUM_SCREEN_PRICE } from '@/lib/screenPrices';
+
 export interface FaultEstimate {
   id: string;
   label: string;
@@ -37,7 +39,7 @@ export const deviceCategories: DeviceCategory[] = [
     icon: '💻',
     blurb: 'MacBook Pro, MacBook Air, iMac & Mac Mini',
     faults: [
-      { id: 'screen', label: 'Cracked / faulty screen', min: 180, max: 450 },
+      { id: 'screen', label: 'Cracked / faulty screen', min: 180, max: MAX_PREMIUM_SCREEN_PRICE },
       { id: 'battery', label: 'Battery not holding charge', min: 120, max: 220 },
       { id: 'no-power', label: "Won't turn on / no power", min: 120, max: 300, note: 'Diagnosis first — logic board faults quoted after inspection.' },
       { id: 'liquid', label: 'Liquid / water damage', min: 150, max: 400, note: 'Depends on corrosion — assessed on site.' },

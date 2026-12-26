@@ -1,6 +1,7 @@
 import { NINTENDO_SWITCH_IMAGE, XBOX_CONSOLE_IMAGE } from '@/lib/consoleImages';
 import { hashSlug } from '@/lib/hash';
 import { getService } from '@/lib/services';
+import { MAX_PREMIUM_SCREEN_PRICE } from '@/lib/screenPrices';
 
 export interface BlogSection {
   heading: string;
@@ -1272,12 +1273,13 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
     slug: 'is-it-worth-repairing-old-macbook-pro',
     title: 'Is It Worth Repairing An Old MacBook Pro? How To Decide',
     publishedAt: '2026-10-08T09:02:00.000Z',
+    updatedAt: '2026-12-26',
     excerpt: 'A tired MacBook Pro is often one repair away from several more good years. These are the factors that decide whether that repair is money well spent.',
     category: 'MacBook Pro Repair',
     serviceSlug: 'macbook-pro-repair-london',
     image: '/images/blog/is-it-worth-repairing-old-macbook-pro.jpg',
     readingTime: 5,
-    firstResponse: 'Most MacBook Pros are worth repairing. The common faults — a worn battery, a cracked screen, a failing keyboard, or a machine slowed down by dust and heat — are fixable, and the repair usually costs a fraction of a replacement. A new battery typically comes to £120–£220 and a screen to £180–£450. The real question is not whether it can be fixed, but whether the machine will still do what you need afterwards, and that comes down to its age, its software support and what else is wearing out.',
+    firstResponse: `Most MacBook Pros are worth repairing. The common faults — a worn battery, a cracked screen, a failing keyboard, or a machine slowed down by dust and heat — are fixable, and the repair usually costs a fraction of a replacement. A new battery typically comes to £120–£220 and a screen to £180–£${MAX_PREMIUM_SCREEN_PRICE}. The real question is not whether it can be fixed, but whether the machine will still do what you need afterwards, and that comes down to its age, its software support and what else is wearing out.`,
     whySpeedMatters: 'Software support matters more than people expect. Apple has said macOS Tahoe is the last major version for Intel Macs, and only a few 2019 and 2020 Intel models can run it. An Intel MacBook Pro that cannot run a current macOS will gradually lose app and security updates, so a large repair on one deserves more thought. Any MacBook Pro with Apple Silicon (M1 or later) has years of support left and is almost always worth fixing.',
     quickChecks: [
       'Open About This Mac and note the chip and year. Apple Silicon or Intel is the first thing that shapes the answer.',
@@ -1311,6 +1313,7 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
     title: 'MacBook Air Screen Cracked Without Being Dropped? Here Is Why',
     metaTitle: 'MacBook Air Screen Cracked Without a Drop? Why',
     publishedAt: '2026-10-08T09:03:00.000Z',
+    updatedAt: '2026-12-26',
     excerpt: 'A MacBook Air screen that cracks with no fall or knock was almost always closed on something small. What causes it and what the repair involves.',
     category: 'MacBook Air Repair',
     serviceSlug: 'macbook-air-repair-london',
@@ -1341,7 +1344,7 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
       'Keeping the new screen in one piece',
     ],
     diagnosisIntro:
-      'A cracked MacBook Air display is a straightforward repair once the right part is in hand. A typical MacBook screen replacement comes to £180–£450, and the Air sits towards the lower end of that range.',
+      `A cracked MacBook Air display is a straightforward repair once the right part is in hand. A typical MacBook screen replacement comes to £180–£${MAX_PREMIUM_SCREEN_PRICE}, and the Air sits towards the lower end of that range.`,
     preventionIntro:
       'This kind of crack is almost entirely avoidable once you know what causes it.',
   },

@@ -1,3 +1,4 @@
+import { MAX_PREMIUM_SCREEN_PRICE } from '@/lib/screenPrices';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import FAQAccordion from '@/components/FAQAccordion';
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'How much does a MacBook screen replacement cost?',
-    a: 'Typically £180 to £450 all-in, and where you land inside that range is decided almost entirely by the model rather than the damage. An older MacBook Air panel sits at the bottom; a 13-inch Pro a step above; the 14 and 16-inch Liquid Retina XDR assemblies are in a different bracket because the mini-LED panel is genuinely expensive hardware. That figure covers labour and the panel together. If the screen would cost more than the Mac is realistically worth, we will tell you rather than take the work.',
+    a: `Typically £180 to £${MAX_PREMIUM_SCREEN_PRICE} all-in, and where you land inside that range is decided almost entirely by the model rather than the damage. An older MacBook Air panel sits at the bottom; a 13-inch Pro a step above; the 14 and 16-inch Liquid Retina XDR assemblies are in a different bracket because the mini-LED panel is genuinely expensive hardware. That figure covers labour and the panel together. If the screen would cost more than the Mac is realistically worth, we will tell you rather than take the work.`,
   },
   {
     q: 'How much is a MacBook battery replacement?',

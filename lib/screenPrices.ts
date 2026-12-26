@@ -83,6 +83,14 @@ export function discounted(full: number): number {
   return full - SCREEN_DISCOUNT;
 }
 
+/**
+ * Dearest Premium screen after the discount. The top of the general "£180 to …"
+ * MacBook screen range on the other pages, the quote tool and the blog.
+ */
+export const MAX_PREMIUM_SCREEN_PRICE = Math.max(
+  ...Object.values(SCREEN_MODELS).flat().flatMap((m) => (m.premium === ASK ? [] : [discounted(m.premium)])),
+);
+
 /** The pre-filled WhatsApp message for a model and screen type. */
 export function screenWhatsAppMessage(range: MacRange, item: ScreenModel, type: ScreenType): string {
   const typeName = SCREEN_TYPES.find((t) => t.id === type)!.name;

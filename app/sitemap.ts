@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/mac-repair-home-visit-london`, lastModified: contentDate('2026-08-04'), priority: 0.9 },
     // The cost guide. High priority: it targets a query class the site loses
     // outright today, in both AI answers and traditional search.
-    { url: `${base}/repair-costs-london`, lastModified: contentDate('2026-08-05'), priority: 0.9 },
+    { url: `${base}/repair-costs-london`, lastModified: contentDate('2026-12-26'), priority: 0.9 },
     // The fault-finder hub. The symptom query pool ("printer says offline",
     // "MacBook won't turn on") is several times the size of the service-term
     // pool and the site answers almost none of it outside /blog.
