@@ -28,9 +28,10 @@ import { LABOUR_RATE } from '@/lib/quotes';
 import {
   PhoneIcon, MapPinIcon, CheckIcon,
   ShieldCheckIcon, ClockIcon, TruckIcon, WrenchIcon,
-  CurrencyPoundIcon, BoltIcon, ArrowRightIcon,
+  CurrencyPoundIcon, BoltIcon, ArrowRightIcon, WhatsAppIcon,
 } from '@/components/Icons';
-import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
+import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from '@/lib/contact';
+import { Button, Section, SectionHeader } from '@/components/ui';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -281,6 +282,35 @@ function ServicePage({ slug }: { slug: string }) {
             )}
           </div>
         </section>
+      )}
+
+      {/* iMac only: the number is under the stand, which few owners would guess. */}
+      {slug === 'imac-repair-london' && (
+        <Section tone="muted" size="compact" container="content" id="model-number" className="scroll-mt-16 lg:scroll-mt-24">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-10 items-center">
+            <Image
+              src="/images/find-imac-model-number.svg"
+              alt="An iMac on its stand. The model number, such as A2438, is in the small print under the foot of the stand."
+              width={640}
+              height={400}
+              className="w-full h-auto rounded-card"
+            />
+            <div>
+              <SectionHeader title="Find your iMac model number" className="mb-4" />
+              <div className="space-y-4 text-gray-700 leading-relaxed">
+                <p>Unplug the iMac and lay it screen-down on a soft towel. In the small print under the foot of the stand, look for the letter A followed by four digits, such as A2438.</p>
+                <p>If the screen still works, open the Apple menu and choose About This Mac to see the model name and year.</p>
+              </div>
+              <Button
+                variant="whatsapp"
+                className="mt-6"
+                href={whatsappLink('Hi, can you identify my iMac? Here is a photo of the small print under the stand.')}
+              >
+                <WhatsAppIcon className="w-5 h-5 flex-shrink-0" /> Send a photo on WhatsApp
+              </Button>
+            </div>
+          </div>
+        </Section>
       )}
 
       {/* Pricing panel: only where ServicePriceGuide has no figures, so the page

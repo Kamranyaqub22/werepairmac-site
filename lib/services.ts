@@ -702,6 +702,7 @@ export const services: Service[] = [
     metaTitle: 'iMac Repair London | Desktop Macs',
     metaDescription: 'iMac, Mac Mini, Mac Studio and Mac Pro repair across London. Fusion Drive failures, slow drives, no-boot and display faults fixed at your desk.',
     category: 'Apple & Mac',
+    pageUpdatedAt: '2026-12-26',
     updatedAt: '2026-07-29',
     relatedServiceSlugs: ['macbook-repair-london', 'hardware-upgrades-london', 'data-recovery-london'],
     whatToExpect: [
