@@ -38,6 +38,25 @@ const SCREEN_CHOICES = [
   },
 ];
 
+const MODEL_NUMBER_GUIDES = [
+  {
+    title: 'MacBook Air and MacBook Pro',
+    image: '/images/find-macbook-model-number.svg',
+    alt: 'Underside of a MacBook. The model number, such as A2337, is in the small print near the hinge.',
+    body: 'Turn the MacBook over. In the small print near the hinge, look for the letter A followed by four digits, such as A2337.',
+  },
+  {
+    title: 'iMac',
+    image: '/images/find-imac-model-number.svg',
+    alt: 'An iMac on its stand. The model number, such as A2438, is in the small print under the foot of the stand.',
+    body: <>
+      Unplug it and lay it screen-down on a soft towel. The number is in the small print under the foot of the stand,
+      such as A2438. iMac screens are priced separately: see{' '}
+      <Link href="/imac-repair-london" className="text-brand font-semibold underline hover:no-underline">iMac repair</Link>.
+    </>,
+  },
+];
+
 const STEPS = [
   { title: 'Tell us the model and screen type.', body: 'We reply with a guide price and a visit time.' },
   { title: 'We test it at your door.', body: 'Flicker or lines can be the display cable, not the screen.' },
@@ -187,15 +206,23 @@ export default function ScreenRepairPage({ service }: { service: Service }) {
       {/* 5. Find your model number */}
       <Section id="model-number" container="content" className="scroll-mt-16 lg:scroll-mt-24">
         <SectionHeader title="Find your model number" className="mb-4" />
+        <div className="grid md:grid-cols-2 gap-4 md:gap-6 mb-6">
+          {MODEL_NUMBER_GUIDES.map((g) => (
+            <Card key={g.title}>
+              <Image src={g.image} alt={g.alt} width={640} height={400} className="w-full h-auto rounded-card" />
+              <h3 className="mt-4 text-xl font-bold text-gray-900">{g.title}</h3>
+              <p className="mt-2 text-gray-700 leading-relaxed">{g.body}</p>
+            </Card>
+          ))}
+        </div>
         <div className="max-w-reading space-y-4 text-gray-700 leading-relaxed">
-          <p>Turn the MacBook over. In the small print near the hinge, look for the letter A followed by four digits, such as A2337.</p>
           <p>If the screen still works, open the Apple menu and choose About This Mac to see the model name and year.</p>
           <p>Can’t read it? Send us a photo of the underside on WhatsApp and we’ll identify it.</p>
         </div>
         <Button
           variant="whatsapp"
           className="mt-6"
-          href={whatsappLink('Hi, can you identify my MacBook? Here is a photo of the underside.')}
+          href={whatsappLink('Hi, can you identify my Mac? Here is a photo of the underside.')}
         >
           <WhatsAppIcon className="w-5 h-5 flex-shrink-0" /> Send a photo on WhatsApp
         </Button>

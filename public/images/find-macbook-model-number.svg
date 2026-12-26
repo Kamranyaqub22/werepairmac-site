@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+<rect width="640" height="400" fill="#eef3fb"/>
+<text x="320" y="34" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="26" font-weight="600" fill="#0f2b5b">Hinge side</text>
+<rect x="150" y="46" width="340" height="16" rx="6" fill="#374151"/>
+<rect x="40" y="54" width="560" height="326" rx="30" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3"/>
+<circle cx="92" cy="108" r="15" fill="#374151"/><circle cx="92" cy="330" r="15" fill="#374151"/><circle cx="548" cy="108" r="15" fill="#374151"/><circle cx="548" cy="330" r="15" fill="#374151"/><circle cx="62" cy="78" r="4" fill="#6b7280"/><circle cx="62" cy="360" r="4" fill="#6b7280"/><circle cx="235" cy="360" r="4" fill="#6b7280"/><circle cx="405" cy="360" r="4" fill="#6b7280"/><circle cx="578" cy="78" r="4" fill="#6b7280"/><circle cx="578" cy="360" r="4" fill="#6b7280"/>
+<rect x="235" y="84" width="170" height="5" rx="2.5" fill="#6b7280"/><rect x="215" y="95" width="210" height="5" rx="2.5" fill="#6b7280"/>
+<rect x="203" y="74" width="234" height="36" rx="8" fill="none" stroke="#c94606" stroke-width="4"/>
+<path d="M320 110V142" stroke="#c94606" stroke-width="5"/>
+<circle cx="320" cy="252" r="112" fill="#fff" stroke="#c94606" stroke-width="6"/>
+<rect x="270" y="180" width="100" height="7" rx="3.5" fill="#d1d5db"/>
+<text x="320" y="228" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="30" font-weight="600" fill="#374151">Model</text>
+<text x="320" y="280" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="52" font-weight="700" fill="#0f2b5b">A2337</text>
+<rect x="250" y="302" width="140" height="7" rx="3.5" fill="#d1d5db"/>
+<rect x="275" y="320" width="90" height="7" rx="3.5" fill="#d1d5db"/>
+</svg>
