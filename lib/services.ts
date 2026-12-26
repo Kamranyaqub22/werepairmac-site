@@ -1,5 +1,6 @@
 import { XBOX_CONSOLE_IMAGE } from '@/lib/consoleImages';
 import { PHONE_DISPLAY } from '@/lib/contact';
+import { SCREEN_PRICE_RANGE } from '@/lib/screenPrices';
 
 export interface Service {
   slug: string;
@@ -424,7 +425,7 @@ export const services: Service[] = [
     // No whatToExpect: this page has its own layout and copy, in
     // components/screen-repair/ScreenRepairPage.tsx. Prices: lib/screenPrices.ts.
     faqs: [
-      { q: 'Why do MacBook screen prices vary so much?', a: 'The model and the type of screen make the difference. The 14 and 16-inch Pro displays are far more expensive parts than a MacBook Air screen, and a very low quote is often for a lower-grade panel.' },
+      { q: 'How much does a MacBook screen replacement cost?', a: `From £${SCREEN_PRICE_RANGE.min} to £${SCREEN_PRICE_RANGE.max} fitted, depending on model and screen type. The 14 and 16-inch Liquid Retina XDR displays are far more expensive parts than a MacBook Air screen, and a very low quote is often for a lower-grade panel.` },
       { q: 'Will I lose my files?', a: 'No. Replacing the screen doesn’t touch your storage. We still recommend a backup before any repair.' },
       { q: 'Is the warranty the same on every screen type?', a: 'Yes. Both come with 90 days on parts and labour. It doesn’t cover new drops, pressure or liquid damage.' },
       { q: 'Is it worth fixing an older MacBook?', a: 'Not always. If the screen would cost more than the MacBook is worth, we’ll tell you before you spend anything on a part.' },

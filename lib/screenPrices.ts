@@ -91,6 +91,14 @@ export const MAX_PREMIUM_SCREEN_PRICE = Math.max(
   ...Object.values(SCREEN_MODELS).flat().flatMap((m) => (m.premium === ASK ? [] : [discounted(m.premium)])),
 );
 
+const ALL_PRICES = Object.values(SCREEN_MODELS)
+  .flat()
+  .flatMap((m) => [m.premium, m.original])
+  .flatMap((full) => (full === ASK ? [] : [discounted(full)]));
+
+/** Cheapest and dearest screen of either type, after the discount. */
+export const SCREEN_PRICE_RANGE = { min: Math.min(...ALL_PRICES), max: Math.max(...ALL_PRICES) };
+
 /** The pre-filled WhatsApp message for a model and screen type. */
 export function screenWhatsAppMessage(range: MacRange, item: ScreenModel, type: ScreenType): string {
   const typeName = SCREEN_TYPES.find((t) => t.id === type)!.name;
