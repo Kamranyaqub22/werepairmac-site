@@ -22,6 +22,7 @@ import MailInCallout, { MAIL_IN_SPECIALIST_SLUGS } from '@/components/MailInCall
 import ServiceCommonIssues from '@/components/ServiceCommonIssues';
 import RelatedAdvice from '@/components/RelatedAdvice';
 import RelatedRepairs from '@/components/RelatedRepairs';
+import ScreenRepairPage from '@/components/screen-repair/ScreenRepairPage';
 import { getCaseStudiesForLocation, getCaseStudiesForService } from '@/lib/caseStudies';
 import { LABOUR_RATE } from '@/lib/quotes';
 import {
@@ -1050,7 +1051,10 @@ export default async function SlugPage({ params }: PageProps) {
 
   // Check service (exact match first, so real service slugs never fall through
   // to the combo resolver).
-  if (getService(slug)) {
+  const service = getService(slug);
+  if (service) {
+    // Screens are sold by model and screen type, so this page has its own layout.
+    if (slug === 'macbook-screen-repair-london') return <ScreenRepairPage service={service} />;
     return <ServicePage slug={slug} />;
   }
 

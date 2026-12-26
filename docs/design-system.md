@@ -92,7 +92,7 @@ Lines under ~70 characters. Prices and phone numbers never wrap.
 
 Gutter `px-4 sm:px-6`. Section padding (`<Section size>`): compact
 `py-10 md:py-12`, default `py-14 md:py-20`, spacious `py-20 md:py-28`.
-Sections alternate `white` and `muted` (gray-50); navy for heroes and the
+Sections alternate `white` and `muted` (gray-50); `tint` (brand-50) is for interactive tools; navy for heroes and the
 closing call to action. Breakpoints: Tailwind defaults; test at 360, 390, 768,
 1024, 1280.
 
@@ -141,6 +141,9 @@ closing call to action. Breakpoints: Tailwind defaults; test at 360, 390, 768,
 | `Callout` | Pale-navy info box with icon tile, title, body and one action (cross-sells, mail-in notice) |
 | `ClosingCTA` | The navy band that ends a page: title, body, Call button, optional WhatsApp and one internal link. One per page, worded for that page |
 | `PriceList` | Striped price table (label, note, “often fixable remotely”, `£min – £max`). Server-rendered so prices are indexable |
+| `SalePrice` | Full price crossed out, then the discounted price in bold, with hidden screen reader labels |
+| `ToggleSwitch` | Side-by-side buttons that switch what is shown; the chosen one is filled navy |
+| `OptionCard` | A radio choice shown as a card; the chosen one has an accent-600 border. Wrap a set in a `<fieldset>` |
 
 Outside `components/ui`, these are also shared and must be reused rather than copied:
 
@@ -152,6 +155,7 @@ Outside `components/ui`, these are also shared and must be reused rather than co
 | `components/FAQAccordion` + `FAQSchema` | Visible FAQ and its schema, from the same array |
 | `components/Icons` | Every icon, including `WhatsAppIcon` and `CurrencyPoundIcon` (a real £) |
 | `lib/contact.ts` | Phone, WhatsApp and email: `PHONE_DISPLAY`, `PHONE_TEL`, `PHONE_E164`, `WHATSAPP_URL`, `whatsappLink(msg)`, `EMAIL`, `EMAIL_HREF`. **Never type the number or address** |
+| `lib/screenPrices.ts` | MacBook screen prices by model and screen type, and `SCREEN_DISCOUNT`. Used by `components/screen-repair` |
 | `lib/quotes.ts` | `LABOUR_RATE`, fault price ranges, `formatRange`. **Never type £120** |
 
 CSS classes: `.btn-primary`, `.btn-accent`, `.btn-outline`, `.btn-white`,

@@ -71,8 +71,9 @@ export default function Header({ showRepairs = false }: HeaderProps) {
                 it was what pushed the links into wrapping and let the CTA
                 buttons overlap "Contact". It still shows below xl, where the
                 links collapse into the burger menu and there is room to spare.
+                Also hidden under 375px, where it pushed the burger off the screen.
               */}
-              <div className="text-xs text-gray-500 font-normal whitespace-nowrap xl:hidden">Mac · Laptop · PC · Console · Data Recovery</div>
+              <div className="text-xs text-gray-500 font-normal whitespace-nowrap max-[374px]:hidden xl:hidden">Mac · Laptop · PC · Console · Data Recovery</div>
             </div>
           </Link>
 

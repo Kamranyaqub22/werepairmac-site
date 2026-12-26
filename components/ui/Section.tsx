@@ -2,12 +2,13 @@ import type { ReactNode } from 'react';
 import Container, { type ContainerSize } from './Container';
 import { cn } from './cn';
 
-export type SectionTone = 'white' | 'muted' | 'brand' | 'brand-dark' | 'gradient';
+export type SectionTone = 'white' | 'muted' | 'tint' | 'brand' | 'brand-dark' | 'gradient';
 export type SectionSize = 'compact' | 'default' | 'spacious';
 
 const TONE: Record<SectionTone, string> = {
   white: 'bg-white',
   muted: 'bg-gray-50',
+  tint: 'bg-brand-50', // interactive tools, e.g. the screen price picker
   brand: 'bg-brand text-white',
   'brand-dark': 'bg-brand-dark text-white',
   gradient: 'bg-hero-gradient text-white',

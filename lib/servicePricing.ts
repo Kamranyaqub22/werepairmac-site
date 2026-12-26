@@ -55,10 +55,8 @@ const SERVICE_PRICING: Record<string, ServicePricing> = {
     intro: 'Typical all-in costs for desktop Mac work. An iMac runs from the mains, so there is no battery to replace — the common jobs are storage, display and power.',
     faults: [['macbook', 'no-power'], ['macbook', 'screen'], ['macbook', 'slow'], ['macbook', 'data']],
   },
-  'macbook-screen-repair-london': {
-    intro: 'MacBook display assemblies vary more in price than any other part, so the range is wide and honest rather than narrow and wrong.',
-    faults: [['macbook', 'screen']],
-  },
+  // No macbook-screen-repair-london entry: that page prices by model, from
+  // lib/screenPrices.ts.
   'macbook-battery-replacement-london': {
     intro: 'What a MacBook battery replacement typically comes to, fitted at your home or office in a single visit.',
     faults: [['macbook', 'battery']],
