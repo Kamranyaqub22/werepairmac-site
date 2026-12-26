@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { Button, OptionCard, SalePrice, ToggleSwitch } from '@/components/ui';
-import { PhoneIcon, WhatsAppIcon } from '@/components/Icons';
+import { ArrowRightIcon, PhoneIcon, WhatsAppIcon } from '@/components/Icons';
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from '@/lib/contact';
 import {
   ASK, DEFAULT_MODEL, DEFAULT_RANGE, RANGE_NAME, SCREEN_MODELS, SCREEN_TYPES,
-  discounted, screenWhatsAppMessage, type FullPrice, type MacRange, type ScreenType,
+  discounted, screenRequestHref, screenWhatsAppMessage, type FullPrice, type MacRange, type ScreenType,
 } from '@/lib/screenPrices';
 
 function Price({ full, className }: { full: FullPrice; className?: string }) {
@@ -102,6 +102,9 @@ export default function ScreenPricePicker() {
         <div className="mt-5 grid gap-3">
           <Button variant="whatsapp" href={whatsappLink(screenWhatsAppMessage(range, item, type))} className="justify-center">
             <WhatsAppIcon className="w-5 h-5 flex-shrink-0" /> Send this on WhatsApp
+          </Button>
+          <Button variant="primary" href={screenRequestHref(item, type)} className="justify-center">
+            Request a visit online <ArrowRightIcon className="w-4 h-4" />
           </Button>
           <Button variant="outline" href={PHONE_TEL} data-call-source="screen-price-picker" className="justify-center">
             <PhoneIcon className="w-4 h-4" /> Call {PHONE_DISPLAY}

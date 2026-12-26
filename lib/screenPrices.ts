@@ -101,3 +101,32 @@ export function screenWhatsAppMessage(range: MacRange, item: ScreenModel, type: 
       : `Guide price on your site: £${discounted(full)} with £${SCREEN_DISCOUNT} off.`;
   return `Hi, I would like a screen for my ${RANGE_NAME[range]} ${item.model} (${item.aNumber}). Screen type: ${typeName}. ${price}`;
 }
+
+/**
+ * Link to the visit request form with the chosen screen filled in. Uses the
+ * part after # so search engines see one /quote page, not one per model.
+ */
+export function screenRequestHref(item: ScreenModel, type: ScreenType): string {
+  return `/quote#screen=${item.aNumber.split(',')[0]}&type=${type}`;
+}
+
+/** Reads screenRequestHref's # back into form text. Null for anything else. */
+export function screenRequestFromHash(hash: string): { device: string; estimate: string } | null {
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  const aNumber = params.get('screen');
+  const type = SCREEN_TYPES.find((t) => t.id === params.get('type'));
+  if (!aNumber || !type) return null;
+  for (const range of Object.keys(SCREEN_MODELS) as MacRange[]) {
+    const item = SCREEN_MODELS[range].find((m) => m.aNumber.split(', ').includes(aNumber));
+    if (!item) continue;
+    const full = item[type.id];
+    return {
+      device: `${RANGE_NAME[range]} ${item.model} (${item.aNumber}), ${type.name} screen`,
+      estimate:
+        full === ASK
+          ? `Ask us, with £${SCREEN_DISCOUNT} off`
+          : `£${discounted(full)} fitted (£${full} with £${SCREEN_DISCOUNT} off)`,
+    };
+  }
+  return null;
+}

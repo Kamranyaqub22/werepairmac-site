@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useSyncExternalStore } from 'react';
 import { HoneypotField, ContactMethodField, PrivacyNote } from '@/components/EnquiryFields';
 import { HONEYPOT_FIELD } from '@/lib/enquiry';
 import { Input, Select, Textarea } from '@/components/ui';
@@ -11,9 +11,15 @@ import {
 } from '@/lib/quotes';
 import { CheckIcon, ArrowRightIcon, PhoneIcon } from '@/components/Icons';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
+import { screenRequestFromHash } from '@/lib/screenPrices';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 const TIME_WINDOWS = ['Morning (8am–12pm)', 'Afternoon (12pm–5pm)', 'Evening (5pm–9pm)', 'As soon as possible'];
+
+function onHashChange(callback: () => void) {
+  window.addEventListener('hashchange', callback);
+  return () => window.removeEventListener('hashchange', callback);
+}
 
 export default function QuoteBooking() {
   // ── Estimator state ──
@@ -37,8 +43,18 @@ export default function QuoteBooking() {
 
   const device = deviceId ? getDevice(deviceId) : undefined;
 
+  // A screen chosen on the MacBook screen page arrives in the URL hash. Picking
+  // a device in the estimator below replaces it.
+  const hash = useSyncExternalStore(onHashChange, () => window.location.hash, () => '');
+  const screen = deviceId ? null : screenRequestFromHash(hash);
+  const hasScreen = screen !== null;
+  useEffect(() => {
+    if (hasScreen) bookThis();
+  }, [hasScreen]);
+
   // Prefilled "device & fault" description passed into the request form.
-  const prefill = device && fault ? `${device.label} — ${fault.label}` : '';
+  const prefill = screen?.device ?? (device && fault ? `${device.label} — ${fault.label}` : '');
+  const estimate = screen?.estimate ?? (fault ? formatRange(fault) : '');
 
   function selectDevice(id: string) {
     setDeviceId(id);
@@ -66,7 +82,7 @@ export default function QuoteBooking() {
       area: (form.elements.namedItem('area') as HTMLInputElement).value,
       preferredDay: (form.elements.namedItem('preferredDay') as HTMLInputElement).value,
       timeWindow: (form.elements.namedItem('timeWindow') as HTMLSelectElement).value,
-      estimate: fault ? formatRange(fault) : '',
+      estimate,
       message: (form.elements.namedItem('body') as HTMLTextAreaElement).value,
       contactMethod: (form.elements.namedItem('contactMethod') as HTMLSelectElement).value,
       [HONEYPOT_FIELD]: (form.elements.namedItem(HONEYPOT_FIELD) as HTMLInputElement).value,
@@ -235,7 +251,11 @@ export default function QuoteBooking() {
               defaultValue={prefill}
               key={prefill /* re-seed default when estimate changes */}
               placeholder="e.g. MacBook Pro 2021 — cracked screen"
-              help={fault ? `Estimated ${formatRange(fault)}, filled in from your selection above` : undefined}
+              help={
+                screen
+                  ? `Guide price: ${screen.estimate}`
+                  : fault ? `Estimated ${estimate}, filled in from your selection above` : undefined
+              }
             />
             <div className="grid sm:grid-cols-2 gap-4">
               <Input label="Your area or postcode" type="text" name="area" required autoComplete="postal-code" placeholder="e.g. Kingston, KT1" />
