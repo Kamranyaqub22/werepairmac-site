@@ -40,10 +40,16 @@ const SCREEN_CHOICES = [
 
 const MODEL_NUMBER_GUIDES = [
   {
-    title: 'MacBook Air and MacBook Pro',
+    title: 'Newer MacBooks',
+    image: '/images/find-macbook-model-number-trackpad-side.svg',
+    alt: 'Underside of a newer MacBook. The model number, such as A2681, is in the small print on the trackpad side.',
+    body: '14 and 16-inch Pro, and M2 Air or newer. Turn the MacBook over. In the small print on the trackpad side, opposite the hinge, look for the letter A followed by four digits, such as A2681.',
+  },
+  {
+    title: 'Older MacBooks',
     image: '/images/find-macbook-model-number.svg',
-    alt: 'Underside of a MacBook. The model number, such as A2337, is in the small print near the hinge.',
-    body: 'Turn the MacBook over. In the small print near the hinge, look for the letter A followed by four digits, such as A2337.',
+    alt: 'Underside of an older MacBook. The model number, such as A2337, is in the small print near the hinge.',
+    body: 'All Intel models, the M1 Air and every 13-inch Pro. Turn the MacBook over. In the small print near the hinge, look for the letter A followed by four digits, such as A2337.',
   },
   {
     title: 'iMac',
@@ -206,7 +212,7 @@ export default function ScreenRepairPage({ service }: { service: Service }) {
       {/* 5. Find your model number */}
       <Section id="model-number" container="content" className="scroll-mt-16 lg:scroll-mt-24">
         <SectionHeader title="Find your model number" className="mb-4" />
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6 mb-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-6">
           {MODEL_NUMBER_GUIDES.map((g) => (
             <Card key={g.title}>
               <Image src={g.image} alt={g.alt} width={640} height={400} className="w-full h-auto rounded-card" />
