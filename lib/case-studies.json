@@ -235,11 +235,11 @@
     ],
     "photos": [
       {
-        "src": "/images/repairs/macbook-air-a1466-battery-shutdown-new-malden-1.jpg",
+        "src": "/images/repairs/macbook-air-a1466-battery-cycle-count.jpg",
         "alt": "macOS System Information Power page showing battery cycle count 1,243 and condition Service Recommended on a MacBook Air",
         "caption": "System Information reported 1,243 cycles and a condition of Service Recommended.",
         "width": 1350,
-        "height": 1800
+        "height": 1345
       }
     ],
     "theCall": "The customer got in touch about a MacBook Air that kept switching itself off while the battery indicator still showed around 50 percent. It ran without trouble on mains power. We arranged to look at it and check the battery health.",
