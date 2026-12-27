@@ -169,6 +169,16 @@ export function getAllCaseStudies(): CaseStudy[] {
   );
 }
 
+/**
+ * Newest write-ups for the home and About pages. Skips entries with a single
+ * photo: the first thing a new visitor sees should show the work being done.
+ */
+export function getFeaturedCaseStudies(limit = 3): CaseStudy[] {
+  return getAllCaseStudies()
+    .filter((c) => c.photos.length > 1)
+    .slice(0, limit);
+}
+
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug);
 }

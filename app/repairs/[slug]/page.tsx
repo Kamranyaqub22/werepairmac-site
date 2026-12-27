@@ -13,6 +13,8 @@ import {
   VISIT_TYPE_LABEL,
 } from '@/lib/caseStudies';
 import { serviceLower } from '@/lib/services';
+import { getBlogPostsForService } from '@/lib/blog';
+import RelatedAdvice from '@/components/RelatedAdvice';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { PhoneIcon, CheckIcon } from '@/components/Icons';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
@@ -64,6 +66,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const location = caseStudyLocation(caseStudy);
   const service = caseStudyService(caseStudy);
   const related = getRelatedCaseStudies(caseStudy, 3);
+  const advice = getBlogPostsForService(caseStudy.serviceSlug, 3);
   const [cover, ...morePhotos] = caseStudy.photos;
   const url = `https://www.werepairmac.co.uk/repairs/${caseStudy.slug}`;
 
@@ -81,18 +84,29 @@ export default async function CaseStudyPage({ params }: PageProps) {
     author: [
       {
         '@type': 'Organization',
+        '@id': 'https://www.werepairmac.co.uk/#business',
         name: 'We Repair Mac Call Out',
-        url: 'https://www.werepairmac.co.uk',
+        url: 'https://www.werepairmac.co.uk/about',
       },
     ],
     publisher: {
       '@type': 'Organization',
+      '@id': 'https://www.werepairmac.co.uk/#business',
       name: 'We Repair Mac Call Out',
       logo: {
         '@type': 'ImageObject',
         url: 'https://www.werepairmac.co.uk/logo.png',
       },
     },
+    ...(service
+      ? {
+          about: {
+            '@type': 'Service',
+            name: service.title,
+            url: `https://www.werepairmac.co.uk/${service.slug}`,
+          },
+        }
+      : {}),
     // The town the job actually happened in. This is the honest place to carry
     // the location signal — not a keyword-stuffed alt attribute.
     ...(location
@@ -357,6 +371,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      <RelatedAdvice
+        posts={advice}
+        heading="Guides for this kind of fault"
+        intro="What usually causes it, what is safe to check yourself, and when it needs an engineer."
+      />
     </>
   );
 }

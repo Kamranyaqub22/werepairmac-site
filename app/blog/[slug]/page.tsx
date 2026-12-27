@@ -58,7 +58,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     headline: post.title,
     image: [post.image.startsWith('http') ? post.image : `https://www.werepairmac.co.uk${post.image}`],
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     author: [{
       '@type': 'Organization',
       name: 'We Repair Mac Call Out',

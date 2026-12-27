@@ -613,7 +613,7 @@ export const services: Service[] = [
     icon: '💻',
     image: '/images/macbook-pro-unsplash.jpg',
     description: 'Specialist MacBook Pro M1, M2, M3 and Intel logic board and screen repair.',
-    longDescription: 'We offer hyper-specialised repairs for MacBook Pro 13", 14", 15" and 16" models. Whether you have an older Intel core model with a failing battery, or a brand new M3 Max with a cracked Liquid Retina XDR display, our engineers bring the Apple-certified workshop directly to your home.',
+    longDescription: 'We offer hyper-specialised repairs for MacBook Pro 13", 14", 15" and 16" models. Whether you have an older Intel core model with a failing battery, or a brand new M3 Max with a cracked Liquid Retina XDR display, our Apple-experienced engineers come to your home or office.',
     commonIssues: [
       'M1/M2/M3 MacBook Pro Screen Replacement',
       'MacBook Pro Touch Bar not responding',
@@ -626,6 +626,7 @@ export const services: Service[] = [
     metaDescription: 'Specialist MacBook Pro repair across London. M1, M2, M3 and Intel models. Screen replacement, battery, liquid damage fixed at your door. No fix, no fee.',
     category: 'Apple & Mac',
     updatedAt: '2026-07-28',
+    pageUpdatedAt: '2026-12-27',
     relatedServiceSlugs: ['macbook-repair-london', 'macbook-screen-repair-london', 'macbook-battery-replacement-london'],
     whatToExpect: [
       'A MacBook Pro is usually somebody\'s working machine, so the first thing we establish is how quickly you need it back and whether the repair can be done in front of you. Every visit starts with a free diagnosis at your home or office: what has actually failed, whether it is worth repairing, and a fixed price for parts and labour before any work begins. If the honest answer is that the repair does not make economic sense against the age of the machine, we say so.',

@@ -1,5 +1,6 @@
 import { services, SERVICE_CATEGORIES } from '@/lib/services';
 import { locations } from '@/lib/locations';
+import { getAllCaseStudies } from '@/lib/caseStudies';
 import { LABOUR_RATE } from '@/lib/quotes';
 import { EMAIL, PHONE_DISPLAY, PHONE_E164 } from '@/lib/contact';
 
@@ -38,10 +39,14 @@ export function GET() {
   // sitemap already enumerates them for anything that wants the full set.
   const townNames = locations.map((l) => l.name).join(', ');
 
+  const repairLines = getAllCaseStudies()
+    .map((c) => `- ${c.title}: ${SITE}/repairs/${c.slug}`)
+    .join('\n');
+
   const body = `# We Repair Mac Call Out
 
 > Mobile computer repair covering all of Greater London. An engineer travels to the
-> customer's home or office — there is no shop to visit and nothing needs to be posted.
+> customer's home or office — there is no shop to visit.
 > We repair Macs, Windows laptops, desktop PCs and games consoles. Around 70% of jobs
 > are completed on-site in a single visit; board-level work goes to our workshop.
 
@@ -49,7 +54,9 @@ Also known as We Repair Mac (werepairmac.co.uk). Not affiliated with werepairmac
 
 ## Key facts
 
-- **Service model**: On-site at the customer's home or office. No shop, no postal repairs.
+- **Service model**: On-site at the customer's home or office. No shop. For
+  customers outside the area there is also a UK-wide mail-in service, mainly for console HDMI
+  ports, and by arrangement for MacBook board repair, liquid damage and data recovery.
 - **Coverage**: All of Greater London plus parts of Surrey, from a base in New Malden (KT3).
 - **Callout charge**: None, anywhere in the coverage area. Diagnosis is free.
 - **Pricing**: Labour is £${LABOUR_RATE} per hour with a one-hour minimum, plus parts.
@@ -59,7 +66,7 @@ Also known as We Repair Mac (werepairmac.co.uk). Not affiliated with werepairmac
 - **Warranty**: 90 days on parts and labour.
 - **Availability**: Seven days a week, including evenings and weekends at no extra cost.
   Same-day visits are usually possible when booked before 2pm.
-- **Founded**: 2015.
+- **Founded**: 2015, by Kamran, who has over 14 years of Mac, laptop and PC repair experience.
 
 ## What is done on-site vs in the workshop
 
@@ -90,17 +97,22 @@ ${serviceLines}
 ## Key pages
 
 - **Home**: ${SITE}/
+- **Real repair case studies, with photos**: ${SITE}/repairs
 - **Repair costs**: ${SITE}/repair-costs-london
 - **Common problems & fixes**: ${SITE}/common-computer-problems-london
 - **Home visit / callout**: ${SITE}/mac-repair-home-visit-london
 - **Remote support**: ${SITE}/remote-support
-- **Mail-in repair (UK-wide, console HDMI)**: ${SITE}/mail-in-repair
+- **Mail-in repair (UK-wide)**: ${SITE}/mail-in-repair
 - **Get an estimate**: ${SITE}/quote
 - **Areas covered**: ${SITE}/areas-we-cover
 - **FAQs**: ${SITE}/faqs
 - **Repair advice blog**: ${SITE}/blog
 - **About**: ${SITE}/about
 - **Contact**: ${SITE}/contact
+
+## Real repairs
+
+${repairLines}
 
 ## Areas covered
 

@@ -8,6 +8,8 @@ import FAQAccordion from '@/components/FAQAccordion';
 import FAQSchema from '@/components/FAQSchema';
 import WebSiteSchema from '@/components/WebSiteSchema';
 import GoogleReviews from '@/components/GoogleReviews';
+import RelatedRepairs from '@/components/RelatedRepairs';
+import { getFeaturedCaseStudies } from '@/lib/caseStudies';
 import { NINTENDO_SWITCH_IMAGE, XBOX_CONSOLE_IMAGE } from '@/lib/consoleImages';
 import { locations } from '@/lib/locations';
 import { getLatestBlogPosts, formatBlogDate } from '@/lib/blog';
@@ -126,7 +128,8 @@ export default function HomePage() {
                 Most Mac repair services require you to drop your device at a shop, wait days, and pay for courier collection. We do things differently.
               </p>
               <p className="text-gray-500 leading-relaxed mb-8">
-                Our engineer comes directly to your home or office anywhere in Greater London, diagnoses the problem on-site, and fixes most devices within the hour - while you watch.
+                Our engineer comes directly to your home or office anywhere in Greater London, diagnoses the problem on-site, and fixes most devices within the hour - while you watch. See{' '}
+                <Link href="/mac-repair-home-visit-london" className="text-brand font-semibold hover:underline">how a home visit works</Link>.
               </p>
 
               <div className="space-y-5">
@@ -205,10 +208,21 @@ export default function HomePage() {
               <p className="text-gray-600 leading-relaxed max-w-2xl">
                 I bring over 14 years of hands-on Mac and laptop repair experience to your door. I diagnose the exact logic board or component fault in front of you, and won&apos;t leave until you&apos;re completely satisfied. You&apos;re trusting me with a £1,000+ device — I take that seriously.
               </p>
+              <Link href="/about" className="inline-block mt-2 text-sm font-semibold text-brand hover:underline">
+                More about Kamran and the business
+              </Link>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ── REAL REPAIRS ── */}
+      <RelatedRepairs
+        caseStudies={getFeaturedCaseStudies(3)}
+        heading="Recent repairs"
+        intro="Real customer jobs with our own photos: the fault, what we found and how we fixed it."
+        showAllLink
+      />
 
       {/* ── GAMING CONSOLES ── */}
       <section className="py-14 bg-gray-50 border-t border-gray-100">

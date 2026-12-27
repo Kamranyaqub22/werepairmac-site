@@ -723,7 +723,7 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
               </>
             )}
             <p>
-              We Repair Mac provides a fully mobile repair service across {location.description} in the {location.borough || 'London'} area ({location.postcode}). Rather than asking you to travel to a workshop, our engineer comes directly to your address - whether that is your home, your office, or another convenient location.
+              We Repair Mac provides a <Link href="/mac-repair-home-visit-london" className="text-brand font-semibold hover:underline">fully mobile repair service</Link> across {location.description} in the {location.borough || 'London'} area ({location.postcode}). Rather than asking you to travel to a workshop, our engineer comes directly to your address - whether that is your home, your office, or another convenient location.
             </p>
             <p>
               Our {location.name} customers benefit from the same high standard of repair as our London-wide service: experienced technicians across Mac and PC, quality replacement parts, and a genuine No Fix, No Fee guarantee. Most screen replacements, battery swaps, upgrades and software repairs are completed within an hour on-site.

@@ -20,6 +20,26 @@ function StarRow({ count, size = 'w-4 h-4' }: { count: number; size?: string }) 
   );
 }
 
+/** Rating markup for the business entity, emitted only where the rating is shown. */
+function RatingSchema({ rating, total }: { rating: number; total: number }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': 'https://www.werepairmac.co.uk/#business',
+    name: 'We Repair Mac Call Out',
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: rating.toFixed(1),
+      reviewCount: String(total),
+      bestRating: '5',
+      worstRating: '1',
+    },
+  };
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+  );
+}
+
 export default async function GoogleReviews() {
   const data = await fetchGoogleReviews();
 
@@ -34,6 +54,7 @@ export default async function GoogleReviews() {
     return (
       <section className="py-14 bg-gray-50 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+          {data && <RatingSchema rating={data.rating} total={data.total} />}
           <h2 className="section-heading">What our customers say</h2>
           {data && (
             <div className="mt-3 flex items-center justify-center gap-3">
@@ -71,6 +92,7 @@ export default async function GoogleReviews() {
 
   return (
     <section className="py-14 bg-gray-50 border-t border-gray-100">
+      <RatingSchema rating={rating} total={total} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-10 gap-4">

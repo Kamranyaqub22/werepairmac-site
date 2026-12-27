@@ -14,9 +14,9 @@ import { ArrowRightIcon, PhoneIcon } from '@/components/Icons';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export const metadata: Metadata = {
-  title: 'Real Repairs',
+  title: 'Real Mac, Laptop & Console Repairs',
   description:
-    'Real Mac and laptop repairs across South West London — the fault, what we found, the parts fitted and the result, photographed on the day.',
+    'Real repair jobs from across London: MacBook, iMac and PS5. The reported fault, what we found, the parts fitted and the result, with our own photos.',
   alternates: { canonical: 'https://www.werepairmac.co.uk/repairs' },
 };
 
@@ -29,8 +29,30 @@ export default function RepairsIndexPage() {
 
   const caseStudies = getAllCaseStudies();
 
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': 'https://www.werepairmac.co.uk/repairs',
+    name: 'Real Mac, laptop and console repairs',
+    url: 'https://www.werepairmac.co.uk/repairs',
+    about: { '@id': 'https://www.werepairmac.co.uk/#business' },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: caseStudies.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.title,
+        url: `https://www.werepairmac.co.uk/repairs/${c.slug}`,
+      })),
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <BreadcrumbSchema
         items={[
           { name: 'Home', url: 'https://www.werepairmac.co.uk' },
@@ -42,12 +64,12 @@ export default function RepairsIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <span className="tag bg-white/10 text-white">Real Repairs</span>
           <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mt-4 mb-4">
-            Jobs we have actually done
+            Real Mac, laptop and console repairs we have done
           </h1>
           <p className="text-brand-100 max-w-3xl text-lg leading-relaxed">
-            Every repair below is a real call-out to a home or office in our area, written up
-            from the engineer&apos;s notes and photographed on the day. The fault, what we found,
-            what we fitted, and how long it took.
+            Every repair below is a real customer job, written up from the engineer&apos;s notes
+            with our own photos: the fault, what we found, what we fitted, and how long it took.
+            Most were fixed at the customer&apos;s home; where we collected the machine, we say so.
           </p>
         </div>
       </section>

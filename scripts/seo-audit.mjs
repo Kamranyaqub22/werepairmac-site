@@ -189,6 +189,41 @@ for (const [slug, html] of pages) {
   }
 }
 
+// ─── 3b. Structured data ─────────────────────────────────────────────────────
+//
+// Every page once declared "ComputerRepairService", a type schema.org does not
+// have. Types here were checked against schema.org: look a new one up before
+// adding it. Rating markup must also sit on a page that shows the rating.
+
+const SCHEMA_TYPES = new Set([
+  'AboutPage', 'AggregateOffer', 'AggregateRating', 'Answer', 'Article', 'BlogPosting',
+  'BreadcrumbList', 'City', 'CollectionPage', 'FAQPage', 'GeoCircle', 'GeoCoordinates',
+  'ImageObject', 'ItemList', 'ListItem', 'LocalBusiness', 'Offer', 'OfferCatalog',
+  'OpeningHoursSpecification', 'Organization', 'Person', 'Place', 'PostalAddress',
+  'PriceSpecification', 'Question', 'Service', 'UnitPriceSpecification', 'WebPage', 'WebSite',
+]);
+const schemaTypes = (node) =>
+  node && typeof node === 'object'
+    ? [
+        ...(Array.isArray(node) ? [] : [node['@type']].flat().filter(Boolean)),
+        ...Object.values(node).flatMap(schemaTypes),
+      ]
+    : [];
+for (const [slug, html] of pages) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const types = new Set();
+  for (const [, json] of blocks) {
+    try {
+      schemaTypes(JSON.parse(json)).forEach((t) => types.add(t));
+    } catch {
+      fail('schema-invalid-json', slug);
+    }
+  }
+  for (const t of types) if (!SCHEMA_TYPES.has(t)) fail('schema-unknown-type', `${slug} — "${t}"`);
+  if (types.has('AggregateRating') && !/Google reviews/i.test(text(html)))
+    fail('schema-rating-not-shown', slug);
+}
+
 // ─── 4. Sitemap honesty ──────────────────────────────────────────────────────
 
 const sitemapFile = path.join(APP, 'sitemap.xml.body');

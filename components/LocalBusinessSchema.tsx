@@ -1,20 +1,20 @@
-interface LocalBusinessSchemaProps {
-  page?: string;
-  service?: string;
-  location?: string;
-}
-
-import { fetchGoogleReviews } from '@/lib/googleReviews';
 import { GOOGLE_BUSINESS_LISTING_URL } from '@/lib/googleBusiness';
 import { SOCIAL_PROFILE_URLS } from '@/lib/social';
 import { EMAIL, PHONE_E164 } from '@/lib/contact';
+import { services } from '@/lib/services';
 
-export default async function LocalBusinessSchema({ service, location }: LocalBusinessSchemaProps) {
-  const reviews = await fetchGoogleReviews();
-
+/**
+ * The business entity, on every page.
+ *
+ * The rating is not here: Google wants review markup only where the reviews are
+ * visible, so GoogleReviews emits it beside the reviews, on the same @id.
+ */
+export default function LocalBusinessSchema() {
   const schema = {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'ComputerRepairService'],
+    // schema.org has no computer-repair type ("ComputerRepairService", used here
+    // before, does not exist), so the services below say what we do.
+    '@type': 'LocalBusiness',
     '@id': 'https://www.werepairmac.co.uk/#business',
     name: 'We Repair Mac Call Out',
     // Common ways customers and other sites refer to the business — helps AI
@@ -23,7 +23,6 @@ export default async function LocalBusinessSchema({ service, location }: LocalBu
     // The primary name matches the Google Business Profile and Facebook page
     // exactly; the shorter forms match the domain and how customers say it.
     alternateName: ['We Repair Mac', 'We Repair Mac London', 'WeRepairMac', 'We Repair Mac UK'],
-    legalName: 'We Repair Mac Call Out',
     slogan: 'We come to you. No fix, no fee.',
     foundingDate: '2015',
     url: 'https://www.werepairmac.co.uk',
@@ -41,40 +40,24 @@ export default async function LocalBusinessSchema({ service, location }: LocalBu
       'Gaming PC repair',
       'PlayStation and games console repair',
     ],
-    description: service
-      ? `Professional ${service} service across ${location || 'Greater London'}. Same-day home and office visits. No fix, no fee.`
-      : 'Professional Mac, laptop, PC and PlayStation repair across Greater London. Same-day home and office visits. No fix, no fee guaranteed.',
-    // Only emit aggregateRating when we have real, live Google review data —
-    // never publish a hardcoded fallback number as if it were a genuine rating.
-    ...(reviews && {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: reviews.rating.toFixed(1),
-        reviewCount: String(reviews.total),
-        bestRating: '5',
-        worstRating: '1',
-      },
-    }),
+    description:
+      'Professional Mac, laptop, PC and PlayStation repair across Greater London. Same-day home and office visits. No fix, no fee guaranteed.',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Repair Services',
-      itemListElement: [
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'MacBook Repair' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'iMac & Desktop Mac Repair' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Laptop Repair' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Windows Support' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Data Recovery' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'PlayStation Repair' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'PS5 HDMI Port Repair' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Gaming Console Repair' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Virus Removal' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Water Damage Repair' } },
-      ],
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: s.title,
+          url: `https://www.werepairmac.co.uk/${s.slug}`,
+        },
+      })),
     },
     address: {
       '@type': 'PostalAddress',
       streetAddress: '18, Vincent House, Burlington Road',
-      addressLocality: location || 'New Malden',
+      addressLocality: 'New Malden',
       addressRegion: 'London',
       postalCode: 'KT3 4NX',
       addressCountry: 'GB',
@@ -106,8 +89,10 @@ export default async function LocalBusinessSchema({ service, location }: LocalBu
     currenciesAccepted: 'GBP',
     founder: {
       '@type': 'Person',
+      '@id': 'https://www.werepairmac.co.uk/about#kamran',
       name: 'Kamran',
       jobTitle: 'Founder',
+      url: 'https://www.werepairmac.co.uk/about',
       image: 'https://www.werepairmac.co.uk/images/kamran-founder.jpg',
     },
     image: 'https://www.werepairmac.co.uk/logo.png',

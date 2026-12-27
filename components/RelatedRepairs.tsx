@@ -28,10 +28,13 @@ export default function RelatedRepairs({
   caseStudies,
   heading = 'Real repairs we have done',
   intro,
+  showAllLink = false,
 }: {
   caseStudies: CaseStudy[];
   heading?: string;
   intro: string;
+  /** Adds a link to the full /repairs index under the cards. */
+  showAllLink?: boolean;
 }) {
   if (!caseStudies.length) return null;
 
@@ -86,6 +89,13 @@ export default function RelatedRepairs({
             );
           })}
         </div>
+        {showAllLink && (
+          <div className="mt-8 text-center">
+            <Link href="/repairs" className="btn-outline">
+              See all our real repairs
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

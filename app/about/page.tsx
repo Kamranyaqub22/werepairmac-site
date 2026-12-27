@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import TrustBadges from '@/components/TrustBadges';
+import RelatedRepairs from '@/components/RelatedRepairs';
+import { getFeaturedCaseStudies } from '@/lib/caseStudies';
 import {
   PhoneIcon, MailIcon, CurrencyPoundIcon, ClockIcon,
   WrenchIcon, ShieldCheckIcon, CheckIcon,
@@ -24,8 +27,30 @@ export default function AboutPage() {
     { Icon: PhoneIcon, title: 'After-Care Support', desc: 'We are available to answer any question after your repair. Our job is not done until you are fully satisfied.' },
   ];
 
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': 'https://www.werepairmac.co.uk/about',
+    url: 'https://www.werepairmac.co.uk/about',
+    name: 'About We Repair Mac',
+    mainEntity: {
+      '@type': 'Person',
+      '@id': 'https://www.werepairmac.co.uk/about#kamran',
+      name: 'Kamran',
+      jobTitle: 'Founder and engineer',
+      description: 'Founder of We Repair Mac Call Out, with over 14 years of Mac, laptop and PC repair experience.',
+      image: 'https://www.werepairmac.co.uk/images/kamran-founder.jpg',
+      worksFor: { '@id': 'https://www.werepairmac.co.uk/#business' },
+      knowsAbout: ['Mac repair', 'Laptop repair', 'PC repair'],
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       {/* Hero */}
       <section className="relative bg-brand-dark text-white py-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -74,10 +99,10 @@ export default function AboutPage() {
                 Founder
               </span>
               <h2 className="text-3xl font-bold text-gray-900 mb-2">Hi, I&apos;m Kamran</h2>
-              <p className="text-gray-500 leading-relaxed mb-4 text-base">
+              <p className="text-gray-600 leading-relaxed mb-4 text-base">
                 I&apos;ve been repairing Macs, laptops and PCs across London for over 14 years. I founded We Repair Mac to give London a faster, more transparent alternative to waiting weeks and paying Apple Store prices for repairs that take an hour on the bench.
               </p>
-              <p className="text-gray-500 leading-relaxed mb-6 text-base">
+              <p className="text-gray-600 leading-relaxed mb-6 text-base">
                 When you book with me, I come to your door, explain exactly what&apos;s wrong, and get it fixed in front of you. You&apos;re handing over a £1,000+ device to a stranger — I take that seriously, and I won&apos;t leave until you&apos;re happy.
               </p>
               <div className="flex flex-wrap gap-3">
@@ -98,8 +123,8 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
           <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3]">
             <Image
-              src="/images/engineer-working-macbook-unsplash.jpg"
-              alt="Engineer working on MacBook"
+              src="/images/repairs/imac-ssd-upgrade-dust-clean-earls-court-2.jpg"
+              alt="Inside an iMac we repaired: display lifted away, logic board, power supply and a new SSD beside the fan"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -115,15 +140,28 @@ export default function AboutPage() {
                 Based in <strong className="text-gray-800">New Malden, KT3</strong>, we have been carrying out Mac, laptop and PC repairs across Greater London for years. Our engineers are Apple-experienced technicians who have seen and fixed every conceivable fault - from liquid-damaged logic boards to corrupted SSDs, broken screens to ransomware infections.
               </p>
               <p>
-                Most repairs are completed on-site in front of you within an hour. You only pay once you are happy with the result. If we cannot fix it, you pay nothing at all.
+                Most repairs are completed on-site in front of you within an hour. Board-level work, such as{' '}
+                <Link href="/macbook-logic-board-repair-london" className="text-brand font-semibold hover:underline">logic board repair</Link>{' '}
+                and severe{' '}
+                <Link href="/water-damage-repair-london" className="text-brand font-semibold hover:underline">liquid damage</Link>, goes to our workshop. You only pay once you are happy with the result. If we cannot fix it, you pay nothing at all.
+              </p>
+              <p>
+                We Repair Mac is the short name for We Repair Mac Call Out, which is how we appear on Google, Facebook and Trustpilot. We trade from werepairmac.co.uk and have no connection with werepairmac.com.
               </p>
             </div>
           </div>
         </div>
       </section>
 
+      <RelatedRepairs
+        caseStudies={getFeaturedCaseStudies(3)}
+        heading="Some of our recent work"
+        intro="Customer repairs we have written up and photographed ourselves."
+        showAllLink
+      />
+
       {/* Values */}
-      <section className="py-14 bg-gray-50">
+      <section className="py-14 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="section-heading text-center">Our Core Commitments</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">

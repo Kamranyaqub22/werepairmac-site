@@ -16,8 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static pages carry their own dates because their copy is edited directly
   // rather than generated from a data file.
   const staticPages: MetadataRoute.Sitemap = [
-    { url: base, lastModified: contentDate('2026-07-22'), priority: 1.0 },
-    { url: `${base}/about`, lastModified: contentDate(), priority: 0.7 },
+    { url: base, lastModified: contentDate('2026-12-27'), priority: 1.0 },
+    { url: `${base}/about`, lastModified: contentDate('2026-12-27'), priority: 0.7 },
     { url: `${base}/why-choose-us`, lastModified: contentDate(), priority: 0.8 },
     { url: `${base}/blog`, lastModified: contentDate(), priority: 0.8 },
     { url: `${base}/faqs`, lastModified: contentDate(), priority: 0.7 },
