@@ -224,7 +224,7 @@
     "metaTitle": "MacBook Air A1466 shutting off at 50% battery",
     "excerpt": "A MacBook Air (A1466) was switching off with around half its charge showing. System Information reported 1,243 cycles and a battery condition of Service Recommended.",
     "metaDescription": "MacBook Air A1466 turning off at 50% charge. System Information showed 1,243 cycles and Service Recommended — battery identified for replacement.",
-    "locationSlug": "orpington",
+    "locationSlug": "new-malden",
     "serviceSlug": "macbook-battery-replacement-london",
     "device": "MacBook Air (A1466)",
     "fault": "turning off at 50 percent battery",
@@ -253,6 +253,7 @@
       "We confirmed the battery as the faulty part and specified a replacement for the A1466 chassis."
     ],
     "outcome": "The battery was identified as the cause of the shutdowns and a replacement A1466 battery was specified. All our work carries a 90-day warranty and we operate no fix, no fee.",
-    "publishedAt": "2026-11-07"
+    "publishedAt": "2026-11-07",
+    "updatedAt": "2026-12-27"
   }
 ]

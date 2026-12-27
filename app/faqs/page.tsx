@@ -79,7 +79,7 @@ const faqCategories = [
     faqs: [
       {
         q: 'Do you repair all MacBook models?',
-        a: 'Yes. We repair all MacBook Pro and MacBook Air models, including M1, M2 and M3 chip variants, as well as older Intel models. We also repair iMac, Mac Mini, and Mac Studio.',
+        a: 'Yes. We repair all MacBook Pro and MacBook Air models, including M1 to M5 chips, as well as older Intel models. We also repair iMac, Mac Mini, and Mac Studio.',
       },
       {
         q: 'Can you repair a MacBook with water damage?',

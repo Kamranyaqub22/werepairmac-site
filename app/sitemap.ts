@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/about`, lastModified: contentDate('2026-12-27'), priority: 0.7 },
     { url: `${base}/why-choose-us`, lastModified: contentDate(), priority: 0.8 },
     { url: `${base}/blog`, lastModified: contentDate(), priority: 0.8 },
-    { url: `${base}/faqs`, lastModified: contentDate(), priority: 0.7 },
+    { url: `${base}/faqs`, lastModified: contentDate('2026-12-27'), priority: 0.7 },
     { url: `${base}/contact`, lastModified: contentDate('2026-07-19'), priority: 0.8 },
     { url: `${base}/areas-we-cover`, lastModified: contentDate('2026-07-19'), priority: 0.8 },
     { url: `${base}/quote`, lastModified: contentDate(), priority: 0.8 },
