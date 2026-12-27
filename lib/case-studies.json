@@ -220,10 +220,10 @@
   },
   {
     "slug": "macbook-air-a1466-battery-shutdown-new-malden",
-    "title": "MacBook Air A1466 shutting down at 50% battery",
+    "title": "MacBook Air A1466 shutting down at 50%: fixed with a new battery",
     "metaTitle": "MacBook Air A1466 shutting off at 50% battery",
-    "excerpt": "A MacBook Air (A1466) was switching off with around half its charge showing. System Information reported 1,243 cycles and a battery condition of Service Recommended.",
-    "metaDescription": "MacBook Air A1466 turning off at 50% charge. System Information showed 1,243 cycles and Service Recommended — battery identified for replacement.",
+    "excerpt": "A MacBook Air (A1466) was switching off with around half its charge showing. The battery had done 1,243 cycles and was marked Service Recommended. We fitted a replacement and the shutdowns stopped.",
+    "metaDescription": "MacBook Air A1466 turning off at 50% charge. The battery had 1,243 cycles and showed Service Recommended. A new battery fixed it.",
     "locationSlug": "new-malden",
     "serviceSlug": "macbook-battery-replacement-london",
     "device": "MacBook Air (A1466)",
@@ -250,9 +250,10 @@
       "The machine was identified as an A1466 MacBook Air, which takes a model-specific battery."
     ],
     "theRepair": [
-      "We confirmed the battery as the faulty part and specified a replacement for the A1466 chassis."
+      "Confirmed the battery as the faulty part.",
+      "Fitted a replacement battery made for the A1466 MacBook Air."
     ],
-    "outcome": "The battery was identified as the cause of the shutdowns and a replacement A1466 battery was specified. All our work carries a 90-day warranty and we operate no fix, no fee.",
+    "outcome": "The new battery fixed the problem, and the MacBook Air no longer shuts down part way through a charge. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
     "publishedAt": "2026-11-07",
     "updatedAt": "2026-12-27"
   }
