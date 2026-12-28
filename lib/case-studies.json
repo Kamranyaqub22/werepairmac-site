@@ -256,5 +256,67 @@
     "outcome": "The new battery fixed the problem, and the MacBook Air no longer shuts down part way through a charge. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
     "publishedAt": "2026-11-07",
     "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "macbook-air-a2337-screen-replacement-kingston",
+    "title": "MacBook Air M1 (A2337) with lines down the screen: replaced at home in Kingston",
+    "metaTitle": "MacBook Air M1 A2337 Screen Replacement, Kingston",
+    "excerpt": "A MacBook Air M1 in Kingston had vertical lines and a dead strip down the left of the screen. We fitted a Premium replacement screen at the customer's home in around 40 minutes.",
+    "metaDescription": "Lines and a dead strip on a MacBook Air M1 (A2337) screen in Kingston. Premium screen fitted at the customer's home in around 40 minutes, with photos.",
+    "locationSlug": "kingston-upon-thames",
+    "serviceSlug": "macbook-screen-repair-london",
+    "device": "MacBook Air 13-inch M1, 2020 (A2337)",
+    "fault": "lines and a dead strip down the left side of the screen",
+    "visitType": "on-site",
+    "turnaround": "Around 40 minutes at the customer's home",
+    "partsUsed": [
+      "Premium replacement screen for MacBook Air A2337"
+    ],
+    "photos": [
+      {
+        "src": "/images/repairs/macbook-air-a2337-screen-replacement-kingston-1.jpg",
+        "alt": "MacBook Air open on a table, with coloured vertical lines and a black strip down the left side of the screen and more lines along the bottom",
+        "caption": "Before: lines and a dead strip down the left, although the Mac itself still worked.",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/images/repairs/macbook-air-a2337-screen-replacement-kingston-2.jpg",
+        "alt": "The same MacBook Air with a clear, full picture on its new screen, which still has its A2337 label and protective film",
+        "caption": "After: a full picture on the new screen, before the protective film came off.",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/images/repairs/macbook-air-a2337-screen-replacement-kingston-3.jpg",
+        "alt": "MacBook Air with the base cover off, showing the batteries and logic board, and the antenna bar being lifted out along the hinge",
+        "caption": "The antenna bar runs along the hinge and comes out before the screen can be removed.",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "src": "/images/repairs/macbook-air-a2337-screen-replacement-kingston-4.jpg",
+        "alt": "Tweezers being used on a small connector next to the logic board of an open MacBook Air",
+        "caption": "Reconnecting the small cables with tweezers.",
+        "width": 1200,
+        "height": 900
+      }
+    ],
+    "theCall": "A customer in Kingston had a 13-inch MacBook Air M1 with a damaged screen. Coloured lines and a black strip ran down the left side, so part of the picture was missing. We went to their home with a replacement screen for the A2337.",
+    "diagnosis": [
+      "The MacBook started normally and reached the login screen, and the rest of the picture was still sharp.",
+      "The lines and the dead strip stayed in a fixed area at the left and bottom edges, which pointed to the screen itself.",
+      "On this model the screen is replaced as one complete lid, so the old one came off at the hinges."
+    ],
+    "theRepair": [
+      "Removed the base cover, keeping each screw in order on a numbered magnetic mat.",
+      "Disconnected the battery before touching anything else.",
+      "Took off the small covers and the antenna bar along the hinge, then the hinge screws.",
+      "Lifted the damaged screen away and lined up the new A2337 screen.",
+      "Refitted the hinge screws, antenna bar, cables and covers, and reconnected the battery.",
+      "Switched the MacBook on to check the picture before closing it up, then again once the base cover was back on."
+    ],
+    "outcome": "The MacBook Air has a full, clear picture again, with no lines or dead areas. The whole job took around 40 minutes at the customer's home. The screen and the work are covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
+    "publishedAt": "2026-12-28"
   }
 ]
