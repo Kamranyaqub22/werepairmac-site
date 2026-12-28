@@ -470,36 +470,36 @@
     "publishedAt": "2026-12-28"
   },
   {
-    "slug": "macbook-air-15-inch-screen-replacement-croydon",
-    "title": "15-inch MacBook Air with lines on the screen: replaced at home",
-    "metaTitle": "15-inch MacBook Air Screen Replacement in Croydon",
-    "excerpt": "A 15-inch MacBook Air in Croydon had coloured lines down the left and along the bottom of the screen. We fitted a Premium replacement screen at the customer's home.",
-    "metaDescription": "15-inch MacBook Air in Croydon with coloured lines down the screen. Premium replacement screen fitted at the customer's home. Before and after photos.",
+    "slug": "macbook-air-15-inch-m4-screen-replacement-croydon",
+    "title": "15-inch MacBook Air M4 with lines on the screen: replaced at home",
+    "metaTitle": "15-inch MacBook Air M4 Screen Replacement in Croydon",
+    "excerpt": "A 15-inch MacBook Air M4 in Croydon had coloured lines down the left and along the bottom of the screen. We fitted a Premium replacement screen at the customer's home.",
+    "metaDescription": "15-inch MacBook Air M4 (A3241) in Croydon with coloured lines on the screen. Premium replacement screen fitted at the customer's home, with photos.",
     "locationSlug": "croydon",
     "serviceSlug": "macbook-screen-repair-london",
-    "device": "MacBook Air 15-inch",
+    "device": "MacBook Air 15-inch M4, 2025 (A3241)",
     "fault": "coloured lines on the screen",
     "visitType": "on-site",
     "partsUsed": [
-      "Premium replacement screen for MacBook Air 15-inch"
+      "Premium replacement screen for MacBook Air A3241"
     ],
     "photos": [
       {
-        "src": "/images/repairs/macbook-air-15-inch-screen-replacement-croydon-1.jpg",
+        "src": "/images/repairs/macbook-air-15-inch-m4-screen-replacement-croydon-1.jpg",
         "alt": "MacBook Air screen with coloured vertical lines down the left side and more lines along the bottom edge",
         "caption": "Before: coloured lines down the left and along the bottom.",
         "width": 1600,
         "height": 1200
       },
       {
-        "src": "/images/repairs/macbook-air-15-inch-screen-replacement-croydon-2.jpg",
+        "src": "/images/repairs/macbook-air-15-inch-m4-screen-replacement-croydon-2.jpg",
         "alt": "The MacBook Air with its new screen showing a clear, full picture",
         "caption": "After: a clear picture on the new screen.",
         "width": 1000,
         "height": 1600
       }
     ],
-    "theCall": "A customer in Croydon had a MacBook Air with coloured lines on the screen.",
+    "theCall": "A customer in Croydon had a 15-inch MacBook Air M4 with coloured lines on the screen.",
     "diagnosis": [
       "The MacBook started normally, but coloured lines ran down the left side of the screen and along the bottom.",
       "The rest of the picture was clear, which pointed to the screen itself."
