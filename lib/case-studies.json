@@ -381,14 +381,13 @@
   {
     "slug": "ps5-hdmi-port-replacement-thames-ditton",
     "title": "PS5 HDMI port replaced and liquid metal renewed the same day",
-    "excerpt": "A customer from Thames Ditton dropped off a PS5 with a faulty HDMI port. We soldered in a new port, renewed the liquid metal on the processor and tested it with a game, all the same day.",
+    "excerpt": "A PS5 from Thames Ditton had a faulty HDMI port. We soldered in a new port, renewed the liquid metal on the processor and tested it with a game, all the same day.",
     "metaDescription": "PS5 from Thames Ditton with a faulty HDMI port. New port soldered in under the microscope, liquid metal renewed and tested the same day, with photos.",
     "locationSlug": "esher",
     "town": "Thames Ditton",
     "serviceSlug": "ps5-hdmi-port-repair-london",
     "device": "Sony PlayStation 5",
     "fault": "faulty HDMI port",
-    "visitType": "drop-off",
     "turnaround": "Same day",
     "partsUsed": [
       "PS5 HDMI port",
@@ -417,7 +416,7 @@
         "height": 900
       }
     ],
-    "theCall": "A customer from Thames Ditton brought their PS5 to us with an HDMI fault.",
+    "theCall": "A customer in Thames Ditton had a PS5 with an HDMI fault. For PS5 HDMI repairs we offer pickup and drop-off: we collect the console from your home and bring it back tested.",
     "diagnosis": [
       "The HDMI port was faulty and needed replacing.",
       "With the console open, the liquid metal between the processor and heatsink had dried and gone patchy, so it needed attention too."
