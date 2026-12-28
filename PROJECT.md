@@ -293,5 +293,11 @@ Set in Vercel → Settings → Environment Variables (Production), then redeploy
      We Repair Mac Call Out's `access_token`.
   4. Debug it: **Type: Page**, **Expires: Never**. A User-type token fails with #200.
 
+**When the token stops working:** "Expires: Never" still ends if the Facebook password changes or
+Facebook resets the session ("Error validating access token: The session has been invalidated").
+Repeat steps 1–4, update `FACEBOOK_PAGE_TOKEN` in Vercel, then redeploy: the site keeps using the
+old value until then. An empty commit does not redeploy (`ignoreCommand` in `vercel.json` skips
+builds with no file changes), so use Vercel → Deployments → Redeploy, or push a real change.
+
 To test outside the site: Explorer → select the Page under "User or Page" → `POST 104414389169834/feed`
 with `message`. Delete the test post afterwards.
