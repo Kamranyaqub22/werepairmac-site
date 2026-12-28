@@ -767,7 +767,7 @@ export const services: Service[] = [
     shortTitle: 'Keyboard Replacement',
     shortTitleLower: 'MacBook keyboard replacement',
     icon: '⌨️',
-    image: '/images/engineer-working-macbook-unsplash.jpg',
+    image: '/images/macbook-keyboard-replacement.jpg',
     description: 'Sticking, repeating or dead MacBook keys replaced — without paying Apple to swap the whole top case.',
     longDescription: 'We replace faulty MacBook keyboards across London, including the butterfly keyboards fitted to 2015–2019 MacBook Pro and Air models that stick, repeat or drop characters, and the later Magic Keyboard. Where Apple replaces the entire top case, we can often replace the keyboard alone — keeping your original battery and trackpad and a good deal of your money.',
     commonIssues: [
@@ -783,7 +783,7 @@ export const services: Service[] = [
     metaTitle: 'MacBook Keyboard Replacement London',
     metaDescription: 'MacBook keyboard replacement across London. Sticking, repeating or dead keys fixed without paying Apple to swap the whole top case. No fix, no fee.',
     category: 'Apple & Mac',
-    pageUpdatedAt: '2026-08-09',
+    pageUpdatedAt: '2026-12-28',
     updatedAt: '2026-08-04',
     relatedServiceSlugs: ['macbook-repair-london', 'macbook-pro-repair-london', 'water-damage-repair-london'],
     whatToExpect: [
@@ -805,7 +805,7 @@ export const services: Service[] = [
     shortTitle: 'Logic Board Repair',
     shortTitleLower: 'MacBook logic board repair',
     icon: '🔬',
-    image: '/images/technician-macbook-hero-unsplash.jpg',
+    image: '/images/macbook-logic-board-repair.jpg',
     description: 'Component-level logic board repair — the fault fixed on the board, not the whole board replaced.',
     longDescription: 'We carry out component-level MacBook logic board repair: failed power management circuits, backlight fuses, charging circuitry and liquid corrosion repaired on the existing board under a microscope. Apple\'s answer to a board fault is to replace the entire board, which is often close to the value of the Mac. Repairing the fault itself costs a fraction of that — and on Apple Silicon it is frequently the only route to your data.',
     commonIssues: [

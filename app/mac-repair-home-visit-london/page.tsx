@@ -34,7 +34,7 @@ export const metadata: Metadata = {
       'An engineer comes to your home or office anywhere in Greater London. Most repairs done on the spot, no callout charge, no fix no fee.',
     url: 'https://www.werepairmac.co.uk/mac-repair-home-visit-london',
     type: 'website',
-    images: ['/images/engineer-working-macbook-unsplash.jpg'],
+    images: ['/images/repairs/macbook-air-a2337-screen-replacement-kingston-3.jpg'],
   },
 };
 

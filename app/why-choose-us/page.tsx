@@ -74,8 +74,8 @@ export default function WhyChooseUsPage() {
       <section className="relative bg-brand-dark text-white py-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/technician-macbook-hero-unsplash.jpg"
-            alt="Engineer repairing a MacBook at a customer's home"
+            src="/images/repairs/macbook-air-a2337-screen-replacement-kingston-3.jpg"
+            alt=""
             fill
             className="object-cover opacity-20"
             sizes="100vw"
@@ -157,8 +157,8 @@ export default function WhyChooseUsPage() {
         <div className="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
           <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3]">
             <Image
-              src="/images/engineer-working-macbook-unsplash.jpg"
-              alt="We Repair Mac engineer working on a laptop"
+              src="/images/repairs/macbook-air-a2337-screen-replacement-kingston-4.jpg"
+              alt="Our engineer using tweezers to reconnect a cable inside an open MacBook Air"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"

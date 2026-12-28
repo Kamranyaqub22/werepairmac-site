@@ -55,8 +55,8 @@ export default function AboutPage() {
       <section className="relative bg-brand-dark text-white py-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/technician-macbook-hero-unsplash.jpg"
-            alt="Technician repairing MacBook"
+            src="/images/repairs/macbook-air-a2337-screen-replacement-kingston-3.jpg"
+            alt=""
             fill
             className="object-cover opacity-20"
             sizes="100vw"
