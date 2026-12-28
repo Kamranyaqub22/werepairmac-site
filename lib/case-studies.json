@@ -330,7 +330,7 @@
   {
     "slug": "macbook-air-m3-keyboard-liquid-damage-raynes-park",
     "title": "MacBook Air M3 keyboard replaced after a liquid spill",
-    "excerpt": "A MacBook Air M3 from Raynes Park had liquid damage to its keyboard, with sticky residue under the keys. We fitted a replacement keyboard and returned the MacBook the next day.",
+    "excerpt": "A MacBook Air M3 from Raynes Park had liquid damage to its keyboard, with sticky residue under the keys. We collected it, fitted a replacement keyboard and returned it the next day.",
     "metaDescription": "Liquid-damaged keyboard on a MacBook Air M3 from Raynes Park. See the residue under the keys, the stripped case and the replacement, returned next day.",
     "locationSlug": "raynes-park",
     "serviceSlug": "macbook-keyboard-replacement-london",
@@ -364,7 +364,7 @@
         "height": 1600
       }
     ],
-    "theCall": "A customer in Raynes Park had a MacBook Air M3 with a keyboard damaged by liquid.",
+    "theCall": "A customer in Raynes Park had a MacBook Air M3 with a keyboard damaged by liquid. We collected it to investigate.",
     "diagnosis": [
       "We investigated the damage and found dried, sticky residue under the keys and around the key mechanisms.",
       "The keyboard needed replacing, so we ordered a new one."
@@ -373,7 +373,7 @@
       "Stripped the MacBook Air down to its bare top case to reach the keyboard.",
       "Removed the damaged keyboard and fitted the replacement.",
       "Rebuilt the MacBook and ran Apple's keyboard diagnostics, which passed.",
-      "Dropped the MacBook back the next day."
+      "Returned the MacBook to the customer the next day."
     ],
     "outcome": "The keyboard works again and passed Apple's own diagnostics. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
     "publishedAt": "2026-12-28"
@@ -434,12 +434,14 @@
   {
     "slug": "gaming-pc-no-power-bent-cpu-pins-epsom",
     "title": "Gaming PC with no power: bent processor pins fixed",
-    "excerpt": "A self-built gaming PC from Epsom had no power. Pins on the processor had been bent during assembly and were causing a short. We corrected them and the PC works normally again.",
-    "metaDescription": "Self-built gaming PC from Epsom with no power. Bent processor pins were causing a short. We corrected them and everything worked again. See the photos.",
+    "excerpt": "A self-built gaming PC from Epsom had no power. Pins on the processor had been bent during assembly and were causing a short. We collected it, corrected the pins and returned it working the next day.",
+    "metaDescription": "Self-built gaming PC from Epsom with no power. Bent processor pins were causing a short. Collected, fixed and returned working the next day.",
     "locationSlug": "epsom",
     "serviceSlug": "gaming-pc-repair-london",
     "device": "Self-built gaming PC",
     "fault": "no power after being assembled",
+    "visitType": "workshop",
+    "turnaround": "Returned the next day",
     "photos": [
       {
         "src": "/images/repairs/gaming-pc-no-power-bent-cpu-pins-epsom-1.jpg",
@@ -456,7 +458,7 @@
         "height": 1600
       }
     ],
-    "theCall": "A customer in Epsom had put together their own gaming PC, but it had no power.",
+    "theCall": "A customer in Epsom had put together their own gaming PC, but it had no power. We collected it to find the cause.",
     "diagnosis": [
       "We found a short was stopping the PC from starting.",
       "With the processor out, we could see bent pins on the underside. This had happened while the PC was being assembled."
@@ -464,7 +466,8 @@
     "theRepair": [
       "Removed the processor from its socket.",
       "Corrected the bent pins.",
-      "Refitted the processor and tested the PC."
+      "Refitted the processor and tested the PC.",
+      "Returned the PC to the customer the next day."
     ],
     "outcome": "The PC powers on and everything works. Correcting the pins saved the original processor. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
     "publishedAt": "2026-12-28"
@@ -473,13 +476,14 @@
     "slug": "macbook-air-15-inch-m4-screen-replacement-croydon",
     "title": "15-inch MacBook Air M4 with lines on the screen: replaced at home",
     "metaTitle": "15-inch MacBook Air M4 Screen Replacement in Croydon",
-    "excerpt": "A 15-inch MacBook Air M4 in Croydon had coloured lines down the left and along the bottom of the screen. We fitted a Premium replacement screen at the customer's home.",
-    "metaDescription": "15-inch MacBook Air M4 (A3241) in Croydon with coloured lines on the screen. Premium replacement screen fitted at the customer's home, with photos.",
+    "excerpt": "A 15-inch MacBook Air M4 in Croydon had coloured lines down the left and along the bottom of the screen. We fitted a Premium replacement screen at the customer's home in 45 minutes.",
+    "metaDescription": "15-inch MacBook Air M4 (A3241) in Croydon with lines on the screen. Premium screen fitted at the customer's home in 45 minutes, with photos.",
     "locationSlug": "croydon",
     "serviceSlug": "macbook-screen-repair-london",
     "device": "MacBook Air 15-inch M4, 2025 (A3241)",
     "fault": "coloured lines on the screen",
     "visitType": "on-site",
+    "turnaround": "45 minutes at the customer's home",
     "partsUsed": [
       "Premium replacement screen for MacBook Air A3241"
     ],
@@ -509,7 +513,7 @@
       "Removed the damaged screen and fitted the new one.",
       "Switched the MacBook on to check the picture."
     ],
-    "outcome": "The MacBook Air has a full, clear picture again, and it never had to leave the customer's home. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
+    "outcome": "The MacBook Air has a full, clear picture again, after 45 minutes' work at the customer's home. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
     "publishedAt": "2026-12-28"
   }
 ]

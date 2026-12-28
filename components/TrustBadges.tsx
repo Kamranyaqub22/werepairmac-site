@@ -10,7 +10,7 @@ const badges = [
 ];
 
 /** For repairs that are always bench work, "fixed on-site" would be untrue. */
-const workshopBadge = { Icon: WrenchIcon, title: 'Workshop Repair', desc: 'Collected or posted in, returned tested' };
+const workshopBadge = { Icon: WrenchIcon, title: 'Workshop Repair', desc: 'Collected, dropped off or posted in' };
 
 export default function TrustBadges({ workshop = false }: { workshop?: boolean }) {
   const shown = workshop ? badges.map((b) => (b.title === 'Fixed On-Site' ? workshopBadge : b)) : badges;

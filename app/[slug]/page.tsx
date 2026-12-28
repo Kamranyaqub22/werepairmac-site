@@ -504,7 +504,7 @@ function ServicePage({ slug }: { slug: string }) {
             <h2 className="section-heading">{service.shortTitle} near you</h2>
             <p className="text-gray-500 mt-2 mb-8 max-w-2xl mx-auto">
               {slug === 'ps5-hdmi-port-repair-london'
-                ? 'We are based in New Malden, KT3. We can collect your PS5 from your home across south-west London and Surrey and bring it back tested, or you can post it to us from anywhere in the UK. See our console repair page for your area:'
+                ? 'We are based in New Malden, KT3. We can collect your PS5 from your home across south-west London and Surrey and bring it back tested. You can also drop it off with us by appointment, or post it from anywhere in the UK. See our console repair page for your area:'
                 : `We come to you across our core Surrey and south-west London catchment. See our dedicated ${serviceLower(service)} page for your area:`}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
