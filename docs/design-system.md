@@ -151,6 +151,7 @@ Outside `components/ui`, these are also shared and must be reused rather than co
 |---|---|
 | `components/BreadcrumbSchema` | Breadcrumb JSON-LD **and** the visible trail from the same `items` array. Put it first on the page. `visible={false}` for schema only |
 | `components/ServicePriceGuide` | Per-service price guide (uses `PriceList`, data in `lib/servicePricing.ts`) |
+| `components/RepairVideo` | YouTube video of a repair; shows our own poster and loads the player only on click |
 | `components/RelatedAdvice`, `RelatedRepairs` | Related blog posts / case studies, whole card is one link |
 | `components/FAQAccordion` + `FAQSchema` | Visible FAQ and its schema, from the same array |
 | `components/Icons` | Every icon, including `WhatsAppIcon` and `CurrencyPoundIcon` (a real £) |

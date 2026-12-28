@@ -28,6 +28,7 @@ If something new is genuinely needed, add it to `components/ui`, export it from
 | Breadcrumbs | `BreadcrumbSchema` — renders the schema and the visible trail |
 | FAQ | `FAQAccordion` + `FAQSchema` from the same array |
 | Related posts / repairs | `RelatedAdvice`, `RelatedRepairs` |
+| Repair video (loads YouTube on click) | `RepairVideo` |
 | Icons | `components/Icons.tsx` only — no emoji as icons, no inline SVG copies |
 | Phone, WhatsApp, email | `lib/contact.ts` — never type the number or address |
 | Labour rate / price ranges | `LABOUR_RATE`, `formatRange` in `lib/quotes.ts` — never type £120 |

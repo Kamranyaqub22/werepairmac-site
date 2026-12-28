@@ -200,7 +200,7 @@ const SCHEMA_TYPES = new Set([
   'BreadcrumbList', 'City', 'CollectionPage', 'FAQPage', 'GeoCircle', 'GeoCoordinates',
   'ImageObject', 'ItemList', 'ListItem', 'LocalBusiness', 'Offer', 'OfferCatalog',
   'OpeningHoursSpecification', 'Organization', 'Person', 'Place', 'PostalAddress',
-  'PriceSpecification', 'Question', 'Service', 'UnitPriceSpecification', 'WebPage', 'WebSite',
+  'PriceSpecification', 'Question', 'Service', 'UnitPriceSpecification', 'VideoObject', 'WebPage', 'WebSite',
 ]);
 const schemaTypes = (node) =>
   node && typeof node === 'object'

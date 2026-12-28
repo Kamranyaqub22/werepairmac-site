@@ -3,8 +3,8 @@ import Image from 'next/image';
 import { services } from '@/lib/services';
 import { locations } from '@/lib/locations';
 import { hasCaseStudies } from '@/lib/caseStudies';
-import { PhoneIcon, MailIcon, MapPinIcon, FacebookIcon } from '@/components/Icons';
-import { FACEBOOK_URL } from '@/lib/social';
+import { PhoneIcon, MailIcon, MapPinIcon, FacebookIcon, YouTubeIcon } from '@/components/Icons';
+import { FACEBOOK_URL, YOUTUBE_URL } from '@/lib/social';
 import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 
 export default function Footer() {
@@ -53,6 +53,15 @@ export default function Footer() {
               className="w-11 h-11 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-600 transition-colors"
             >
               <FacebookIcon className="w-4 h-4" />
+            </a>
+            <a
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="me noopener noreferrer"
+              aria-label="We Repair Mac on YouTube"
+              className="w-11 h-11 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-600 transition-colors"
+            >
+              <YouTubeIcon className="w-4 h-4" />
             </a>
           </div>
         </div>

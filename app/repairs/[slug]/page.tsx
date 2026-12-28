@@ -14,6 +14,7 @@ import {
 } from '@/lib/caseStudies';
 import { serviceLower } from '@/lib/services';
 import { getBlogPostsForService } from '@/lib/blog';
+import RepairVideo from '@/components/RepairVideo';
 import RelatedAdvice from '@/components/RelatedAdvice';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import { PhoneIcon, CheckIcon } from '@/components/Icons';
@@ -98,6 +99,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
         url: 'https://www.werepairmac.co.uk/logo.png',
       },
     },
+    ...(caseStudy.video
+      ? {
+          video: {
+            '@type': 'VideoObject',
+            name: caseStudy.video.title,
+            description: caseStudy.video.description,
+            thumbnailUrl: `https://www.werepairmac.co.uk${caseStudy.video.poster}`,
+            uploadDate: caseStudy.video.uploadDate,
+            duration: caseStudy.video.duration,
+            embedUrl: `https://www.youtube.com/embed/${caseStudy.video.youtubeId}`,
+          },
+        }
+      : {}),
     ...(service
       ? {
           about: {
@@ -237,6 +251,17 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 ))}
               </ul>
             </section>
+
+            {caseStudy.video && (
+              <section>
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">Watch the repair</h2>
+                <RepairVideo
+                  youtubeId={caseStudy.video.youtubeId}
+                  title={caseStudy.video.title}
+                  poster={caseStudy.video.poster}
+                />
+              </section>
+            )}
 
             {morePhotos.length > 0 && (
               <section>

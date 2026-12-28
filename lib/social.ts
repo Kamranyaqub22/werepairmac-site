@@ -20,5 +20,9 @@ export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=10008824878
 // so leaving our own profiles unclaimed in the schema invites the wrong match.
 export const TRUSTPILOT_URL = 'https://uk.trustpilot.com/review/werepairmac.co.uk';
 
+// The channel is the owner's: it carries the repair videos cut from their own
+// footage. Not to be confused with youtube.com/@werepairmac, a different account.
+export const YOUTUBE_URL = 'https://www.youtube.com/@WeRepairMacCallOut';
+
 /** Every verified profile, for the LocalBusiness `sameAs` array. */
-export const SOCIAL_PROFILE_URLS = [FACEBOOK_URL, TRUSTPILOT_URL];
+export const SOCIAL_PROFILE_URLS = [FACEBOOK_URL, YOUTUBE_URL, TRUSTPILOT_URL];

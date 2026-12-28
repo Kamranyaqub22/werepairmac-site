@@ -87,6 +87,18 @@ export interface CaseStudy {
   /** At least one. An entry with no photo should not be published. */
   photos: CaseStudyPhoto[];
 
+  /** Our own YouTube video of this job, if there is one. */
+  video?: {
+    youtubeId: string;
+    title: string;
+    description: string;
+    /** 16:9 image under /public, shown until the visitor presses play. */
+    poster: string;
+    /** ISO 8601, e.g. PT2M16S. */
+    duration: string;
+    uploadDate: string;
+  };
+
   /** What the customer reported when they called. Town-level detail only — no names. */
   theCall: string;
   /** What was checked, and what it ruled in or out. One bullet per step. */
