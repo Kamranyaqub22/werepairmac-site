@@ -200,6 +200,24 @@ export async function postText(message: string): Promise<PublishResult> {
   return { postId: body.id, permalink: `https://www.facebook.com/${body.id.replace('_', '/posts/')}` };
 }
 
+/**
+ * The id of a recent Page post containing `text`, or null.
+ *
+ * Used to avoid posting the same link twice. Throws rather than returning null
+ * when the Page cannot be read, so "could not check" never looks like "not there".
+ */
+export async function findPostMentioning(text: string): Promise<string | null> {
+  const { pageId, token } = credentials();
+  const res = await fetch(
+    `${GRAPH}/${pageId}/feed?fields=id,message&limit=50&access_token=${encodeURIComponent(token)}`,
+    { cache: 'no-store' }
+  );
+  if (!res.ok) throw await graphError(res, 'Reading recent posts');
+
+  const body = (await res.json()) as { data?: { id: string; message?: string }[] };
+  return body.data?.find((p) => p.message?.includes(text))?.id ?? null;
+}
+
 /** True when both env vars are present, so the UI can say what is missing. */
 export function isConfigured(): boolean {
   return Boolean(process.env.FACEBOOK_PAGE_ID && process.env.FACEBOOK_PAGE_TOKEN);

@@ -293,6 +293,13 @@ Set in Vercel → Settings → Environment Variables (Production), then redeploy
      We Repair Mac Call Out's `access_token`.
   4. Debug it: **Type: Page**, **Expires: Never**. A User-type token fails with #200.
 
+**Automatic repair posts:** every day at about 17:23 UTC, `/api/cron/facebook-repairs` (schedule in
+`vercel.json`) posts the oldest repair published since 28 December 2026 that is not in
+`lib/social-log.json` or already on the Page: its summary, up to six photos and the link. One a day at
+most. Untick "Post to Facebook automatically" in `/admin/repairs`, or set `"facebook": false` on the
+entry in `lib/case-studies.json`, to leave one out. A failed run shows in Vercel → Logs and is retried
+the next day. Optional: set `CRON_SECRET` in Vercel so only its scheduler can call the route.
+
 **When the token stops working:** "Expires: Never" still ends if the Facebook password changes or
 Facebook resets the session ("Error validating access token: The session has been invalidated").
 Repeat steps 1–4, update `FACEBOOK_PAGE_TOKEN` in Vercel, then redeploy: the site keeps using the

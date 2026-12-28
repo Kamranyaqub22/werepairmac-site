@@ -61,6 +61,8 @@ export default function AdminRepairsPage() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [result, setResult] = useState<{ url: string; commitUrl: string } | null>(null);
   const [preparing, setPreparing] = useState(false);
+  /** Let the daily run post this repair to Facebook. */
+  const [autopost, setAutopost] = useState(true);
   // Kept so the capture screen can show the before/after, which is the only way
   // to tell from the phone that conversion actually happened.
   const [originalBytes, setOriginalBytes] = useState(0);
@@ -148,6 +150,7 @@ export default function AdminRepairsPage() {
     try {
       const body = new FormData();
       body.append('draft', JSON.stringify(draft));
+      body.append('facebook', autopost ? 'yes' : 'no');
       files.forEach((f) => body.append('photos', f));
 
       const res = await fetch('/api/admin/repairs/publish', { method: 'POST', body });
@@ -168,6 +171,7 @@ export default function AdminRepairsPage() {
     setOriginalBytes(0);
     setDraft(null);
     setResult(null);
+    setAutopost(true);
     setError('');
     setStage('capture');
     if (fileInput.current) fileInput.current.value = '';
@@ -418,6 +422,21 @@ export default function AdminRepairsPage() {
               </div>
             </div>
 
+            <label className="flex items-start gap-3 rounded-lg border border-gray-200 p-4">
+              <input
+                type="checkbox"
+                checked={autopost}
+                onChange={(e) => setAutopost(e.target.checked)}
+                className="mt-1 h-5 w-5 flex-shrink-0 accent-brand"
+              />
+              <span>
+                <span className="block font-semibold text-gray-900">Post to Facebook automatically</span>
+                <span className="block text-sm text-gray-600">
+                  Goes out at the next daily run, around 5:30pm (6:30pm in summer), with the summary and photos above.
+                </span>
+              </span>
+            </label>
+
             <div className="flex flex-wrap gap-3">
               <button onClick={publish} disabled={busy} className="btn-accent">
                 {busy ? 'Committing…' : 'Publish'}
@@ -433,8 +452,10 @@ export default function AdminRepairsPage() {
           <div className="card p-6 space-y-4">
             <h2 className="text-2xl font-bold text-gray-900">Committed</h2>
             <p className="text-gray-600 leading-relaxed">
-              Vercel is rebuilding now — the page is usually live in about two minutes. Give it that
-              long before posting it to Facebook, so the post can link to the live page.
+              Vercel is rebuilding now — the page is usually live in about two minutes.{' '}
+              {autopost
+                ? 'It will go on Facebook at the next daily run. To post it sooner, use the button below once the page is live; it will not be posted twice.'
+                : 'It will not be posted to Facebook automatically. You can still post it yourself once the page is live.'}
             </p>
             <div className="flex flex-wrap gap-3">
               <a href={result.url} target="_blank" rel="noreferrer" className="btn-primary">

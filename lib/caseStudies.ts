@@ -87,6 +87,9 @@ export interface CaseStudy {
   /** At least one. An entry with no photo should not be published. */
   photos: CaseStudyPhoto[];
 
+  /** false keeps this repair out of the automatic Facebook post. */
+  facebook?: boolean;
+
   /** Our own YouTube video of this job, if there is one. */
   video?: {
     youtubeId: string;

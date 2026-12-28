@@ -182,6 +182,7 @@ export async function POST(req: NextRequest) {
       theRepair: draft.theRepair.filter((r) => r.trim()),
       outcome: draft.outcome.trim(),
       publishedAt: today,
+      ...(form.get('facebook') === 'no' ? { facebook: false } : {}),
     };
 
     files.push({

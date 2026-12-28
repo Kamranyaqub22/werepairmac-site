@@ -40,6 +40,11 @@ export function localLog(): SocialLogEntry[] {
   return (rawLog as unknown[]).filter(isEntry);
 }
 
+/** The log at the branch tip, including posts made since the last build. */
+export async function branchLog(): Promise<SocialLogEntry[]> {
+  return (await fetchRepoJsonArray(SOCIAL_LOG_PATH)).filter(isEntry);
+}
+
 /** topicId → most recent ISO timestamp, which is what `nextTopic` wants. */
 export function postedIndex(entries: SocialLogEntry[]): Record<string, string> {
   const out: Record<string, string> = {};
@@ -60,7 +65,7 @@ export function postedIndex(entries: SocialLogEntry[]): Record<string, string> {
 export async function appendToLog(entry: SocialLogEntry): Promise<{ commitUrl: string }> {
   let existing: SocialLogEntry[];
   try {
-    existing = (await fetchRepoJsonArray(SOCIAL_LOG_PATH)).filter(isEntry);
+    existing = await branchLog();
   } catch (err) {
     // A missing log file on a fresh install is recoverable — start one.
     if (err instanceof PublishError && /could not find|404/i.test(err.message)) {
