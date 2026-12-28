@@ -500,7 +500,7 @@ export const services: Service[] = [
     metaTitle: 'Water Damage Repair London | Mac & Laptop',
     metaDescription: `Emergency liquid damage repair across London. MacBook and laptop spill recovery. Same-day callout. Do not turn it on - call ${PHONE_DISPLAY}.`,
     category: 'Data & Security',
-    pageUpdatedAt: '2026-08-09',
+    pageUpdatedAt: '2026-12-28',
     updatedAt: '2026-07-28',
     relatedServiceSlugs: ['macbook-repair-london', 'data-recovery-london', 'laptop-repair-london'],
     whatToExpect: [
@@ -743,6 +743,7 @@ export const services: Service[] = [
     metaTitle: 'PS5 HDMI Port Repair London | No Signal Fix',
     metaDescription: 'PS5 HDMI port repair across London. No signal or a broken port? We micro-solder a new port and return the console fully tested. No fix, no fee.',
     category: 'Consoles & Gaming',
+    pageUpdatedAt: '2026-12-28',
     relatedServiceSlugs: ['playstation-repair-london', 'gaming-console-repair-london'],
     whatToExpect: [
       'First we confirm the fault is really the HDMI port. A PS5 that lights up but shows "No Signal" can be a damaged port, a failed HDMI encoder (retimer) chip, or simply a bad cable or TV input — and each needs a different fix. Diagnosis is free and you get a clear answer before any cost is agreed.',
@@ -756,6 +757,7 @@ export const services: Service[] = [
       { q: 'How much does a PS5 HDMI port repair cost?', a: 'It is our £120 hourly labour plus the replacement port, quoted upfront before any work starts. It is a fraction of the cost of a new PS5, and there is no charge at all if we cannot fix it.' },
       { q: 'Will I lose my games or saves?', a: 'No. The HDMI port is separate from the internal SSD, so your installed games, saves and PSN account are completely untouched by the repair.' },
       { q: 'How long does the repair take?', a: 'HDMI port replacement is board-level workshop work, usually turned around within a few days depending on parts. We keep you updated and only return the console once it is tested on a screen.' },
+      { q: 'How do I get my PS5 to you?', a: 'Whichever suits you. If you are in our area, we come to your home, confirm the fault, collect the console and bring it back tested, with no callout charge. Anywhere else in the UK, you can post it to us: message us first so we can confirm the repair and the cost, then send it by a tracked and insured service. We return it by insured Special Delivery.' },
       { q: 'What causes the PS5 HDMI port to break in the first place?', a: 'The most common cause is knocking or moving the console while the HDMI cable is plugged in, which levers the port and cracks its solder joints or bends the pins. Keeping the console on a stable surface and not tugging the cable helps prevent it.' },
     ],
   },
@@ -819,6 +821,7 @@ export const services: Service[] = [
     metaTitle: 'MacBook Logic Board Repair London',
     metaDescription: 'Component-level MacBook logic board repair in London. Power, charging, backlight and liquid-corrosion faults repaired on the board. Free diagnosis.',
     category: 'Apple & Mac',
+    pageUpdatedAt: '2026-12-28',
     updatedAt: '2026-08-04',
     relatedServiceSlugs: ['macbook-repair-london', 'water-damage-repair-london', 'data-recovery-london'],
     whatToExpect: [

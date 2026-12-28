@@ -126,6 +126,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 // ─── Service Page ───────────────────────────────────────────────────────────
 
+/** Repairs always done on the bench, per each service's own copy in lib/services.ts. */
+const WORKSHOP_ONLY = new Set([
+  'ps5-hdmi-port-repair-london',
+  'macbook-logic-board-repair-london',
+  'water-damage-repair-london',
+]);
+
 function ServicePage({ slug }: { slug: string }) {
   const service = getService(slug);
   if (!service) return null;
@@ -160,7 +167,11 @@ function ServicePage({ slug }: { slug: string }) {
 
   // Dedicated town pages for this service (only the four families have them).
   // Links the parent service down to its spokes for topical internal linking.
-  const townPages = serviceLocationsForService(slug);
+  // PS5 HDMI work has no town pages of its own, so it links to the console ones.
+  const townPages = serviceLocationsForService(
+    slug === 'ps5-hdmi-port-repair-london' ? 'gaming-console-repair-london' : slug
+  );
+  const workshopOnly = WORKSHOP_ONLY.has(slug);
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -181,7 +192,9 @@ function ServicePage({ slug }: { slug: string }) {
 
   const WHY_US = [
     { Icon: TruckIcon, title: 'We Come to You', desc: 'No need to visit a shop. We travel across all Greater London to your home or office. No extra charge for travel.' },
-    { Icon: BoltIcon, title: 'Same-Day Repairs', desc: 'Most repairs are completed on-site within an hour. Book before 2pm and we will do our best to visit the same day.' },
+    workshopOnly
+      ? { Icon: BoltIcon, title: 'Same-Day Callout', desc: 'Book before 2pm and we will do our best to visit the same day. The repair itself is done at our workshop, and your device comes back tested.' }
+      : { Icon: BoltIcon, title: 'Same-Day Repairs', desc: 'Most repairs are completed on-site within an hour. Book before 2pm and we will do our best to visit the same day.' },
     { Icon: ShieldCheckIcon, title: 'Genuine Parts & Warranty', desc: 'We use quality replacement parts and back every repair with a 90-day parts and labour warranty.' },
     { Icon: CurrencyPoundIcon, title: 'Fixed Price Quotes', desc: 'We quote before we start. No surprise bills, no hidden charges - only pay when you are satisfied.' },
     { Icon: WrenchIcon, title: 'Experienced Engineers', desc: 'Our engineers are experienced technicians with years of Mac, Windows PC, laptop and gaming repair expertise.' },
@@ -252,7 +265,7 @@ function ServicePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <TrustBadges />
+      <TrustBadges workshop={workshopOnly} />
 
       {/* What to expect — unique per-service prose */}
       {service.whatToExpect && service.whatToExpect.length > 0 && (
@@ -490,13 +503,15 @@ function ServicePage({ slug }: { slug: string }) {
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="section-heading">{service.shortTitle} near you</h2>
             <p className="text-gray-500 mt-2 mb-8 max-w-2xl mx-auto">
-              We come to you across our core Surrey and south-west London catchment. See our dedicated {serviceLower(service)} page for your area:
+              {slug === 'ps5-hdmi-port-repair-london'
+                ? 'We are based in New Malden, KT3. We can collect your PS5 from your home across south-west London and Surrey and bring it back tested, or you can post it to us from anywhere in the UK. See our console repair page for your area:'
+                : `We come to you across our core Surrey and south-west London catchment. See our dedicated ${serviceLower(service)} page for your area:`}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {townPages.map((t) => (
                 <Link key={t.slug} href={`/${t.slug}`}
                   className="inline-flex items-center gap-1.5 bg-gray-50 border border-gray-200 hover:border-brand hover:text-brand text-gray-700 text-sm font-medium rounded-full px-4 py-2 transition-colors">
-                  <MapPinIcon className="w-3.5 h-3.5 text-accent-300" /> {service.shortTitle} {t.townName}
+                  <MapPinIcon className="w-3.5 h-3.5 text-accent-300" /> {slug === 'ps5-hdmi-port-repair-london' ? 'Console Repair' : service.shortTitle} {t.townName}
                 </Link>
               ))}
             </div>
