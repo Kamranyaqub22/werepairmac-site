@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   formatCaseStudyDate,
-  caseStudyLocation,
+  caseStudyTown,
   VISIT_TYPE_LABEL,
   type CaseStudy,
 } from '@/lib/caseStudies';
@@ -45,7 +45,7 @@ export default function RelatedRepairs({
         <p className="text-center text-gray-500 mt-2 mb-10 max-w-2xl mx-auto">{intro}</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {caseStudies.map((caseStudy) => {
-            const location = caseStudyLocation(caseStudy);
+            const town = caseStudyTown(caseStudy);
             const cover = caseStudy.photos[0];
 
             return (
@@ -61,8 +61,8 @@ export default function RelatedRepairs({
                 </div>
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
-                    {location && (
-                      <span className="font-semibold text-brand">{location.name}</span>
+                    {town && (
+                      <span className="font-semibold text-brand">{town}</span>
                     )}
                     <span>{formatCaseStudyDate(caseStudy.publishedAt)}</span>
                   </div>
@@ -79,7 +79,9 @@ export default function RelatedRepairs({
                   </p>
                   <div className="flex flex-wrap gap-2 mb-3">
                     <span className="tag text-xs">{caseStudy.device}</span>
-                    <span className="tag text-xs">{VISIT_TYPE_LABEL[caseStudy.visitType]}</span>
+                    {caseStudy.visitType && (
+                      <span className="tag text-xs">{VISIT_TYPE_LABEL[caseStudy.visitType]}</span>
+                    )}
                   </div>
                   <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:gap-2.5 transition-all">
                   Read the repair <ArrowRightIcon className="w-3.5 h-3.5" />

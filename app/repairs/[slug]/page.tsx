@@ -8,6 +8,7 @@ import {
   getRelatedCaseStudies,
   caseStudyDescription,
   caseStudyLocation,
+  caseStudyTown,
   caseStudyService,
   formatCaseStudyDate,
   VISIT_TYPE_LABEL,
@@ -65,6 +66,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   if (!caseStudy) notFound();
 
   const location = caseStudyLocation(caseStudy);
+  const town = caseStudyTown(caseStudy);
   const service = caseStudyService(caseStudy);
   const related = getRelatedCaseStudies(caseStudy, 3);
   const advice = getBlogPostsForService(caseStudy.serviceSlug, 3);
@@ -127,11 +129,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
       ? {
           contentLocation: {
             '@type': 'Place',
-            name: location.name,
+            name: town,
             address: {
               '@type': 'PostalAddress',
-              addressLocality: location.name,
-              ...(location.postcode ? { postalCode: location.postcode } : {}),
+              addressLocality: town,
+              // The postcode belongs to the linked town, not a neighbouring one.
+              ...(location.postcode && !caseStudy.town ? { postalCode: location.postcode } : {}),
               addressCountry: 'GB',
             },
           },
@@ -141,9 +144,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   const facts: { label: string; value: string }[] = [
     { label: 'Device', value: caseStudy.device },
-    ...(location ? [{ label: 'Location', value: location.name }] : []),
-    { label: 'Where we worked', value: VISIT_TYPE_LABEL[caseStudy.visitType] },
-    { label: 'Turnaround', value: caseStudy.turnaround },
+    ...(town ? [{ label: 'Location', value: town }] : []),
+    ...(caseStudy.visitType
+      ? [{ label: 'Where we worked', value: VISIT_TYPE_LABEL[caseStudy.visitType] }]
+      : []),
+    ...(caseStudy.turnaround ? [{ label: 'Turnaround', value: caseStudy.turnaround }] : []),
     ...(caseStudy.partsUsed?.length
       ? [{ label: 'Parts fitted', value: caseStudy.partsUsed.join(', ') }]
       : []),
@@ -176,7 +181,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-3 text-sm text-brand-100 mb-4">
-            {location && <span className="tag bg-white/10 text-white">{location.name}</span>}
+            {town && <span className="tag bg-white/10 text-white">{town}</span>}
             <span>{formatCaseStudyDate(caseStudy.publishedAt)}</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-5">
@@ -322,7 +327,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   <h2 className="text-2xl font-bold text-gray-900 mb-2">Seeing the same fault?</h2>
                   <p className="text-gray-500 leading-relaxed">
                     We come to your home or office
-                    {location ? ` in ${location.name}` : ' anywhere in Greater London'} for{' '}
+                    {town ? ` in ${town}` : ' anywhere in Greater London'} for{' '}
                     {serviceLower(service)}.
                   </p>
                 </div>
@@ -362,7 +367,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </div>
             <div className="grid md:grid-cols-3 gap-6">
               {related.map((item) => {
-                const itemLocation = caseStudyLocation(item);
+                const itemTown = caseStudyTown(item);
                 return (
                   <article key={item.slug} className="card p-0 overflow-hidden">
                     <Link href={`/repairs/${item.slug}`} className="block relative h-48">
@@ -376,7 +381,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     </Link>
                     <div className="p-6">
                       <div className="text-xs text-gray-500 mb-3">
-                        {itemLocation ? `${itemLocation.name} · ` : ''}
+                        {itemTown ? `${itemTown} · ` : ''}
                         {formatCaseStudyDate(item.publishedAt)}
                       </div>
                       <h3 className="font-bold text-lg text-gray-900 leading-snug mb-3">

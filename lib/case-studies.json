@@ -326,5 +326,190 @@
       "duration": "PT2M16S",
       "uploadDate": "2026-12-28T01:59:48+00:00"
     }
+  },
+  {
+    "slug": "macbook-air-m3-keyboard-liquid-damage-raynes-park",
+    "title": "MacBook Air M3 keyboard replaced after a liquid spill",
+    "excerpt": "A MacBook Air M3 from Raynes Park had liquid damage to its keyboard, with sticky residue under the keys. We fitted a replacement keyboard and returned the MacBook the next day.",
+    "metaDescription": "Liquid-damaged keyboard on a MacBook Air M3 from Raynes Park. See the residue under the keys, the stripped case and the replacement, returned next day.",
+    "locationSlug": "raynes-park",
+    "serviceSlug": "macbook-keyboard-replacement-london",
+    "device": "MacBook Air M3",
+    "fault": "keyboard damaged by liquid",
+    "visitType": "workshop",
+    "turnaround": "Returned the next day",
+    "partsUsed": [
+      "Replacement keyboard for MacBook Air M3"
+    ],
+    "photos": [
+      {
+        "src": "/images/repairs/macbook-air-m3-keyboard-liquid-damage-raynes-park-1.jpg",
+        "alt": "MacBook Air keyboard with the keycaps taken off, showing dried sticky residue spread across the key mechanisms on one side",
+        "caption": "Keycaps off: dried residue from the spill across the key mechanisms.",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/images/repairs/macbook-air-m3-keyboard-liquid-damage-raynes-park-2.jpg",
+        "alt": "Bare MacBook Air M3 top case with the keyboard, trackpad and other parts removed, leaving the empty key openings",
+        "caption": "The case stripped right back so the damaged keyboard could come out.",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/images/repairs/macbook-air-m3-keyboard-liquid-damage-raynes-park-3.jpg",
+        "alt": "MacBook showing Apple's keyboard diagnostics finished, with green ticks for battery condition, input device and software",
+        "caption": "After the repair: Apple's keyboard diagnostics passed.",
+        "width": 1200,
+        "height": 1600
+      }
+    ],
+    "theCall": "A customer in Raynes Park had a MacBook Air M3 with a keyboard damaged by liquid.",
+    "diagnosis": [
+      "We investigated the damage and found dried, sticky residue under the keys and around the key mechanisms.",
+      "The keyboard needed replacing, so we ordered a new one."
+    ],
+    "theRepair": [
+      "Stripped the MacBook Air down to its bare top case to reach the keyboard.",
+      "Removed the damaged keyboard and fitted the replacement.",
+      "Rebuilt the MacBook and ran Apple's keyboard diagnostics, which passed.",
+      "Dropped the MacBook back the next day."
+    ],
+    "outcome": "The keyboard works again and passed Apple's own diagnostics. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
+    "publishedAt": "2026-12-28"
+  },
+  {
+    "slug": "ps5-hdmi-port-replacement-thames-ditton",
+    "title": "PS5 HDMI port replaced and liquid metal renewed the same day",
+    "excerpt": "A customer from Thames Ditton dropped off a PS5 with a faulty HDMI port. We soldered in a new port, renewed the liquid metal on the processor and tested it with a game, all the same day.",
+    "metaDescription": "PS5 from Thames Ditton with a faulty HDMI port. New port soldered in under the microscope, liquid metal renewed and tested the same day, with photos.",
+    "locationSlug": "esher",
+    "town": "Thames Ditton",
+    "serviceSlug": "ps5-hdmi-port-repair-london",
+    "device": "Sony PlayStation 5",
+    "fault": "faulty HDMI port",
+    "visitType": "drop-off",
+    "turnaround": "Same day",
+    "partsUsed": [
+      "PS5 HDMI port",
+      "Liquid metal thermal compound"
+    ],
+    "photos": [
+      {
+        "src": "/images/repairs/ps5-hdmi-port-replacement-thames-ditton-1.jpg",
+        "alt": "Microscope view on a monitor of a metal connector on a green PS5 circuit board, with its row of tiny soldered pins",
+        "caption": "The port's tiny pins under the microscope.",
+        "width": 1013,
+        "height": 760
+      },
+      {
+        "src": "/images/repairs/ps5-hdmi-port-replacement-thames-ditton-2.jpg",
+        "alt": "PS5 circuit board with the heatsink off, showing dried and patchy liquid metal on the processor",
+        "caption": "The old liquid metal on the processor had dried and gone patchy.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "src": "/images/repairs/ps5-hdmi-port-replacement-thames-ditton-3.jpg",
+        "alt": "PS5 connected to a wide monitor with a clear picture from a game on screen",
+        "caption": "Tested with a game: a clear picture through the new port.",
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "theCall": "A customer from Thames Ditton brought their PS5 to us with an HDMI fault.",
+    "diagnosis": [
+      "The HDMI port was faulty and needed replacing.",
+      "With the console open, the liquid metal between the processor and heatsink had dried and gone patchy, so it needed attention too."
+    ],
+    "theRepair": [
+      "Opened the console and took the circuit board out.",
+      "Removed the faulty HDMI port and soldered in a new one under the microscope.",
+      "Cleaned off the old liquid metal and applied fresh.",
+      "Rebuilt the PS5 and tested it on a monitor with a game running."
+    ],
+    "outcome": "The PS5 has a clear picture again and was ready the same day. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
+    "publishedAt": "2026-12-28"
+  },
+  {
+    "slug": "gaming-pc-no-power-bent-cpu-pins-epsom",
+    "title": "Gaming PC with no power: bent processor pins fixed",
+    "excerpt": "A self-built gaming PC from Epsom had no power. Pins on the processor had been bent during assembly and were causing a short. We corrected them and the PC works normally again.",
+    "metaDescription": "Self-built gaming PC from Epsom with no power. Bent processor pins were causing a short. We corrected them and everything worked again. See the photos.",
+    "locationSlug": "epsom",
+    "serviceSlug": "gaming-pc-repair-london",
+    "device": "Self-built gaming PC",
+    "fault": "no power after being assembled",
+    "photos": [
+      {
+        "src": "/images/repairs/gaming-pc-no-power-bent-cpu-pins-epsom-1.jpg",
+        "alt": "Underside of a computer processor with rows of gold pins, one near the corner bent flat against its neighbour",
+        "caption": "The cause: a pin near the corner bent over against the one next to it.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "src": "/images/repairs/gaming-pc-no-power-bent-cpu-pins-epsom-2.jpg",
+        "alt": "White gaming PC with the side off and memory lights on, showing the motherboard, processor and Radeon graphics card",
+        "caption": "The PC with the processor back in its socket.",
+        "width": 1200,
+        "height": 1600
+      }
+    ],
+    "theCall": "A customer in Epsom had put together their own gaming PC, but it had no power.",
+    "diagnosis": [
+      "We found a short was stopping the PC from starting.",
+      "With the processor out, we could see bent pins on the underside. This had happened while the PC was being assembled."
+    ],
+    "theRepair": [
+      "Removed the processor from its socket.",
+      "Corrected the bent pins.",
+      "Refitted the processor and tested the PC."
+    ],
+    "outcome": "The PC powers on and everything works. Correcting the pins saved the original processor. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
+    "publishedAt": "2026-12-28"
+  },
+  {
+    "slug": "macbook-air-15-inch-screen-replacement-croydon",
+    "title": "15-inch MacBook Air with lines on the screen: replaced at home",
+    "metaTitle": "15-inch MacBook Air Screen Replacement in Croydon",
+    "excerpt": "A 15-inch MacBook Air in Croydon had coloured lines down the left and along the bottom of the screen. We fitted a Premium replacement screen at the customer's home.",
+    "metaDescription": "15-inch MacBook Air in Croydon with coloured lines down the screen. Premium replacement screen fitted at the customer's home. Before and after photos.",
+    "locationSlug": "croydon",
+    "serviceSlug": "macbook-screen-repair-london",
+    "device": "MacBook Air 15-inch",
+    "fault": "coloured lines on the screen",
+    "visitType": "on-site",
+    "partsUsed": [
+      "Premium replacement screen for MacBook Air 15-inch"
+    ],
+    "photos": [
+      {
+        "src": "/images/repairs/macbook-air-15-inch-screen-replacement-croydon-1.jpg",
+        "alt": "MacBook Air screen with coloured vertical lines down the left side and more lines along the bottom edge",
+        "caption": "Before: coloured lines down the left and along the bottom.",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/images/repairs/macbook-air-15-inch-screen-replacement-croydon-2.jpg",
+        "alt": "The MacBook Air with its new screen showing a clear, full picture",
+        "caption": "After: a clear picture on the new screen.",
+        "width": 1000,
+        "height": 1600
+      }
+    ],
+    "theCall": "A customer in Croydon had a MacBook Air with coloured lines on the screen.",
+    "diagnosis": [
+      "The MacBook started normally, but coloured lines ran down the left side of the screen and along the bottom.",
+      "The rest of the picture was clear, which pointed to the screen itself."
+    ],
+    "theRepair": [
+      "Visited the customer at home in Croydon with a Premium replacement screen.",
+      "Removed the damaged screen and fitted the new one.",
+      "Switched the MacBook on to check the picture."
+    ],
+    "outcome": "The MacBook Air has a full, clear picture again, and it never had to leave the customer's home. The work is covered by our 90-day warranty, and if we cannot fix a fault there is no fee.",
+    "publishedAt": "2026-12-28"
   }
 ]

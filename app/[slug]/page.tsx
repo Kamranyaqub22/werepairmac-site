@@ -770,7 +770,7 @@ function LocationPage({ locationSlug }: { locationSlug: string }) {
       <RelatedRepairs
         caseStudies={getCaseStudiesForLocation(location.slug)}
         heading={`Repairs we have done in ${location.name}`}
-        intro={`Real call-outs in ${location.name}, written up from the engineer's notes and photographed on the day.`}
+        intro={`Real repairs for customers in ${location.name}, written up from the engineer's notes with our own photos.`}
       />
 
       {/* Repair advice — rotated per town so the archive gets linked evenly */}
@@ -1081,7 +1081,7 @@ function ServiceLocationPage({ sl }: { sl: ServiceLocation }) {
       <RelatedRepairs
         caseStudies={getCaseStudiesForLocation(location.slug)}
         heading={`Repairs we have done in ${location.name}`}
-        intro={`Real call-outs in ${location.name}, photographed on the day.`}
+        intro={`Real repairs for customers in ${location.name}, with our own photos.`}
       />
 
       {/* Repair advice — this family's posts first, rotated by town */}

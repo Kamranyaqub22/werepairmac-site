@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import {
   getAllCaseStudies,
   hasCaseStudies,
-  caseStudyLocation,
+  caseStudyTown,
   formatCaseStudyDate,
   VISIT_TYPE_LABEL,
 } from '@/lib/caseStudies';
@@ -16,7 +16,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact';
 export const metadata: Metadata = {
   title: 'Real Mac, Laptop & Console Repairs',
   description:
-    'Real repair jobs from across London: MacBook, iMac and PS5. The reported fault, what we found, the parts fitted and the result, with our own photos.',
+    'Real repair jobs from across London and Surrey: MacBook, iMac, PC and PS5. The fault, what we found, the parts fitted and the result, with photos.',
   alternates: { canonical: 'https://www.werepairmac.co.uk/repairs' },
 };
 
@@ -69,7 +69,7 @@ export default function RepairsIndexPage() {
           <p className="text-brand-100 max-w-3xl text-lg leading-relaxed">
             Every repair below is a real customer job, written up from the engineer&apos;s notes
             with our own photos: the fault, what we found, what we fitted, and how long it took.
-            Most were fixed at the customer&apos;s home; where we collected the machine, we say so.
+            Most were fixed at the customer&apos;s home; where it came to our workshop, we say so.
           </p>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function RepairsIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
             {caseStudies.map((caseStudy) => {
-              const location = caseStudyLocation(caseStudy);
+              const town = caseStudyTown(caseStudy);
               const cover = caseStudy.photos[0];
 
               return (
@@ -94,8 +94,8 @@ export default function RepairsIndexPage() {
                   </div>
                   <div className="p-6">
                     <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-3">
-                      {location && (
-                        <span className="font-semibold text-brand">{location.name}</span>
+                      {town && (
+                        <span className="font-semibold text-brand">{town}</span>
                       )}
                       <span>{formatCaseStudyDate(caseStudy.publishedAt)}</span>
                     </div>
@@ -112,7 +112,9 @@ export default function RepairsIndexPage() {
                     </p>
                     <div className="flex flex-wrap gap-2 text-xs text-gray-500 mb-4">
                       <span className="tag">{caseStudy.device}</span>
-                      <span className="tag">{VISIT_TYPE_LABEL[caseStudy.visitType]}</span>
+                      {caseStudy.visitType && (
+                        <span className="tag">{VISIT_TYPE_LABEL[caseStudy.visitType]}</span>
+                      )}
                     </div>
                     <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-brand group-hover:gap-3 transition-all">
                       Read the repair

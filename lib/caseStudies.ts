@@ -65,6 +65,11 @@ export interface CaseStudy {
 
   /** Must match a slug in lib/locations.ts. */
   locationSlug: string;
+  /**
+   * The town to show when it has no page of its own (e.g. Thames Ditton).
+   * `locationSlug` is then the nearest town that has one, used only for a link.
+   */
+  town?: string;
   /** Must match a slug in lib/services.ts — drives the related-service CTA. */
   serviceSlug: string;
 
@@ -78,9 +83,9 @@ export interface CaseStudy {
    * on the pages where it was true is more credible than implying every repair
    * is finished on the kitchen table.
    */
-  visitType: 'on-site' | 'workshop' | 'on-site-then-workshop';
-  /** Plain-English turnaround, e.g. "Same day — about 90 minutes on site". */
-  turnaround: string;
+  visitType?: 'on-site' | 'workshop' | 'on-site-then-workshop' | 'drop-off';
+  /** Plain-English turnaround, e.g. "Same day — about 90 minutes on site". Omit if unknown. */
+  turnaround?: string;
   /** Parts fitted, if any. Omit for software-only or diagnostic jobs. */
   partsUsed?: string[];
 
@@ -117,10 +122,11 @@ export interface CaseStudy {
   updatedAt?: string;
 }
 
-const VISIT_TYPES: CaseStudy['visitType'][] = [
+const VISIT_TYPES: NonNullable<CaseStudy['visitType']>[] = [
   'on-site',
   'workshop',
   'on-site-then-workshop',
+  'drop-off',
 ];
 
 /**
@@ -139,11 +145,11 @@ function isValidCaseStudy(value: unknown): value is CaseStudy {
   if (typeof value !== 'object' || value === null) return false;
   const c = value as Partial<CaseStudy>;
 
-  const hasStrings = (['slug', 'title', 'excerpt', 'device', 'fault', 'turnaround', 'theCall', 'outcome', 'publishedAt'] as const)
+  const hasStrings = (['slug', 'title', 'excerpt', 'device', 'fault', 'theCall', 'outcome', 'publishedAt'] as const)
     .every((key) => typeof c[key] === 'string' && (c[key] as string).length > 0);
   if (!hasStrings) return false;
 
-  if (!VISIT_TYPES.includes(c.visitType as CaseStudy['visitType'])) return false;
+  if (c.visitType !== undefined && !VISIT_TYPES.includes(c.visitType)) return false;
   if (!Array.isArray(c.diagnosis) || c.diagnosis.length === 0) return false;
   if (!Array.isArray(c.theRepair) || c.theRepair.length === 0) return false;
 
@@ -200,7 +206,8 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
 
 /** Case studies from a given town, for cross-linking off the area page. */
 export function getCaseStudiesForLocation(locationSlug: string): CaseStudy[] {
-  return getAllCaseStudies().filter((c) => c.locationSlug === locationSlug);
+  // A job with its own `town` was in the next town along, not this one.
+  return getAllCaseStudies().filter((c) => c.locationSlug === locationSlug && !c.town);
 }
 
 /** Case studies for a given service, for cross-linking off the service page. */
@@ -232,12 +239,18 @@ export function caseStudyLocation(caseStudy: CaseStudy) {
   return getLocation(caseStudy.locationSlug);
 }
 
+/** The town the job was really in, for display. */
+export function caseStudyTown(caseStudy: CaseStudy): string | undefined {
+  return caseStudy.town ?? caseStudyLocation(caseStudy)?.name;
+}
+
 export function caseStudyService(caseStudy: CaseStudy) {
   return getService(caseStudy.serviceSlug);
 }
 
 /** Human label for the visit type, used in the page's fact table. */
-export const VISIT_TYPE_LABEL: Record<CaseStudy['visitType'], string> = {
+export const VISIT_TYPE_LABEL: Record<NonNullable<CaseStudy['visitType']>, string> = {
+  'drop-off': 'Dropped off at our workshop',
   'on-site': 'Fixed on site',
   workshop: 'Collected and returned',
   'on-site-then-workshop': 'Diagnosed on site, finished in the workshop',

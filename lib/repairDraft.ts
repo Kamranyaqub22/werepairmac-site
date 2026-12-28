@@ -35,7 +35,7 @@ export interface RepairDraft {
   serviceSlug: string;
   device: string;
   fault: string;
-  visitType: CaseStudy['visitType'];
+  visitType: 'on-site' | 'workshop' | 'on-site-then-workshop';
   turnaround: string;
   partsUsed: string[];
   theCall: string;
