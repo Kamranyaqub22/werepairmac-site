@@ -2,6 +2,7 @@ import { NINTENDO_SWITCH_IMAGE, XBOX_CONSOLE_IMAGE } from '@/lib/consoleImages';
 import { hashSlug } from '@/lib/hash';
 import { getService } from '@/lib/services';
 import { MAX_PREMIUM_SCREEN_PRICE } from '@/lib/screenPrices';
+import { LABOUR_RATE } from '@/lib/quotes';
 
 export interface BlogSection {
   heading: string;
@@ -1619,6 +1620,44 @@ const BLOG_BLUEPRINTS: BlogBlueprint[] = [
       'On most Intel iMacs the power supply is behind the screen, and the screen is held on with adhesive, so a replacement means the display coming off and being resealed. That is a workshop job, not one to do on a desk. A no-power fault on a Mac typically comes to £120–£300, with any logic board work quoted separately after inspection.',
     preventionIntro:
       'Desktop Macs are built to run for years, and most of the power faults we see come from surges, heat and dust.',
+  },  {
+    slug: 'laptop-hinge-broken-or-stiff-repair',
+    title: 'Laptop Hinge Broken Or Stiff? Why It Gets Worse And What The Repair Involves',
+    metaTitle: 'Laptop Hinge Broken or Stiff? What the Repair Involves',
+    publishedAt: '2027-01-01T08:54:00.000Z',
+    excerpt: 'A stiff or cracking laptop hinge usually tears its mounts out of the plastic next. Why to stop forcing it, and what the repair involves at each stage.',
+    category: 'Laptop Repair',
+    serviceSlug: 'laptop-repair-london',
+    image: '/images/nikolai-chernichenko-s6uS36SF91Y-unsplash.jpg',
+    readingTime: 5,
+    firstResponse: 'A laptop hinge that has gone stiff, creaks or lets the screen corner lift away from the case is a problem that gets worse every time the lid is opened. On most Windows laptops the hinge is screwed into small threaded metal inserts set in the plastic, and a stiff hinge levers those inserts until they crack out, which turns a hinge swap into a repair of the lid or base as well. Caught early, it is usually just the hinges; left, it can also damage the screen and the display cable that runs through the hinge.',
+    whySpeedMatters: 'Each opening puts the force of a seized hinge into the weakest point, which is the plastic around the mounts. Once one side has broken free, the other side takes all the load and usually follows, and the screen starts to flex as it opens. The display cable is threaded through or beside the hinge, so a lid that twists can pinch or wear it, which shows up as flicker or a screen that only works at certain angles. Stopping early keeps the repair small.',
+    quickChecks: [
+      'Open the lid slowly with both hands, holding it in the centre of the top edge rather than by one corner, until it is looked at.',
+      'Look along the hinge line and the screen bezel for gaps, lifting corners or a crack in the plastic near the hinge. Any of those means the mounts are already moving.',
+      'Note whether the screen flickers, goes dark or shows lines at particular angles. That points to the display cable as well as the hinge.',
+      'Use the laptop with an external monitor, keyboard and mouse with the lid left open in one position, if you need it while you wait for a repair.',
+    ],
+    engineerChecks: [
+      'Free the hinges and check whether they are seized, worn loose or broken, and whether the mounts and inserts are still sound on both sides.',
+      'Inspect the lid, bezel and base around each mount for cracks, because a repaired hinge on a cracked mount will fail again.',
+      'Check the display cable along the hinge for pinching or wear, and test the screen through the full range of movement.',
+      'Source the right hinges, lid or base cover for the exact model, or rebuild the mounts where parts are not available, and agree the cost before any work starts.',
+    ],
+    preventionTips: [
+      'Open and close the lid from the centre, never by one corner and never one-handed from the side.',
+      'Do not carry an open laptop by the screen, and close it fully before putting it in a bag.',
+      'If a hinge starts to feel stiffer than it used to, get it checked before anything cracks.',
+    ],
+    sectionHeadings: [
+      'Why a stiff hinge becomes a broken laptop',
+      'What the repair involves at each stage',
+      'Keeping the new hinges healthy',
+    ],
+    diagnosisIntro:
+      `A hinge repair can be quick or quite involved, and the difference is almost entirely how far the damage has spread into the plastic. There is no fixed price for hinge work because parts vary so much by model, so it is quoted after a free inspection: labour is £${LABOUR_RATE} an hour with a one-hour minimum, plus the parts, agreed before we start.`,
+    preventionIntro:
+      'Most hinge failures come from how the lid is opened, day after day, rather than from one accident.',
   },
 ];
 
